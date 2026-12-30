@@ -79,7 +79,8 @@
                         android:layout_height="48dp"
                         app:layout_constraintTop_toTopOf="parent"
                         app:layout_constraintStart_toEndOf="@id/menuItem_openDrawer"
-                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintEnd_toStartOf="@id/menuItem_folder"
+                        android:nextFocusRight="@id/menuItem_folder"
                         android:nextFocusLeft="@id/menuItem_openDrawer"
                         android:nextFocusDown="@id/gridview"
                         app:queryHint="@string/actionSearchRoms"
@@ -89,6 +90,19 @@
                         android:focusable="true"
                         android:focusableInTouchMode="true"
                         app:searchIcon="@null" />
+
+                    <ImageButton
+                        android:id="@+id/menuItem_folder"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="@id/menuItem_search"
+                        android:nextFocusLeft="@id/menuItem_search"
+                        android:nextFocusDown="@id/gridview"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:src="@drawable/ic_folder_new"
+                        android:onClick="onFolderButtonClicked"
+                        android:contentDescription="@string/folder_new" />
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
 

@@ -266,6 +266,26 @@
     <string name="confirmHardcore_message">Turn on hardcore mode? The game will restart and unsaved progress will be lost.</string>
     <string name="toast_hardcoreOff">Hardcore mode is off</string>
     <string name="toast_hardcorePauseWait">Wait a moment before pausing again</string>
+    <string name="folder_new">New folder</string>
+    <string name="folder_edit">Edit folder</string>
+    <string name="folder_name">Folder name</string>
+    <string name="folder_nameMissing">Give the folder a name</string>
+    <string name="folder_picture">Folder picture. Tap to choose one.</string>
+    <string name="folder_choosePicture">Choose picture</string>
+    <string name="folder_removePicture">Remove picture</string>
+    <string name="folder_pictureFailed">Couldn\'t open that picture. Try another one.</string>
+    <string name="folder_save">Save</string>
+    <string name="folder_saveFailed">Couldn\'t save your folders. Check that your phone has free space.</string>
+    <string name="folder_delete">Delete folder</string>
+    <string name="folder_deleteMessage">Its games go back to your library. Nothing else is deleted.</string>
+    <string name="folder_move">Move to folder</string>
+    <string name="folder_none">No folder</string>
+    <string name="folder_back">‹ %1$s</string>
+    <string name="folder_empty">No games yet. Go back, then hold a game and drag it onto this folder.</string>
+    <plurals name="folder_games">
+        <item quantity="one">%1$d game</item>
+        <item quantity="other">%1$d games</item>
+    </plurals>
     <string name="news_title">RetroAchievements news</string>
     <string name="news_games">Go to my games</string>
     <string name="news_readMore">Read on the website</string>

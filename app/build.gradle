@@ -59,6 +59,7 @@ android {
             includeAndroidResources = true
             all {
                 maxHeapSize = '2g'
+                timeout = java.time.Duration.ofMinutes(5)
                 systemProperty 'screenshots', layout.buildDirectory.dir('screenshots').get().asFile.path
             }
         }

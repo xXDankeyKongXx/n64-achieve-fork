@@ -17,7 +17,7 @@ final class Screenshots {
     private Screenshots() {}
 
     static void save(Activity activity, String name) throws IOException {
-        Shadows.shadowOf(Looper.getMainLooper()).idle();
+        Shadows.shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofMillis(20));
         View window = activity.getWindow().getDecorView();
         Bitmap bitmap = Bitmap.createBitmap(window.getWidth(), window.getHeight(), Bitmap.Config.ARGB_8888);
         window.draw(new Canvas(bitmap));

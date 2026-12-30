@@ -67,6 +67,9 @@ public class GalleryItem
     public final boolean isHeading;
     public BitmapDrawable artBitmap;
     public final float scale;
+    /** The folder this card or heading is for, or null */
+    public final String folderId;
+    public final int folderGames;
     
     public GalleryItem(Context context, String md5, String crc, String headerName, CountryCode countryCode, String goodName,
                        String displayName, String romUri, String zipUri, String artPath, int lastPlayed, float scale )
@@ -85,24 +88,35 @@ public class GalleryItem
         this.scale = scale;
         this.romUri = romUri;
         this.zipUri = zipUri;
+        this.folderId = null;
+        this.folderGames = 0;
     }
     
     GalleryItem( Context context, String headingName)
     {
+        this( context, headingName, null, "", 0, true, 1.0f );
+    }
+
+    /** A folder, or the heading of the open folder */
+    GalleryItem( Context context, String headingName, String folderId, String picturePath, int folderGames,
+                 boolean isHeading, float scale )
+    {
+        this.folderId = folderId;
+        this.folderGames = folderGames;
         this.goodName = headingName;
         this.displayName = headingName;
         this.context = new WeakReference<>(context);
-        this.isHeading = true;
+        this.isHeading = isHeading;
         this.md5 = "";
         this.crc = "";
         this.headerName = "";
         this.countryCode = CountryCode.UNKNOWN;
-        this.artPath = "";
+        this.artPath = picturePath;
         this.artBitmap = null;
         this.lastPlayed = 0;
         this.romUri = null;
         this.zipUri = null;
-        this.scale = 1.0f;
+        this.scale = scale;
     }
     
     void loadBitmap(Context context)
@@ -200,7 +214,7 @@ public class GalleryItem
             if ( tempContext instanceof GalleryActivity )
             {
                 GalleryActivity activity = (GalleryActivity) tempContext;
-                return activity.onGalleryItemLongClick( item );
+                return activity.onGalleryItemLongClick( this );
             }
             return false;
         }
@@ -224,6 +238,11 @@ public class GalleryItem
             mLoadBitMapTask.Shutdown();
         }
         
+        List<GalleryItem> getItems()
+        {
+            return mObjects;
+        }
+
         @Override
         public int getItemCount()
         {
@@ -275,7 +294,7 @@ public class GalleryItem
                     {
                         tv1.setText( item.toString().toUpperCase() );
                         tv1.setGravity(Gravity.BOTTOM);
-                        view.setClickable( false );
+                        view.setClickable( item.folderId != null );
                         view.setLongClickable( false );
                         view.setBackground( null );
                         tv1.setTextColor( activity.getColor( R.color.ra_blue ) );
@@ -298,17 +317,23 @@ public class GalleryItem
                         tv1.setTextSize( TypedValue.COMPLEX_UNIT_DIP, 13.0f*item.scale );
                         artView.setVisibility( View.VISIBLE );
 
-                        String progress = activity.getProgressLabel( item.md5 );
+                        String progress = item.folderId != null ? activity.getResources().getQuantityString(
+                                R.plurals.folder_games, item.folderGames, item.folderGames )
+                                : activity.getProgressLabel( item.md5 );
                         // The text area has a fixed height, so long names must leave room for the count
                         tv1.setMaxLines( progress != null ? 2 : Integer.MAX_VALUE );
                         if( progress != null )
                         {
-                            progressView.setText( activity.getString( R.string.galleryAchievements, progress ) );
+                            progressView.setText( item.folderId != null ? progress
+                                    : activity.getString( R.string.galleryAchievements, progress ) );
                             progressView.setTextSize( TypedValue.COMPLEX_UNIT_DIP, 11.0f*item.scale );
                             progressView.setVisibility( View.VISIBLE );
                         }
 
-                        artView.setImageResource( R.drawable.default_coverart );
+                        artView.setImageResource( item.folderId != null ? R.drawable.ic_folder_gold
+                                : R.drawable.default_coverart );
+                        artView.setScaleType( item.folderId != null ? ImageView.ScaleType.FIT_CENTER
+                                : ImageView.ScaleType.FIT_XY );
 
                         //Load the real cover art in a background task
                         mLoadBitMapTask.loadInBackGround(holder.hashCode(), item.artPath, artView);

@@ -26,6 +26,10 @@
         android:icon="@drawable/ic_settings"
         android:title="@string/menuItem_settings"/>
     <item
+        android:id="@+id/menuItem_moveToFolder"
+        android:icon="@drawable/ic_folder_new"
+        android:title="@string/folder_move"/>
+    <item
         android:id="@+id/menuItem_remove"
         android:icon="@drawable/ic_storage"
         android:title="@string/actionRemove_title"

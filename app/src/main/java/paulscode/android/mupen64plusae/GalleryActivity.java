@@ -20,6 +20,14 @@
  */
 package paulscode.android.mupen64plusae;
 
+import android.widget.ImageButton;
+import android.widget.Toast;
+import androidx.appcompat.app.AlertDialog;
+import androidx.recyclerview.widget.ItemTouchHelper;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import paulscode.android.mupen64plusae.util.GameFolders;
 import android.app.Activity;
 import android.content.Context;
 import android.content.DialogInterface;
@@ -102,6 +110,7 @@ public class GalleryActivity extends AppCompatActivity implements GameSidebarAct
 {
     // Saved instance states
     private static final String STATE_QUERY = "STATE_QUERY";
+    private static final String STATE_FOLDER = "STATE_FOLDER";
     private static final String STATE_SIDEBAR = "STATE_SIDEBAR";
     private static final String STATE_FILE_TO_DELETE = "STATE_FILE_TO_DELETE";
     private static final String STATE_CACHE_ROM_INFO_FRAGMENT = "STATE_CACHE_ROM_INFO_FRAGMENT";
@@ -143,6 +152,11 @@ public class GalleryActivity extends AppCompatActivity implements GameSidebarAct
     // Searching
     private SearchView mSearchView;
     private String mSearchQuery = "";
+
+    private GameFolders mFolders;
+    /** ID of the open folder, or null */
+    private String mOpenFolder;
+    private boolean mFoldersChanged;
 
     // Resizable gallery thumbnails
     public int galleryWidth;
@@ -369,6 +383,7 @@ public class GalleryActivity extends AppCompatActivity implements GameSidebarAct
             if( query != null )
                 mSearchQuery = query;
 
+            mOpenFolder = savedInstanceState.getString( STATE_FOLDER );
             mPathToDelete = savedInstanceState.getString( STATE_FILE_TO_DELETE );
             mRefreshNeeded = savedInstanceState.getBoolean(STATE_GALLERY_REFRESH_NEEDED);
             mGameStartedExternally = savedInstanceState.getBoolean(STATE_GAME_STARTED_EXTERNALLY);
@@ -385,6 +400,8 @@ public class GalleryActivity extends AppCompatActivity implements GameSidebarAct
         // Lay out the content
         setContentView( R.layout.gallery_activity );
         mGridView = findViewById( R.id.gridview );
+        mFolders = GameFolders.load( GameFolders.file( getFilesDir() ) );
+        mDragHelper.attachToRecyclerView( mGridView );
 
         FloatingActionButton floatingActionButton = findViewById(R.id.menuItem_refreshRoms);
 
@@ -609,6 +626,9 @@ public class GalleryActivity extends AppCompatActivity implements GameSidebarAct
                     mSearchQuery = "";
                     mSearchView.setQuery( mSearchQuery, true );
                 }
+                else if(mOpenFolder != null) {
+                    openFolder( null );
+                }
             }
         });
 
@@ -649,6 +669,12 @@ public class GalleryActivity extends AppCompatActivity implements GameSidebarAct
         refreshProgress(mRefreshNeeded);
         mAppUpdater.onResume();
 
+        if (mFoldersChanged) {
+            mFoldersChanged = false;
+            mFolders = GameFolders.load( GameFolders.file( getFilesDir() ) );
+            refreshGrid( mItemsCache, mRecentItemsCache );
+        }
+
         //mRefreshNeeded will be set to true whenever a game is launched
         if(mRefreshNeeded)
         {
@@ -678,6 +704,7 @@ public class GalleryActivity extends AppCompatActivity implements GameSidebarAct
             savedInstanceState.putString( STATE_QUERY, mSearchView.getQuery().toString() );
         if( mSelectedItem != null )
             savedInstanceState.putString( STATE_SIDEBAR, mSelectedItem.md5 );
+        savedInstanceState.putString(STATE_FOLDER, mOpenFolder);
         savedInstanceState.putBoolean(STATE_GALLERY_REFRESH_NEEDED, mRefreshNeeded);
         savedInstanceState.putBoolean(STATE_GAME_STARTED_EXTERNALLY, mGameStartedExternally);
         savedInstanceState.putString(STATE_FILE_TO_DELETE, mPathToDelete);
@@ -1035,6 +1062,8 @@ public class GalleryActivity extends AppCompatActivity implements GameSidebarAct
             confirmationDialog.show(fm, STATE_REMOVE_FROM_LIBRARY_DIALOG);
         } else if (menuItem.getItemId() == R.id.menuItem_createShortcut) {
             createGameShortcut(item);
+        } else if (menuItem.getItemId() == R.id.menuItem_moveToFolder) {
+            chooseFolder(item);
         }
     }
 
@@ -1061,6 +1090,11 @@ public class GalleryActivity extends AppCompatActivity implements GameSidebarAct
 
     public void onGalleryItemClick(GalleryItem item)
     {
+        if (item.folderId != null) {
+            openFolder( item.isHeading ? null : item.folderId );
+            return;
+        }
+
         mSelectedItem = item;
 
         // Show the game info sidebar
@@ -1097,8 +1131,16 @@ public class GalleryActivity extends AppCompatActivity implements GameSidebarAct
         mGameSidebar.setSelection(0);
     }
 
-    public boolean onGalleryItemLongClick( GalleryItem item )
+    public boolean onGalleryItemLongClick( GalleryItem.ViewHolder holder )
     {
+        final GalleryItem item = holder.item;
+        if (!mAppData.isAndroidTv) {
+            // Search results have no place of their own
+            if (!TextUtils.isEmpty( mSearchQuery ) || item.isHeading) return false;
+            mDragHelper.startDrag( holder );
+            return true;
+        }
+
         if (item.romUri == null) {
             return false;
         }
@@ -1117,6 +1159,109 @@ public class GalleryActivity extends AppCompatActivity implements GameSidebarAct
 
         mCacheRomInfoFragment.refreshRoms(searchUri, searchZips, downloadArt, clearGallery, searchSubdirectories,
                 searchSingleFile, mAppData, mGlobalPrefs);
+    }
+
+    private void openFolder( String id )
+    {
+        mOpenFolder = id;
+        mCurrentVisiblePosition = 0;
+        refreshGrid( mItemsCache, mRecentItemsCache );
+    }
+
+    /** Makes a folder, or changes the one that is open */
+    public void onFolderButtonClicked( View view )
+    {
+        mFoldersChanged = true;
+        startActivity( new Intent( this, FolderEditActivity.class )
+                .putExtra( FolderEditActivity.FOLDER_ID, mOpenFolder ) );
+    }
+
+    private void moveToFolder( String md5, String folderId )
+    {
+        mFolders.move( md5, folderId );
+        saveFolders();
+        final GridLayoutManager layoutManager = (GridLayoutManager) mGridView.getLayoutManager();
+        if (layoutManager != null) mCurrentVisiblePosition = Math.max( 0, layoutManager.findFirstVisibleItemPosition() );
+        refreshGrid( mItemsCache, mRecentItemsCache );
+    }
+
+    private void saveFolders()
+    {
+        if (!mFolders.save()) Toast.makeText( this, R.string.folder_saveFailed, Toast.LENGTH_LONG ).show();
+    }
+
+    /** Another way to use folders, for controllers and screen readers */
+    private void chooseFolder( GalleryItem item )
+    {
+        final List<GameFolders.Folder> folders = mFolders.folders();
+        final String[] names = new String[folders.size() + 1];
+        final GameFolders.Folder current = mFolders.folderOf( item.md5 );
+        names[0] = getString( R.string.folder_none );
+        for (int i = 0; i < folders.size(); i++) names[i + 1] = folders.get( i ).name;
+        new AlertDialog.Builder( this )
+                .setTitle( R.string.folder_move )
+                .setSingleChoiceItems( names, folders.indexOf( current ) + 1, (dialog, which) -> {
+                    dialog.dismiss();
+                    mDrawerLayout.closeDrawer( GravityCompat.START );
+                    mSelectedItem = null;
+                    moveToFolder( item.md5, which == 0 ? null : folders.get( which - 1 ).id );
+                } )
+                .setNegativeButton( android.R.string.cancel, null )
+                .show();
+    }
+
+    private final ItemTouchHelper mDragHelper = new ItemTouchHelper( new LibraryDrag( new LibraryDrag.Listener()
+    {
+        @Override
+        public void onDroppedOn( GalleryItem game, GalleryItem target )
+        {
+            moveToFolder( game.md5, target.isHeading ? null : target.folderId );
+        }
+
+        @Override
+        public void onReordered()
+        {
+            if (!(mGridView.getAdapter() instanceof GalleryItem.Adapter)) return;
+            final List<GalleryItem> items = ((GalleryItem.Adapter) mGridView.getAdapter()).getItems();
+            final List<String> order = new ArrayList<>();
+            for (GalleryItem item : items.subList( LibraryDrag.firstMovable( items ), items.size() )) {
+                final GameFolders.Folder folder = mFolders.find( item.folderId );
+                order.add( folder != null ? GameFolders.key( folder ) : item.md5 );
+            }
+            mFolders.setOrder( order, mOpenFolder );
+            saveFolders();
+        }
+    } ) );
+
+    /** Puts games in the player's order, with folders. The result is a new list. */
+    private List<GalleryItem> arrange( List<GalleryItem> games, List<GalleryItem> recentItems )
+    {
+        final Map<String, GalleryItem> byMd5 = new LinkedHashMap<>();
+        for (GalleryItem game : games) byMd5.put( game.md5, game );
+        final List<String> md5s = new ArrayList<>( byMd5.keySet() );
+        final List<GalleryItem> result = new ArrayList<>();
+        final GameFolders.Folder open = mFolders.find( mOpenFolder );
+
+        final List<String> arranged = mFolders.arrange( md5s, mOpenFolder );
+        if (open != null) {
+            result.add( new GalleryItem( this, getString( R.string.folder_back, open.name ), open.id, "",
+                    arranged.size(), true, 1.0f ) );
+            if (arranged.isEmpty()) result.add( new GalleryItem( this, getString( R.string.folder_empty ) ) );
+        } else if (mGlobalPrefs.isRecentShown && !recentItems.isEmpty()) {
+            result.add( new GalleryItem( this, getString( R.string.galleryRecentlyPlayed ) ) );
+            result.addAll( recentItems );
+            result.add( new GalleryItem( this, getString( R.string.galleryLibrary ) ) );
+        }
+
+        final Map<String, GameFolders.Folder> folders = new HashMap<>();
+        for (GameFolders.Folder folder : mFolders.folders()) folders.put( GameFolders.key( folder ), folder );
+        for (String key : arranged) {
+            final GameFolders.Folder folder = folders.get( key );
+            result.add( folder == null ? byMd5.get( key ) : new GalleryItem( this, folder.name, folder.id,
+                    folder.picture == null ? "" : new File( GameFolders.pictures( getFilesDir() ), folder.picture ).getPath(),
+                    mFolders.arrange( md5s, folder.id ).size(), false, mGlobalPrefs.coverArtScale ) );
+        }
+        return result;
     }
 
     /** @return For example "12 / 80", or null if there is nothing to show for this game */
@@ -1218,18 +1363,16 @@ public class GalleryActivity extends AppCompatActivity implements GameSidebarAct
 
     synchronized void refreshGrid(List<GalleryItem> items, List<GalleryItem> recentItems)
     {
-        if( mGlobalPrefs.isRecentShown && TextUtils.isEmpty(mSearchQuery) && recentItems.size() > 0 )
-        {
-            List<GalleryItem> combinedItems = new ArrayList<>();
+        if( mFolders.find( mOpenFolder ) == null )
+            mOpenFolder = null;
+        final ImageButton folderButton = findViewById( R.id.menuItem_folder );
+        final int folderAction = mOpenFolder == null ? R.string.folder_new : R.string.folder_edit;
+        folderButton.setImageResource( mOpenFolder == null ? R.drawable.ic_folder_new : R.drawable.ic_edit );
+        folderButton.setContentDescription( getString( folderAction ) );
+        folderButton.setTooltipText( getString( folderAction ) );
 
-            combinedItems.add( new GalleryItem( this, getString( R.string.galleryRecentlyPlayed ) ) );
-            combinedItems.addAll( recentItems );
-
-            combinedItems.add( new GalleryItem( this, getString( R.string.galleryLibrary ) ) );
-            combinedItems.addAll( items );
-
-            items = combinedItems;
-        }
+        if( TextUtils.isEmpty( mSearchQuery ) )
+            items = arrange( items, recentItems );
 
         // Allow the headings to take up the entire width of the layout
         final List<GalleryItem> finalItems = items;

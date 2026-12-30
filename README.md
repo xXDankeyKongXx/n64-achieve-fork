@@ -3,6 +3,7 @@
 An N64 emulator for Android with RetroAchievements built in, including
 hardcore mode and achievement progress in the games library. In development.
 
+- Current state and next steps: [HANDOFF.md](HANDOFF.md)
 - Design: [docs/superpowers/specs](docs/superpowers/specs)
 - Plan: [docs/superpowers/plans](docs/superpowers/plans)
 
