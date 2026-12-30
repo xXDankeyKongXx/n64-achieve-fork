@@ -1,5 +1,6 @@
 - New look in the colours of RetroAchievements.
 - The app can now update itself.
+- Portrait and landscape can each have their own on-screen button layout.
 - Hardcore mode is on by default once you sign in, with a switch in the pause menu.
 - RetroAchievements news when the app opens.
 - Tap your picture on the news page for your last 5 games, and again for your page.

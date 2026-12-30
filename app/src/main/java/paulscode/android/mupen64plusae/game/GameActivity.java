@@ -108,6 +108,7 @@ import paulscode.android.mupen64plusae.persistent.GamePrefs;
 import paulscode.android.mupen64plusae.persistent.GlobalPrefs;
 import paulscode.android.mupen64plusae.jni.CoreTypes.PakType;
 import paulscode.android.mupen64plusae.profile.ControllerProfile;
+import paulscode.android.mupen64plusae.profile.TouchscreenLayout;
 import paulscode.android.mupen64plusae.util.CountryCode;
 import paulscode.android.mupen64plusae.util.DisplayResolutionData;
 import paulscode.android.mupen64plusae.util.DisplayWrapper;
@@ -560,7 +561,8 @@ public class GameActivity extends AppCompatActivity implements PromptConfirmList
             // The touch map and overlay are needed to display frame rate and/or controls
             mTouchscreenMap = new VisibleTouchMap( this.getResources() );
             mTouchscreenMap.load( mGlobalPrefs.isCustomTouchscreenSkin ? null : this,
-                    mGlobalPrefs.touchscreenSkinPath, mGamePrefs.touchscreenProfile,
+                    mGlobalPrefs.touchscreenSkinPath,
+                    TouchscreenLayout.of( mGamePrefs.touchscreenProfile, TouchscreenLayout.isPortrait( this ) ),
                     mGlobalPrefs.isTouchscreenAnimated, mGlobalPrefs.touchscreenScale, mGlobalPrefs.touchscreenTransparency );
 
             mOverlay.initialize(mTouchscreenMap, !mGamePrefs.isTouchscreenHidden,

@@ -25,6 +25,7 @@ import android.app.AlertDialog.Builder;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.DialogInterface.OnClickListener;
+import android.content.pm.ActivityInfo;
 import android.graphics.Point;
 import android.graphics.Rect;
 import android.os.Bundle;
@@ -38,6 +39,7 @@ import android.view.View;
 import android.view.View.OnTouchListener;
 import android.widget.CheckBox;
 import android.widget.ImageView;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.FragmentManager;
@@ -97,6 +99,8 @@ public class TouchscreenProfileActivity extends AppCompatActivity implements OnT
     // Touchscreen profile objects
     private ConfigFile mConfigFile;
     private Profile mProfile;
+    /** Which of the profile's two layouts is being edited */
+    private boolean mPortrait;
     
     // User preferences wrapper
     private GlobalPrefs mGlobalPrefs;
@@ -163,7 +167,8 @@ public class TouchscreenProfileActivity extends AppCompatActivity implements OnT
             mConfigFile.save();
             section = mConfigFile.get( name );
         }
-        mProfile = new Profile( false, section );
+        mPortrait = TouchscreenLayout.isPortrait( this );
+        mProfile = TouchscreenLayout.of( new Profile( false, section ), mPortrait );
         
         // Define the map from N64 button indices to readable button names
         READABLE_NAMES.put( AbstractController.DPD_R, getString( R.string.controller_dpad ) );
@@ -201,6 +206,9 @@ public class TouchscreenProfileActivity extends AppCompatActivity implements OnT
         mPopupBeingShown = false;
 
         hideSystemBars();
+
+        Toast.makeText( this, mPortrait ? R.string.touchscreenProfileActivity_portraitHint
+                : R.string.touchscreenProfileActivity_landscapeHint, Toast.LENGTH_LONG ).show();
     }
     
     private void refresh()
@@ -255,6 +263,8 @@ public class TouchscreenProfileActivity extends AppCompatActivity implements OnT
     public void onPrepareMenuList(MenuListView listView)
     {
         Menu menu = listView.getMenu();
+        menu.findItem( R.id.menuItem_switchLayout ).setTitle( mPortrait
+                ? R.string.touchscreenProfileActivity_editLandscape : R.string.touchscreenProfileActivity_editPortrait );
         mSeparatedAB = Boolean.valueOf(mProfile.get("separateButtonsAB"));
         mSeparatedC = Boolean.valueOf(mProfile.get("separateButtonsC"));
 
@@ -323,6 +333,10 @@ public class TouchscreenProfileActivity extends AppCompatActivity implements OnT
     {
         if (item.getItemId() == R.id.menuItem_globalSettings) {
             ActivityHelper.startTouchscreenPrefsActivity( this );
+        } else if (item.getItemId() == R.id.menuItem_switchLayout) {
+            // The screen opens again turned the other way, with that layout
+            setRequestedOrientation( mPortrait ? ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
+                    : ActivityInfo.SCREEN_ORIENTATION_SENSOR_PORTRAIT );
         } else if (item.getItemId() == R.id.menuItem_sensorConfiguration) {
             new SensorConfigurationDialog(this, mProfile).show();
         } else if (item.getItemId() == R.id.menuItem_buttonsConfiguration) {
@@ -526,7 +540,8 @@ public class TouchscreenProfileActivity extends AppCompatActivity implements OnT
                 else
                 {
                     int resId = R.menu.touchscreen_profile_activity;
-                    int stringId = R.string.touchscreenProfileActivity_menuTitle;
+                    int stringId = mPortrait ? R.string.touchscreenProfileActivity_portrait
+                            : R.string.touchscreenProfileActivity_landscape;
                     
                     MenuDialogFragment menuDialogFragment = MenuDialogFragment.newInstance(0,
                        getString(stringId), resId);

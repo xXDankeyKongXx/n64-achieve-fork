@@ -6,7 +6,7 @@ rules for screens: RA colours, and screenshots with every visual change.
 
 ## State
 
-- All 100 app tests pass and the arm64 debug app builds. They were run just before this was written.
+- All 103 app tests pass and the arm64 debug app builds. They were run just before this was written.
 - **The app has never run on a phone or emulator.** Tests open the real screens on a computer, but
   can't run games. No real RA sign-in has been tried, and the GitHub build has never run.
 - News, in-app updates, the new look, folders, Friends and Leaderboards haven't been reviewed by anyone else.
@@ -23,6 +23,7 @@ This is what the owner asked for last.
 | News page: the player's RA picture next to the game pak. First tap shows their last 5 games in a grid, second tap opens their RA page | Done, not tried with a real account |
 | Side menu: Friends, with each friend's score and last 5 games | Done, not tried with a real account |
 | Side menu: Leaderboards | Done, not tried with a real account |
+| Button mapping for both horizontal and vertical play | On-screen buttons done, not tried on a phone. Physical controllers use one mapping for both |
 
 Friends, leaderboards and the profile, for anyone changing them:
 
@@ -33,6 +34,9 @@ Friends, leaderboards and the profile, for anyone changing them:
 - The second tap also closes the games, so the next tap shows them again.
 - Leaderboards also ranks the player among their friends. The owner didn't ask for that; it is there
   because it works without a key.
+
+Touch layouts: a touchscreen profile holds both. Portrait keys start with `portrait-` and are only
+written once portrait is first changed; until then it uses the landscape layout. See `profile/TouchscreenLayout`.
 
 Folders, for anyone changing them:
 

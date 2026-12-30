@@ -14,6 +14,7 @@ What it adds to M64Plus FZ:
 - RetroAchievements news when the app opens, with your last 5 games behind your picture.
 - Friends and leaderboards in the side menu.
 - Achievement progress under each game in the library.
+- Separate on-screen button layouts for portrait and landscape.
 - New unlocks show in the pause-menu list straight away.
 
 RetroAchievements has not approved this app, so unlocks may only count as

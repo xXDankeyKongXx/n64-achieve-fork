@@ -1041,6 +1041,12 @@
 
     <!-- Touchscreen Profile Activity -->
     <string name="touchscreenProfileActivity_menuTitle">Choose an option</string>
+    <string name="touchscreenProfileActivity_portrait">Portrait layout</string>
+    <string name="touchscreenProfileActivity_landscape">Landscape layout</string>
+    <string name="touchscreenProfileActivity_editPortrait">Edit portrait layout</string>
+    <string name="touchscreenProfileActivity_editLandscape">Edit landscape layout</string>
+    <string name="touchscreenProfileActivity_portraitHint">Portrait layout. Drag a button to move it, or tap an empty spot for options.</string>
+    <string name="touchscreenProfileActivity_landscapeHint">Landscape layout. Drag a button to move it, or tap an empty spot for options.</string>
     <string name="touchscreenProfileActivity_buttons">Buttons</string>
     <string name="touchscreenProfileActivity_remove">Remove</string>
     <string name="touchscreenProfileActivity_horizontalSlider">Horizontal: %1$d %%</string>

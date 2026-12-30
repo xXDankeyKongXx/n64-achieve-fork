@@ -23,6 +23,7 @@ package paulscode.android.mupen64plusae.profile;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Set;
 
 import paulscode.android.mupen64plusae.persistent.ConfigFile;
 import paulscode.android.mupen64plusae.persistent.ConfigFile.ConfigSection;
@@ -142,7 +143,7 @@ public class Profile implements Comparable<Profile>
      */
     public boolean getBoolean( String key, boolean defaultValue )
     {
-        String value = data.get( key );
+        String value = get( key );
         return SafeMethods.toBoolean( value, defaultValue );
     }
     
@@ -151,7 +152,7 @@ public class Profile implements Comparable<Profile>
      */
     public int getInt( String key, int defaultValue )
     {
-        String value = data.get( key );
+        String value = get( key );
         return SafeMethods.toInt( value, defaultValue );
     }
     
@@ -160,7 +161,7 @@ public class Profile implements Comparable<Profile>
      */
     public float getFloat( String key, int defaultValue )
     {
-        String value = data.get( key );
+        String value = get( key );
         return SafeMethods.toFloat( value, defaultValue );
     }
     
@@ -197,6 +198,11 @@ public class Profile implements Comparable<Profile>
     public void putFloat( String key, float value )
     {
         put( key, String.valueOf( value ) );
+    }
+    
+    Set<String> keys()
+    {
+        return data.keySet();
     }
     
     /**

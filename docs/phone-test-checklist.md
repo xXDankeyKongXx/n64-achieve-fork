@@ -37,6 +37,15 @@ These need a real phone, a RetroAchievements account and your own N64 games.
 - [ ] Text is easy to read on every settings page, pop-up and the side menus.
 - [ ] The pause menu over a game still looks right.
 
+## Portrait and landscape buttons
+Set Display > Screen orientation to Auto, then copy a touchscreen profile and select the copy.
+- [ ] Open the copy, hold the phone upright and move a button. Turn the phone:
+      the landscape layout hasn't changed.
+- [ ] Tapping an empty spot offers "Edit landscape layout" or "Edit portrait
+      layout", and the screen turns to it.
+- [ ] In a game, turning the phone switches layouts and the buttons work where
+      they are drawn.
+
 ## Hardcore on
 - [ ] Starting a game says hardcore is on.
 - [ ] Play, exit, start again: the game begins at its title screen.
