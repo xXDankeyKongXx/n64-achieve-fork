@@ -23,6 +23,7 @@ package paulscode.android.mupen64plusae.profile;
 import paulscode.android.mupen64plusae.input.map.InputMap;
 import paulscode.android.mupen64plusae.persistent.ConfigFile.ConfigSection;
 
+/** Portrait can have its own map. Until it does, it uses the landscape one. The rest is shared. */
 public class ControllerProfile extends Profile
 {
     private static final int DEFAULT_DEADZONE = 15;
@@ -30,14 +31,22 @@ public class ControllerProfile extends Profile
     private static final int DEFAULT_SENSITIVITY = 100;
     
     private static final String KEY_MAP = "map";
+    private static final String KEY_PORTRAIT_MAP = "portrait-map";
+    /** Set while portrait has its own map */
+    private static final String KEY_SEPARATE = "portraitMapping";
     private static final String KEY_AUTO_DEADZONE = "auto_deadzone";
     private static final String KEY_DEADZONE = "deadzone";
     private static final String KEY_SENSITIVITY_X = "sensitivity_x";
     private static final String KEY_SENSITIVITY_Y = "sensitivity_y";
     
-    public InputMap getMap()
+    public InputMap getMap( boolean portrait )
     {
-        return new InputMap( get( KEY_MAP ) );
+        return new InputMap( get( portrait && hasPortraitMap() ? KEY_PORTRAIT_MAP : KEY_MAP ) );
+    }
+
+    public boolean hasPortraitMap()
+    {
+        return getBoolean( KEY_SEPARATE, false );
     }
     
     public int getDeadzone()
@@ -60,9 +69,22 @@ public class ControllerProfile extends Profile
         return getInt( KEY_SENSITIVITY_Y, DEFAULT_SENSITIVITY );
     }
     
-    void putMap( InputMap map )
+    void putMap( InputMap map, boolean portrait )
     {
-        put( KEY_MAP, map.serialize() );
+        if( portrait )
+        {
+            // Leaving it as it was doesn't make it separate
+            if( !hasPortraitMap() && map.serialize().equals( getMap( false ).serialize() ) )
+                return;
+            putBoolean( KEY_SEPARATE, true );
+        }
+        put( portrait ? KEY_PORTRAIT_MAP : KEY_MAP, map.serialize() );
+    }
+
+    /** Makes portrait use the landscape map again */
+    void dropPortraitMap()
+    {
+        putBoolean( KEY_SEPARATE, false );
     }
     
     void putDeadzone( int deadzone )

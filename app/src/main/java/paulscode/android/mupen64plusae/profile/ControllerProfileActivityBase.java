@@ -20,6 +20,8 @@
  */
 package paulscode.android.mupen64plusae.profile;
 
+import com.google.android.material.tabs.TabLayout;
+import android.view.View;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.os.Bundle;
@@ -61,7 +63,9 @@ public abstract class ControllerProfileActivityBase extends AppCompatActivity im
 {
     public static final String STATE_SELECTED_POPUP_INDEX = "STATE_SELECTED_POPUP_INDEX";
     public static final String STATE_PROMPT_INPUT_CODE_DIALOG = "STATE_PROMPT_INPUT_CODE_DIALOG";
+    private static final String STATE_PORTRAIT = "STATE_PORTRAIT";
     private static final int UNMAP_ALL_CONFIRM_DIALOG_ID = 0;
+    private static final int USE_LANDSCAPE_CONFIRM_DIALOG_ID = 1;
     private static final String UNMAP_ALL_CONFIRM_DIALOG_STATE = "UNMAP_ALL_CONFIRM_DIALOG_STATE";
 
     // Slider limits
@@ -97,6 +101,10 @@ public abstract class ControllerProfileActivityBase extends AppCompatActivity im
     protected boolean mExitMenuItemVisible = false;
     
     private int mSelectedPopupIndex = 0;
+
+    /** Whether the map for portrait is being edited. This doesn't depend on how the phone is held. */
+    protected boolean mPortrait = false;
+    private TextView mPortraitHint;
 
     @Override
     protected void attachBaseContext(Context newBase) {
@@ -145,10 +153,12 @@ public abstract class ControllerProfileActivityBase extends AppCompatActivity im
 
             if (savedInstanceState != null) {
                 mSelectedPopupIndex = savedInstanceState.getInt(STATE_SELECTED_POPUP_INDEX);
+                mPortrait = savedInstanceState.getBoolean(STATE_PORTRAIT);
             }
 
             // Initialize the layout
             initLayout();
+            initTabs( appData.isAndroidTv );
 
             // Add the toolbar to the activity (which supports the fancy menu/arrow animation)
             Toolbar toolbar = findViewById(R.id.toolbar);
@@ -172,6 +182,7 @@ public abstract class ControllerProfileActivityBase extends AppCompatActivity im
     public void onSaveInstanceState( Bundle savedInstanceState )
     {
         savedInstanceState.putInt(STATE_SELECTED_POPUP_INDEX, mSelectedPopupIndex);
+        savedInstanceState.putBoolean(STATE_PORTRAIT, mPortrait);
         
         super.onSaveInstanceState( savedInstanceState );
     }
@@ -187,12 +198,45 @@ public abstract class ControllerProfileActivityBase extends AppCompatActivity im
     }
     
     abstract void initLayout();
+
+    private void initTabs( boolean isTv )
+    {
+        final TabLayout tabs = findViewById( R.id.orientationTabs );
+        mPortraitHint = findViewById( R.id.portraitHint );
+
+        // Not all layouts include the tabs, and a TV can't be turned
+        if( tabs == null )
+            return;
+        tabs.setVisibility( isTv ? View.GONE : View.VISIBLE );
+        tabs.addTab( tabs.newTab().setText( R.string.displayOrientation_entryLandscape ), !mPortrait );
+        tabs.addTab( tabs.newTab().setText( R.string.displayOrientation_entryPortrait ), mPortrait );
+        tabs.addOnTabSelectedListener( new TabLayout.OnTabSelectedListener()
+        {
+            @Override
+            public void onTabSelected( TabLayout.Tab tab )
+            {
+                mPortrait = tab.getPosition() == 1;
+                refreshAllButtons( false );
+            }
+
+            @Override
+            public void onTabUnselected( TabLayout.Tab tab )
+            {
+            }
+
+            @Override
+            public void onTabReselected( TabLayout.Tab tab )
+            {
+            }
+        } );
+    }
     
     @Override
     public boolean onCreateOptionsMenu( Menu menu )
     {
         getMenuInflater().inflate( R.menu.controller_profile_activity, menu );
         menu.findItem( R.id.menuItem_exit ).setVisible( mExitMenuItemVisible );
+        menu.findItem( R.id.menuItem_useLandscape ).setVisible( mPortrait && mProfile != null && mProfile.hasPortraitMap() );
         return super.onCreateOptionsMenu( menu );
     }
     
@@ -202,6 +246,11 @@ public abstract class ControllerProfileActivityBase extends AppCompatActivity im
         int itemId = item.getItemId();
         if (itemId == R.id.menuItem_unmapAll) {
             unmapAll();
+            return true;
+        } else if (itemId == R.id.menuItem_useLandscape) {
+            ConfirmationDialog.newInstance( USE_LANDSCAPE_CONFIRM_DIALOG_ID, getString( R.string.confirm_title ),
+                    getString( R.string.controllerProfile_useLandscapeMessage ) )
+                    .show( getSupportFragmentManager(), UNMAP_ALL_CONFIRM_DIALOG_STATE );
             return true;
         } else if (itemId == R.id.menuItem_deadzone) {
             setDeadzone();
@@ -237,8 +286,13 @@ public abstract class ControllerProfileActivityBase extends AppCompatActivity im
         if( id == UNMAP_ALL_CONFIRM_DIALOG_ID &&
             which == DialogInterface.BUTTON_POSITIVE )
         {
-            mProfile.putMap( new InputMap() );
+            mProfile.putMap( new InputMap(), mPortrait );
             refreshAllButtons(false);
+        }
+        else if( id == USE_LANDSCAPE_CONFIRM_DIALOG_ID && which == DialogInterface.BUTTON_POSITIVE )
+        {
+            mProfile.dropPortraitMap();
+            refreshAllButtons( false );
         }
     }
     
@@ -285,7 +339,7 @@ public abstract class ControllerProfileActivityBase extends AppCompatActivity im
 
     protected void popupListener( CharSequence title, final int index )
     {
-        final InputMap map = mProfile.getMap();
+        final InputMap map = mProfile.getMap( mPortrait );
         mSelectedPopupIndex = index;
         String message = getString( R.string.inputMapActivity_popupMessage,
                 map.getMappedCodeInfo( index ) );
@@ -303,12 +357,12 @@ public abstract class ControllerProfileActivityBase extends AppCompatActivity im
     {
         if( which != DialogInterface.BUTTON_NEGATIVE )
         {
-            InputMap map = mProfile.getMap();
+            InputMap map = mProfile.getMap( mPortrait );
             if( which == DialogInterface.BUTTON_POSITIVE )
                 map.map( inputCode, mSelectedPopupIndex );
             else
                 map.unmapCommand( mSelectedPopupIndex );
-            mProfile.putMap( map );
+            mProfile.putMap( map, mPortrait );
             refreshAllButtons(true);
         }
     }
@@ -355,7 +409,7 @@ public abstract class ControllerProfileActivityBase extends AppCompatActivity im
     
     private void refreshButton( int inputCode, float strength )
     {
-        int command = mProfile.getMap().get( inputCode );
+        int command = mProfile.getMap( mPortrait ).get( inputCode );
         if( command != InputMap.UNMAPPED )
         {
             InputEntry entry = mEntryMap.get( inputCode );
@@ -388,8 +442,11 @@ public abstract class ControllerProfileActivityBase extends AppCompatActivity im
 
     protected void refreshAllButtons(boolean incrementSelection)
     {
-        final InputMap map = mProfile.getMap();
+        final InputMap map = mProfile.getMap( mPortrait );
         mStrengthCalculator = new InputStrengthCalculator( map, mEntryMap );
+        if( mPortraitHint != null )
+            mPortraitHint.setVisibility( mPortrait && !mProfile.hasPortraitMap() ? View.VISIBLE : View.GONE );
+        invalidateOptionsMenu();
         for( int i = 0; i < mN64Buttons.length; i++ )
         {
             refreshButton( mN64Buttons[i], 0, map.isMapped( i ) );

@@ -24,7 +24,7 @@ This is what the owner asked for last.
 | Tap a game: rename it, choose its box art, see its achievements | Done, not tried on a phone or with a real account |
 | Side menu: Friends, with each friend's score and last 5 games | Done, not tried with a real account |
 | Side menu: Leaderboards | Done, not tried with a real account |
-| Button mapping for both horizontal and vertical play | On-screen buttons done, not tried on a phone. Physical controllers use one mapping for both |
+| Button mapping for both horizontal and vertical play | On-screen buttons and physical controllers done, not tried on a phone |
 
 Friends, leaderboards and the profile, for anyone changing them:
 
@@ -38,6 +38,11 @@ Friends, leaderboards and the profile, for anyone changing them:
 
 Touch layouts: a touchscreen profile holds both. Portrait keys start with `portrait-` and are only
 written once portrait is first changed; until then it uses the landscape layout. See `profile/TouchscreenLayout`.
+
+Controller mappings work the same way: `ControllerProfile` keeps a `portrait-map`, used while
+`portraitMapping` is true. Dead zone and sensitivity are shared. The tabs are in
+`ControllerProfileActivityBase`. When the phone turns, `GameActivity.onStop` lets go of held buttons,
+as their release would be read with the other mapping.
 
 Names, box art and achievements, for anyone changing them:
 

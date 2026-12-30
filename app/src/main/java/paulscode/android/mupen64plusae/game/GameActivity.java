@@ -194,6 +194,8 @@ public class GameActivity extends AppCompatActivity implements PromptConfirmList
     private VisibleTouchMap mTouchscreenMap;
     private KeyProvider mKeyProvider;
     private AxisProvider mAxisProvider;
+    /** The ones whose buttons change when the phone is turned */
+    private final ArrayList<PeripheralController> mTurningControllers = new ArrayList<>();
     TouchController mTouchscreenController;
     private SensorController mSensorController;
     private long mLastTouchTime;
@@ -745,6 +747,11 @@ public class GameActivity extends AppCompatActivity implements PromptConfirmList
             }
 
             mCoreFragment.pauseEmulator();
+        }
+
+        // A button that is down now would be let go under the other mapping, and so stay down
+        if (this.isChangingConfigurations()) {
+            for (PeripheralController controller : mTurningControllers) controller.releaseAll();
         }
 
         if (mSensorController != null) {
@@ -1819,10 +1826,11 @@ public class GameActivity extends AppCompatActivity implements PromptConfirmList
     private void initSingleController(int player, ControllerProfile p)
     {
         if(p != null) {
-           new PeripheralController( mCoreFragment, mGameSurface, mGlobalPrefs, mRomGoodName,
-                   player, mGamePrefs.playerMap, p.getMap(), p.getAutoDeadzone(),
+           final PeripheralController controller = new PeripheralController( mCoreFragment, mGameSurface, mGlobalPrefs, mRomGoodName,
+                   player, mGamePrefs.playerMap, p.getMap( TouchscreenLayout.isPortrait( this ) ), p.getAutoDeadzone(),
                    p.getDeadzone(), p.getSensitivityX(), p.getSensitivityY(), mGlobalPrefs.holdControllerBottons,
                    mOverlay, this, null, mKeyProvider, mAxisProvider);
+            if (p.hasPortraitMap()) mTurningControllers.add(controller);
             Log.i(TAG, "Player " + player + " controller has been enabled");
         }
     }

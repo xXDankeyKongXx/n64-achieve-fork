@@ -1052,6 +1052,9 @@
 
     <!-- Touchscreen Profile Activity -->
     <string name="touchscreenProfileActivity_menuTitle">Choose an option</string>
+    <string name="controllerProfile_portraitHint">Portrait uses your landscape buttons until you change one here.</string>
+    <string name="controllerProfile_useLandscape">Use landscape buttons</string>
+    <string name="controllerProfile_useLandscapeMessage">Portrait will use your landscape buttons again. The buttons you set for portrait will be lost.</string>
     <string name="touchscreenProfileActivity_portrait">Portrait layout</string>
     <string name="touchscreenProfileActivity_landscape">Landscape layout</string>
     <string name="touchscreenProfileActivity_editPortrait">Edit portrait layout</string>

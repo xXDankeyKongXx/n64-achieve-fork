@@ -45,6 +45,10 @@ Set Display > Screen orientation to Auto, then copy a touchscreen profile and se
       layout", and the screen turns to it.
 - [ ] In a game, turning the phone switches layouts and the buttons work where
       they are drawn.
+- [ ] Copy a controller profile, open the copy and change a button under
+      Portrait. Landscape hasn't changed. Select the copy for player 1.
+- [ ] In a game, turning the phone switches the controller's buttons.
+- [ ] Hold a controller button, turn the phone, let go: it doesn't stay down.
 
 ## Hardcore on
 - [ ] Starting a game says hardcore is on.

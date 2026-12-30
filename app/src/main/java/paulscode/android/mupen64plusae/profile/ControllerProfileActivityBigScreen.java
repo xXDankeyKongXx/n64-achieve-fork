@@ -58,9 +58,9 @@ public class ControllerProfileActivityBigScreen extends ControllerProfileActivit
     @Override
     public boolean onItemLongClick(AdapterView<?> parent, View view, int position, long id)
     {        
-        final InputMap map = mProfile.getMap();
+        final InputMap map = getMap();
         map.unmapCommand( mCommandIndices[position] );
-        mProfile.putMap( map );
+        mProfile.putMap( map, mPortrait );
         refreshAllButtons(false);
         
         return true;
@@ -68,7 +68,7 @@ public class ControllerProfileActivityBigScreen extends ControllerProfileActivit
     
     private InputMap getMap()
     {
-        return mProfile.getMap();
+        return mProfile.getMap( mPortrait );
     }
     
     @Override

@@ -414,6 +414,37 @@ public class PeripheralController extends AbstractController implements
         }
     }
 
+    /** Lets go of everything held on this controller */
+    public void releaseAll()
+    {
+        boolean changed = false;
+        for( int i = 0; i < mEntryMap.size(); i++ )
+        {
+            final InputEntry entry = mEntryMap.valueAt( i );
+            final boolean wasDown = entry.getStrength().get() > AbstractProvider.STRENGTH_THRESHOLD;
+            entry.getStrength().set( 0 );
+            if( !wasDown )
+                continue;
+            if( entry.mN64Index >= 0 && entry.mN64Index < NUM_N64_BUTTONS )
+            {
+                mState.buttons[entry.mN64Index] = false;
+                changed = true;
+            }
+            else if( mPlayerNumber == 1 && entry.mN64Index == InputMap.FUNC_FAST_FORWARD )
+                mCoreFragment.fastForward( false );
+            else if( mPlayerNumber == 1 && entry.mN64Index == InputMap.FUNC_GAMESHARK )
+                mCoreFragment.emuGameShark( false );
+        }
+        if( mStrengthXpos != 0 || mStrengthXneg != 0 || mStrengthYpos != 0 || mStrengthYneg != 0 )
+        {
+            mStrengthXpos = mStrengthXneg = mStrengthYpos = mStrengthYneg = 0;
+            mState.axisFractionX = mState.axisFractionY = 0;
+            changed = true;
+        }
+        if( changed )
+            notifyChanged( mIsAnalogDigitalInput );
+    }
+
     private static float getAutoDeadZone(int source, InputDevice device, int axis)
     {
         final InputDevice.MotionRange range = device != null ? device.getMotionRange(axis, source) : null;

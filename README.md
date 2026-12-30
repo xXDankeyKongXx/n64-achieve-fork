@@ -15,7 +15,7 @@ What it adds to M64Plus FZ:
 - Friends and leaderboards in the side menu.
 - Tap a game to see its achievements, rename it, or give it your own box art.
 - Achievement progress under each game in the library.
-- Separate on-screen button layouts for portrait and landscape.
+- Separate on-screen button layouts and controller mappings for portrait and landscape.
 - New unlocks show in the pause-menu list straight away.
 
 RetroAchievements has not approved this app, so unlocks may only count as
