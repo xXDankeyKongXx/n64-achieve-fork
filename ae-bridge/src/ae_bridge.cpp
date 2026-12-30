@@ -19,6 +19,7 @@
 #include <m64p_frontend.h>
 #include <m64p_debugger.h>
 #include <rc_client.h>
+#include "ae_ra_session.h"
 #include <rc_consoles.h>
 
 extern "C" void ra_set_rich_presence_enabled(rc_client_t* client, int enabled);
@@ -83,16 +84,7 @@ static std::string g_achievements_json;
 
 static std::string g_ra_host_override;
 
-// Achievements from this ID up are messages from the server, such as "Unknown Emulator".
-// RC_CLIENT_ACHIEVEMENT_WARNING_ID in rc_client.c, not in the public header.
-static const uint32_t RA_WARNING_ID = 101000001u;
-static std::string g_ra_warning;
-
-// rcheevos stops processing after a hardcore switch until rc_client_reset is called. The core
-// restarts the game on its next interrupt, so wait for some frames of the restarted game;
-// otherwise memory from before the restart could unlock achievements.
-static const int RA_RESET_FRAMES = 10;
-static int g_ra_reset_frames_left = 0;
+static RaResetDelay g_ra_reset_delay;
 
 // Restore requested before the game finished identifying; applied on game load.
 static std::string g_pending_progress_path;
@@ -212,7 +204,7 @@ static void ra_event_handler(const rc_client_event_t* event, rc_client_t* client
             break;
         }
         case RC_CLIENT_EVENT_RESET:
-            g_ra_reset_frames_left = RA_RESET_FRAMES;
+            g_ra_reset_delay.start();
             break;
         case RC_CLIENT_EVENT_SERVER_ERROR:
             if (event->server_error) {
@@ -329,9 +321,10 @@ static void ra_login_callback(int result, const char* error_message,
 // Tells the player if the server says this emulator can't earn hardcore unlocks
 static void ra_report_warning() {
     if (!g_rc_client || !rc_client_get_hardcore_enabled(g_rc_client)) return;
-    if (g_ra_warning.empty() || !g_ra_class || !g_ra_emulator_warning) return;
+    const std::string warning = ra_emulator_warning(g_rc_client);
+    if (warning.empty() || !g_ra_class || !g_ra_emulator_warning) return;
     bool attached; JNIEnv* env = ra_get_env(&attached);
-    jstring title = env->NewStringUTF(g_ra_warning.c_str());
+    jstring title = env->NewStringUTF(warning.c_str());
     env->CallStaticVoidMethod(g_ra_class, g_ra_emulator_warning, title);
     env->DeleteLocalRef(title);
     if (attached) mJavaVM->DetachCurrentThread();
@@ -346,8 +339,7 @@ extern "C" DECLSPEC void rcheevosInit(const char* username, const char* token) {
     g_has_pending_progress = false;
     g_pending_progress_path.clear();
     g_achievements_json.clear();
-    g_ra_warning.clear();
-    g_ra_reset_frames_left = 0;
+    g_ra_reset_delay = RaResetDelay();
     g_rc_client = rc_client_create(ra_read_memory, ra_server_call);
     rc_client_enable_logging(g_rc_client, RC_CLIENT_LOG_LEVEL_INFO, ra_log_callback);
     rc_client_set_hardcore_enabled(g_rc_client, 0);
@@ -434,17 +426,6 @@ static void ra_game_loaded_callback(int result, const char* error_message,
         ra_apply_progress_file(pending.empty() ? nullptr : pending.c_str());
     }
 
-    auto esc = [](const char* s) -> std::string {
-        std::string out;
-        if (!s) return out;
-        for (; *s; ++s) {
-            if (*s == '"') out += "\\\"";
-            else if (*s == '\\') out += "\\\\";
-            else out += *s;
-        }
-        return out;
-    };
-
     // Create the achievement list first so we can read the primary subset ID.
     // game->id is the website game ID; the primary subset has its own internal ID
     // that only appears in bucket->subset_id — it is not the same value.
@@ -465,40 +446,7 @@ static void ra_game_loaded_callback(int result, const char* error_message,
     int earned      = (int)summary.num_unlocked_achievements;
     int unsupported = (int)summary.num_unsupported_achievements;
 
-    // Build JSON for the primary bucket, skipping warning achievements so the
-    // list count matches the summary counts above.
-    g_achievements_json.clear();
-    g_achievements_json += '[';
-
-    if (list) {
-        bool first = true;
-        for (uint32_t b = 0; b < list->num_buckets; b++) {
-            const rc_client_achievement_bucket_t* bucket = &list->buckets[b];
-            if (bucket->subset_id != primary_id) continue;
-            for (uint32_t a = 0; a < bucket->num_achievements; a++) {
-                const rc_client_achievement_t* ach = bucket->achievements[a];
-                // RC_CLIENT_ACHIEVEMENT_WARNING_ID = 101000001 (rc_client.c, not public header).
-                // The summary API already excludes these; skip them here to keep counts consistent.
-                if (ach->id >= RA_WARNING_ID) {
-                    if (g_ra_warning.empty() && ach->title) g_ra_warning = ach->title;
-                    continue;
-                }
-                bool unlocked = (ach->state == RC_CLIENT_ACHIEVEMENT_STATE_UNLOCKED);
-                if (!first) g_achievements_json += ',';
-                first = false;
-                char buf[32];
-                snprintf(buf, sizeof(buf), "%u", ach->points);
-                const char* badge = unlocked ? ach->badge_url : ach->badge_locked_url;
-                g_achievements_json += "{\"t\":\"" + esc(ach->title) + "\""
-                    + ",\"d\":\"" + esc(ach->description) + "\""
-                    + ",\"p\":" + buf
-                    + ",\"b\":\"" + esc(badge ? badge : "") + "\""
-                    + ",\"u\":" + (unlocked ? "1" : "0") + "}";
-            }
-        }
-        rc_client_destroy_achievement_list(list);
-    }
-    g_achievements_json += ']';
+    rc_client_destroy_achievement_list(list);
 
     bool attached;
     JNIEnv* env = ra_get_env(&attached);
@@ -524,7 +472,9 @@ extern "C" DECLSPEC void rcheevosLoadGameData(const uint8_t* data, uint32_t size
 // JNA-callable: returns the achievement list as a JSON array (valid until next call)
 extern "C" DECLSPEC const char* rcheevosGetAchievementsJson() {
     std::lock_guard<std::recursive_mutex> lock(g_ra_mutex);
-    return g_achievements_json.empty() ? "[]" : g_achievements_json.c_str();
+    // Built on every call so that it includes unlocks made since the game loaded
+    g_achievements_json = ra_achievements_json(g_rc_client);
+    return g_achievements_json.c_str();
 }
 
 // JNA-callable: Java delivers the HTTP response for a pending server call
@@ -1125,11 +1075,8 @@ extern DECLSPEC m64p_error VidExtFuncGLSwapBuf()
 		if (g_rc_client) {
 			if (isPaused)
 				rc_client_idle(g_rc_client);
-			else {
-				if (g_ra_reset_frames_left > 0 && --g_ra_reset_frames_left == 0)
-					rc_client_reset(g_rc_client);
-				rc_client_do_frame(g_rc_client);
-			}
+			else
+				g_ra_reset_delay.processFrame(g_rc_client);
 		}
 	}
 
