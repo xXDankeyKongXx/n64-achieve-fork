@@ -446,7 +446,7 @@ static void ra_game_loaded_callback(int result, const char* error_message,
     int earned      = (int)summary.num_unlocked_achievements;
     int unsupported = (int)summary.num_unsupported_achievements;
 
-    rc_client_destroy_achievement_list(list);
+    if (list) rc_client_destroy_achievement_list(list);
 
     bool attached;
     JNIEnv* env = ra_get_env(&attached);

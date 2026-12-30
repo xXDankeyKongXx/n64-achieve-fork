@@ -117,6 +117,7 @@ dependencies {
     }
     implementation 'net.java.dev.jna:jna:5.19.1@aar'
     testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.json:json:20240303' // Android's own classes are stubs in unit tests
     implementation project(':ae-bridge')
     implementation project(':miniupnp-bridge')
     implementation project(':mupen64plus-audio-android')
