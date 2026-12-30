@@ -19,6 +19,10 @@ These need a real phone, a RetroAchievements account and your own N64 games.
 - [ ] A game shortcut on the home screen skips the news.
 - [ ] The library's side menu can open the news again.
 
+## Look
+- [ ] Text is easy to read on every settings page, pop-up and the side menus.
+- [ ] The pause menu over a game still looks right.
+
 ## Hardcore on
 - [ ] Starting a game says hardcore is on.
 - [ ] Play, exit, start again: the game begins at its title screen.

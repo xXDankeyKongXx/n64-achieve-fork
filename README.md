@@ -21,7 +21,8 @@ The app offers new versions itself. To publish one, follow
 [Publishing](docs/superpowers/specs/2026-12-30-in-app-updates-design.md).
 
 To build it, see [.github/workflows/build.yml](.github/workflows/build.yml).
-Tests: `./gradlew :app:testDebugUnitTest` and `ae-bridge/test/run.sh`. Before
+Tests: `./gradlew :app:testDebugUnitTest` and `ae-bridge/test/run.sh`. The first also
+saves screenshots to `app/build/screenshots`. Before
 a release, go through the [phone checklist](docs/phone-test-checklist.md).
 
 Based on [M64Plus FZ](https://github.com/mupen64plus-ae/mupen64plus-ae) by its

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:background="?attr/selectableItemBackground"
+    android:background="@drawable/bg_card"
+    android:foreground="?attr/selectableItemBackground"
     android:focusable="true"
     android:id="@+id/galleryItem"
     android:layout_width="wrap_content"
@@ -29,7 +30,8 @@
             android:layout_height="wrap_content"
             android:ellipsize="end"
             android:text="@string/galleryItemAdapter_dummyText"
-            android:textAppearance="?android:attr/textAppearanceSmall" />
+            android:textAppearance="?android:attr/textAppearanceSmall"
+            android:textColor="@color/ra_gold" />
 
         <TextView
             android:id="@+id/raProgress"
@@ -37,6 +39,7 @@
             android:layout_height="wrap_content"
             android:maxLines="1"
             android:textAppearance="?android:attr/textAppearanceSmall"
+            android:textColor="@color/ra_blue"
             android:visibility="gone" />
     </LinearLayout>
 </LinearLayout>

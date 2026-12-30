@@ -54,6 +54,15 @@ android {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
     }
+    testOptions {
+        unitTests {
+            includeAndroidResources = true
+            all {
+                maxHeapSize = '2g'
+                systemProperty 'screenshots', layout.buildDirectory.dir('screenshots').get().asFile.path
+            }
+        }
+    }
     lint {
         abortOnError = false
         checkReleaseBuilds = false
@@ -117,6 +126,7 @@ dependencies {
     }
     implementation 'net.java.dev.jna:jna:5.19.1@aar'
     testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.robolectric:robolectric:4.18.1' // Runs real screens without a phone
     testImplementation 'org.json:json:20240303' // Android's own classes are stubs in unit tests
     implementation project(':ae-bridge')
     implementation project(':miniupnp-bridge')

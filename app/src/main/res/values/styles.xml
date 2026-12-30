@@ -50,19 +50,33 @@
         <item name="android:textAppearance">?android:attr/textAppearanceMedium</item>
     </style>
 
-    <!-- Dark (default) Theme Styles -->
+    <!-- Dark (default) Theme Styles, in the colours of retroachievements.org -->
     <style name="MupenTheme_Dark.NoActionBar" parent="Theme.AppCompat.NoActionBar">
         <item name="android:fontFamily">@string/default_font</item>
-        <item name="android:navigationBarColor">@color/mupen_black</item>
+        <item name="android:navigationBarColor">@color/ra_background</item>
         <item name="android:textSize">17sp</item>
-        <item name="android:statusBarColor">@color/mupen_black</item>
+        <item name="android:statusBarColor">@color/ra_card</item>
+        <item name="android:windowBackground">@color/ra_background</item>
+        <item name="colorBackgroundFloating">@color/ra_card</item>
+        <item name="colorPrimary">@color/ra_card</item>
+        <item name="colorPrimaryDark">@color/ra_card</item>
+        <item name="colorAccent">@color/ra_blue</item>
+        <item name="android:textColorPrimary">@color/ra_title</item>
+        <item name="android:textColorSecondary">@color/ra_detail</item>
     </style>
 
     <style name="MupenTheme_Dark" parent="Theme.AppCompat">
         <item name="android:fontFamily">@string/default_font</item>
-        <item name="android:navigationBarColor">@color/mupen_black</item>
+        <item name="android:navigationBarColor">@color/ra_background</item>
         <item name="android:textSize">17sp</item>
-        <item name="android:statusBarColor">@color/mupen_black</item>
+        <item name="android:statusBarColor">@color/ra_card</item>
+        <item name="android:windowBackground">@color/ra_background</item>
+        <item name="colorBackgroundFloating">@color/ra_card</item>
+        <item name="colorPrimary">@color/ra_card</item>
+        <item name="colorPrimaryDark">@color/ra_card</item>
+        <item name="colorAccent">@color/ra_blue</item>
+        <item name="android:textColorPrimary">@color/ra_title</item>
+        <item name="android:textColorSecondary">@color/ra_detail</item>
     </style>
 
     <style name="MupenTheme_Dark_Sidebar" parent="MupenTheme_Dark">

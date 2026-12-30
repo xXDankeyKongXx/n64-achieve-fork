@@ -277,6 +277,8 @@ public class GalleryItem
                         tv1.setGravity(Gravity.BOTTOM);
                         view.setClickable( false );
                         view.setLongClickable( false );
+                        view.setBackground( null );
+                        tv1.setTextColor( activity.getColor( R.color.ra_blue ) );
                         linearLayout.setPadding( 0, 0, 0, 0 );
                         tv1.setPadding( 25, 10, 0, 0 );
                         tv1.setTextSize( TypedValue.COMPLEX_UNIT_DIP, 14.5f );
@@ -287,6 +289,8 @@ public class GalleryItem
                     {
                         view.setClickable( true );
                         view.setLongClickable( true );
+                        view.setBackgroundResource( R.drawable.bg_card );
+                        tv1.setTextColor( activity.getColor( R.color.ra_gold ) );
                         linearLayout.setPadding( activity.galleryHalfSpacing,
                                 activity.galleryHalfSpacing, activity.galleryHalfSpacing,
                                 activity.galleryHalfSpacing );

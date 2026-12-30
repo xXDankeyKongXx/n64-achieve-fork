@@ -11,6 +11,7 @@ import android.view.ViewGroup;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.VisibleForTesting;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.view.ViewCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -29,6 +30,8 @@ import paulscode.android.mupen64plusae.util.NewsFeed;
 
 /** RetroAchievements news, shown over the library when the app opens. Closing it shows the library. */
 public class NewsActivity extends AppCompatActivity {
+    @VisibleForTesting static NewsFeed.Fetcher sFetcher = () -> RaHttp.get(NewsFeed.URL);
+
     private final NewsAdapter mAdapter = new NewsAdapter();
     private TextView mStatus;
     private View mRetry;
@@ -69,7 +72,7 @@ public class NewsActivity extends AppCompatActivity {
             final List<NewsFeed.Story> last = NewsFeed.cached(file);
             if (!last.isEmpty()) runOnUiThread(() -> mAdapter.show(last));
             try {
-                final List<NewsFeed.Story> latest = NewsFeed.refresh(file, () -> RaHttp.get(NewsFeed.URL));
+                final List<NewsFeed.Story> latest = NewsFeed.refresh(file, sFetcher);
                 runOnUiThread(() -> {
                     mLoading = false;
                     mAdapter.show(latest);

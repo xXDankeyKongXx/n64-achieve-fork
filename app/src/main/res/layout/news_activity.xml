@@ -3,13 +3,14 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/mupen_black"
+    android:background="@color/ra_background"
     android:fitsSystemWindows="true"
     android:orientation="vertical">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:background="@color/ra_card"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:paddingStart="20dp"
@@ -23,7 +24,7 @@
             android:layout_weight="1"
             android:accessibilityHeading="true"
             android:text="@string/news_title"
-            android:textColor="@color/mupen_white"
+            android:textColor="@color/ra_blue"
             android:textSize="22sp"
             android:textStyle="bold"
             tools:targetApi="28" />
@@ -68,5 +69,8 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingHorizontal="8dp"
+        android:paddingVertical="8dp"
         android:scrollbars="vertical" />
 </LinearLayout>

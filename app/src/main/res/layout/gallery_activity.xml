@@ -41,7 +41,7 @@
             android:paddingBottom="154dip"
             android:paddingLeft="10dp"
             android:paddingRight="10dp"
-            android:background="@color/mupen_black"
+            android:background="@color/ra_background"
             />
 
         <ImageView
@@ -64,7 +64,7 @@
                 android:layout_height="wrap_content"
                 app:layout_collapseMode="pin"
                 app:layout_scrollFlags="scroll|enterAlways|snap"
-                android:background="@color/mupen_black"
+                android:background="@color/ra_card"
                 android:minHeight="?attr/actionBarSize">
 
                 <androidx.constraintlayout.widget.ConstraintLayout
@@ -122,7 +122,6 @@
             android:layout_marginBottom="24dp"
             android:nextFocusUp="@id/gridview"
             android:nextFocusLeft="@id/gridview"
-            android:background="@color/blue1"
             app:elevation="5dp"
             android:elevation="5dp"
             app:srcCompat="@drawable/ic_fab_refresh_roms"
