@@ -259,6 +259,8 @@
     <string name="retroAchievementsHardcore_title">Hardcore mode</string>
     <string name="retroAchievementsHardcore_summary">Turns off cheats, loading save states and slow motion. Applies when a game starts.</string>
     <string name="toast_hardcoreStarted">Hardcore mode is on. Saves won\'t load. You can turn it off in the pause menu.</string>
+    <!-- %1$s is a count such as "12 / 80" -->
+    <string name="galleryAchievements">🏆 %1$s</string>
     <string name="menuItem_hardcoreOn">Hardcore mode: on</string>
     <string name="menuItem_hardcoreOff">Hardcore mode: off</string>
     <string name="confirmHardcore_message">Turn on hardcore mode? The game will restart and unsaved progress will be lost.</string>

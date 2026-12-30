@@ -262,6 +262,8 @@ public class GalleryItem
                 
                 TextView tv1 = view.findViewById( R.id.text1 );
                 tv1.setText( item.toString() );
+                TextView progressView = view.findViewById( R.id.raProgress );
+                progressView.setVisibility( View.GONE );
 
                 Activity tempActivity = mActivity.get();
 
@@ -291,6 +293,16 @@ public class GalleryItem
                         tv1.setPadding( 0, 0, 0, 0 );
                         tv1.setTextSize( TypedValue.COMPLEX_UNIT_DIP, 13.0f*item.scale );
                         artView.setVisibility( View.VISIBLE );
+
+                        String progress = activity.getProgressLabel( item.md5 );
+                        // The text area has a fixed height, so long names must leave room for the count
+                        tv1.setMaxLines( progress != null ? 2 : Integer.MAX_VALUE );
+                        if( progress != null )
+                        {
+                            progressView.setText( activity.getString( R.string.galleryAchievements, progress ) );
+                            progressView.setTextSize( TypedValue.COMPLEX_UNIT_DIP, 11.0f*item.scale );
+                            progressView.setVisibility( View.VISIBLE );
+                        }
 
                         artView.setImageResource( R.drawable.default_coverart );
 

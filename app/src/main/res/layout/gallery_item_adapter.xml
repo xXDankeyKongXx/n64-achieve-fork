@@ -21,13 +21,22 @@
         android:id="@+id/info"
         android:layout_width="@dimen/galleryImageWidth"
         android:layout_height="@dimen/galleryTextHeight"
-        android:orientation="horizontal" >
+        android:orientation="vertical" >
         
         <TextView
             android:id="@+id/text1"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:ellipsize="end"
             android:text="@string/galleryItemAdapter_dummyText"
             android:textAppearance="?android:attr/textAppearanceSmall" />
+
+        <TextView
+            android:id="@+id/raProgress"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:maxLines="1"
+            android:textAppearance="?android:attr/textAppearanceSmall"
+            android:visibility="gone" />
     </LinearLayout>
 </LinearLayout>

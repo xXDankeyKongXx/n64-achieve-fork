@@ -1,5 +1,6 @@
 package paulscode.android.mupen64plusae.persistent;
 
+import paulscode.android.mupen64plusae.util.LibraryProgressStore;
 import paulscode.android.mupen64plusae.jni.RaHttp;
 import paulscode.android.mupen64plusae.BuildConfig;
 import android.content.Context;
@@ -183,6 +184,7 @@ public class RetroAchievementsPrefsActivity extends AppCompatPreferenceActivity
             final String finalError = error;
             runOnUiThread(() -> {
                 if (finalToken != null) {
+                    clearLibraryProgress();
                     mPrefs.edit()
                             .putString("retroAchievementsToken", finalToken)
                             .putString("retroAchievementsPassword", "") // clear password
@@ -200,7 +202,13 @@ public class RetroAchievementsPrefsActivity extends AppCompatPreferenceActivity
         }, "RA-Login").start();
     }
 
+    private void clearLibraryProgress() {
+        new Thread(() -> new LibraryProgressStore(
+                LibraryProgressStore.directory(getFilesDir()), RaHttp::post).clear()).start();
+    }
+
     private void doLogout() {
+        clearLibraryProgress();
         mPrefs.edit()
                 .putString("retroAchievementsToken", "")
                 .putString("retroAchievementsUsername", "")
