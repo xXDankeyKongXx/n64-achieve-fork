@@ -413,7 +413,7 @@
         </receiver>
 
         <receiver android:name="paulscode.android.mupen64plusae.jni.RetroAchievementsHostOverrideReceiver"
-            android:exported="true">
+            android:exported="false"> <!-- otherwise any app could redirect the login token -->
             <intent-filter>
                 <action android:name="${applicationId}.action.SET_RETROACHIEVEMENTS_HOST_OVERRIDE" />
                 <action android:name="${applicationId}.action.CLEAR_RETROACHIEVEMENTS_HOST_OVERRIDE" />

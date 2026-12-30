@@ -1,5 +1,6 @@
 package paulscode.android.mupen64plusae.persistent;
 
+import paulscode.android.mupen64plusae.jni.RaLogin;
 import paulscode.android.mupen64plusae.util.LibraryProgressStore;
 import paulscode.android.mupen64plusae.jni.RaHttp;
 import paulscode.android.mupen64plusae.BuildConfig;
@@ -15,7 +16,6 @@ import androidx.preference.EditTextPreference;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceManager;
 
-import org.json.JSONObject;
 
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
@@ -145,7 +145,7 @@ public class RetroAchievementsPrefsActivity extends AppCompatPreferenceActivity
                 Toast.LENGTH_SHORT).show();
 
         new Thread(() -> {
-            String token = null;
+            RaLogin login = null;
             String error = null;
             try {
                 String postBody = "u=" + URLEncoder.encode(username, "UTF-8")
@@ -169,28 +169,25 @@ public class RetroAchievementsPrefsActivity extends AppCompatPreferenceActivity
                         ? conn.getInputStream() : conn.getErrorStream();
                 String body = new String(readAll(is), StandardCharsets.UTF_8);
 
-                JSONObject json = new JSONObject(body);
-                if (json.optBoolean("Success")) {
-                    token = json.getString("Token");
-                } else {
-                    error = json.optString("Error", getString(R.string.retroAchievementsLogin_failed));
-                }
+                login = RaLogin.fromResponse(body, username);
             } catch (Exception e) {
                 Log.e(TAG, "Login exception", e);
-                error = e.getMessage();
+                error = TextUtils.isEmpty(e.getMessage()) ?
+                        getString(R.string.retroAchievementsLogin_failed) : e.getMessage();
             }
 
-            final String finalToken = token;
+            final RaLogin finalLogin = login;
             final String finalError = error;
             runOnUiThread(() -> {
-                if (finalToken != null) {
+                if (finalLogin != null) {
                     clearLibraryProgress();
                     mPrefs.edit()
-                            .putString("retroAchievementsToken", finalToken)
+                            .putString("retroAchievementsUsername", finalLogin.user)
+                            .putString("retroAchievementsToken", finalLogin.token)
                             .putString("retroAchievementsPassword", "") // clear password
                             .apply();
                     Toast.makeText(this,
-                            getString(R.string.retroAchievementsLogin_success, username),
+                            getString(R.string.retroAchievementsLogin_success, finalLogin.user),
                             Toast.LENGTH_LONG).show();
                     refreshStatus();
                 } else {

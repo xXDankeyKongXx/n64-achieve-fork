@@ -830,6 +830,7 @@ public class CoreFragment extends Fragment implements CoreServiceListener, CoreS
 
             if (isHardcoreActive()) {
                 mCoreService.setHardcore(false);
+                mCoreService.setCustomSpeed(getCurrentSpeed()); // may be a slow speed held at 100%
                 Notifier.showToast(activity, R.string.toast_hardcoreOff);
             } else {
                 ConfirmationDialog confirmationDialog = ConfirmationDialog.newInstance(

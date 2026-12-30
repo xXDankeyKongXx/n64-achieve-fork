@@ -819,7 +819,8 @@ public class GameActivity extends AppCompatActivity implements PromptConfirmList
             if (mCoreFragment.isHardcoreAvailable()) {
                 hardcoreItem.setTitle(mCoreFragment.isHardcoreActive() ?
                         R.string.menuItem_hardcoreOn : R.string.menuItem_hardcoreOff);
-            } else {
+            } else if (mCoreFragment.isRunning()) {
+                // Only decide once the game runs; this is also called before the service is ready
                 mGameSidebar.getMenu().removeItem(R.id.menuItem_hardcore);
             }
         }

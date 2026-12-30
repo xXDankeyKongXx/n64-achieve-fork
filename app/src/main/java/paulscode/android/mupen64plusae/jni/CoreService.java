@@ -47,6 +47,8 @@ import android.util.Log;
 import android.util.SparseArray;
 import android.view.Surface;
 
+import android.widget.Toast;
+
 import androidx.annotation.NonNull;
 import androidx.core.app.NotificationCompat;
 import androidx.core.content.ContextCompat;
@@ -150,7 +152,56 @@ public class CoreService extends Service implements CoreInterface.OnFpsChangedLi
     private String mZipPath = null;
     private ArrayList<CheatUtils.Cheat> mCheats = null;
     private boolean mIsRestarting = false;
-    private final HardcorePolicy mHardcorePolicy = new HardcorePolicy(false);
+    // Set when achievements can't work for this game, for example when offline
+    private volatile boolean mAchievementsUnavailable = false;
+    private final HardcoreGate mHardcoreGate = new HardcoreGate(new HardcoreGate.Emulator() {
+        @Override
+        public void loadSlot() {
+            RetroAchievementsManager.loadProgress(mGamePrefs.getUserSaveDir() + "/slot" + mCoreInterface.emuGetSlot());
+            mCoreInterface.emuLoadSlot();
+        }
+
+        @Override
+        public void loadFile(String path) {
+            RetroAchievementsManager.loadProgress(path);
+            mCoreInterface.emuLoadFile(path);
+        }
+
+        @Override
+        public void setSpeed(int percent) {
+            mCoreInterface.emuSetSpeed(percent);
+        }
+
+        @Override
+        public void advanceFrame() {
+            mCoreInterface.emuAdvanceFrame();
+        }
+
+        @Override
+        public void setGameSharkButton(boolean pressed) {
+            mCoreInterface.emuGameShark(pressed);
+        }
+
+        @Override
+        public void disableCheats() {
+            synchronized (mActiveCheats) {
+                for (String name : mActiveCheats) {
+                    mCoreInterface.coreCheatEnabled(name, false);
+                }
+                mActiveCheats.clear();
+            }
+        }
+
+        @Override
+        public void setAchievementsHardcore(boolean on) {
+            RetroAchievementsManager.setHardcore(on);
+        }
+
+        @Override
+        public void hardReset() {
+            mCoreInterface.emuHardReset();
+        }
+    });
     private final List<String> mActiveCheats = Collections.synchronizedList(new ArrayList<>());
     private boolean mUseRaphnetDevicesIfAvailable = false;
     private boolean mIsRunning = false;
@@ -432,46 +483,40 @@ public class CoreService extends Service implements CoreInterface.OnFpsChangedLi
 
     HardcorePolicy getHardcorePolicy()
     {
-        return mHardcorePolicy;
+        return mHardcoreGate.getPolicy();
     }
 
-    /** Hardcore mode needs achievements, and netplay is always casual */
+    /** Hardcore mode needs working achievements, and netplay is always casual */
     boolean isHardcoreAvailable()
     {
-        return isRetroAchievementsReady() && !mUsingNetplay;
+        return isRetroAchievementsReady() && !mUsingNetplay && !mAchievementsUnavailable;
     }
 
     /** Turning hardcore on restarts the game */
     void setHardcore(boolean on)
     {
-        if (on && !isHardcoreAvailable()) return;
+        if (!on || isHardcoreAvailable()) {
+            mHardcoreGate.switchTo(on);
+        }
+    }
 
-        HardcoreSwitch.set(on, mHardcorePolicy, new HardcoreSwitch.Emulator() {
-            @Override
-            public void disableCheats() {
-                synchronized (mActiveCheats) {
-                    for (String name : mActiveCheats) {
-                        mCoreInterface.coreCheatEnabled(name, false);
-                    }
-                    mActiveCheats.clear();
-                }
-            }
+    /**
+     * Nothing can be earned in this game, so there is no reason to keep hardcore restrictions.
+     * Called on the main thread.
+     */
+    private void onAchievementsUnavailable(RetroAchievementsManager.Problem problem)
+    {
+        final boolean wasHardcore = mHardcoreGate.getPolicy().isActive();
+        mAchievementsUnavailable = true;
+        mHardcoreGate.switchTo(false);
 
-            @Override
-            public void setNormalSpeed() {
-                mCoreInterface.emuSetSpeed(100);
-            }
-
-            @Override
-            public void setAchievementsHardcore(boolean hardcore) {
-                RetroAchievementsManager.setHardcore(hardcore);
-            }
-
-            @Override
-            public void reset() {
-                mCoreInterface.emuReset();
-            }
-        });
+        if (problem == RetroAchievementsManager.Problem.SIGN_IN_AGAIN) {
+            Toast.makeText(getApplicationContext(), R.string.toast_raSignInAgain, Toast.LENGTH_LONG).show();
+        } else if (problem == RetroAchievementsManager.Problem.NO_CONNECTION) {
+            Toast.makeText(getApplicationContext(), R.string.toast_raOffline, Toast.LENGTH_LONG).show();
+        } else if (wasHardcore) {
+            Toast.makeText(getApplicationContext(), R.string.toast_raUnknownGame, Toast.LENGTH_LONG).show();
+        }
     }
 
     /** True if achievements are switched on and the player is signed in */
@@ -485,21 +530,13 @@ public class CoreService extends Service implements CoreInterface.OnFpsChangedLi
     /** @return False if hardcore mode blocked the load */
     boolean loadSlot()
     {
-        if (!mHardcorePolicy.canLoadState()) return false;
-
-        RetroAchievementsManager.loadProgress(mGamePrefs.getUserSaveDir() + "/slot" + mCoreInterface.emuGetSlot());
-        mCoreInterface.emuLoadSlot();
-        return true;
+        return mHardcoreGate.loadSlot();
     }
 
     /** @return False if hardcore mode blocked the load */
     boolean loadState(File file)
     {
-        if (!mHardcorePolicy.canLoadState()) return false;
-
-        RetroAchievementsManager.loadProgress(file.getAbsolutePath());
-        mCoreInterface.emuLoadFile( file.getAbsolutePath() );
-        return true;
+        return mHardcoreGate.loadFile( file.getAbsolutePath() );
     }
 
     void screenshot()
@@ -509,7 +546,7 @@ public class CoreService extends Service implements CoreInterface.OnFpsChangedLi
 
     void setCustomSpeed(int value)
     {
-        mCoreInterface.emuSetSpeed( mHardcorePolicy.clampSpeed( value ) );
+        mHardcoreGate.setSpeed( value );
     }
 
     void updateControllerConfig(int player, boolean plugged, CoreTypes.PakType pakType)
@@ -522,17 +559,12 @@ public class CoreService extends Service implements CoreInterface.OnFpsChangedLi
 
     void advanceFrame()
     {
-        if (mHardcorePolicy.canAdvanceFrame()) {
-            mCoreInterface.emuAdvanceFrame();
-        }
+        mHardcoreGate.advanceFrame();
     }
 
     void emuGameShark(boolean pressed)
     {
-        // Releasing the button is always passed on so that it can't get stuck
-        if (!pressed || mHardcorePolicy.canUseGameShark()) {
-            mCoreInterface.emuGameShark(pressed);
-        }
+        mHardcoreGate.setGameSharkButton(pressed);
     }
 
     void setControllerState( int controllerNum, boolean[] buttons, double axisX, double axisY, boolean isDigital )
@@ -728,7 +760,7 @@ public class CoreService extends Service implements CoreInterface.OnFpsChangedLi
                             getApplicationContext(),
                             mGlobalPrefs.retroAchievementsUsername,
                             mGlobalPrefs.retroAchievementsToken,
-                            mHardcorePolicy.isActive());
+                            mHardcoreGate.getPolicy().isActive(), CoreService.this::onAchievementsUnavailable);
                     raInitialized = true;
                 }
 
@@ -826,12 +858,14 @@ public class CoreService extends Service implements CoreInterface.OnFpsChangedLi
 
                         for (GamePrefs.CheatSelection selection : mGamePrefs.getEnabledCheats())
                         {
-                            if (mHardcorePolicy.canUseCheats() && selection.getIndex() < mCheats.size()) {
+                            if (selection.getIndex() < mCheats.size()) {
                                 CheatUtils.Cheat cheatText = mCheats.get(selection.getIndex());
                                 ArrayList<CoreTypes.m64p_cheat_code> cheats = getCheat(cheatText, selection.getOption());
                                 if (!cheats.isEmpty()) {
-                                    mCoreInterface.coreAddCheat(cheatText.name, cheats);
-                                    mActiveCheats.add(cheatText.name);
+                                    mHardcoreGate.addCheat(() -> {
+                                        mCoreInterface.coreAddCheat(cheatText.name, cheats);
+                                        mActiveCheats.add(cheatText.name);
+                                    });
                                 }
                             }
                         }
@@ -842,16 +876,15 @@ public class CoreService extends Service implements CoreInterface.OnFpsChangedLi
                     }
 
                     if (!mIsShuttingDown) {
-                        if (mHardcorePolicy.isActive()) {
-                            mShutdownHandler.post(() -> Notifier.showToast(getApplicationContext(),
-                                    R.string.toast_hardcoreStarted));
+                        if (mHardcoreGate.getPolicy().isActive()) {
+                            mShutdownHandler.post(() -> Toast.makeText(getApplicationContext(),
+                                    R.string.toast_hardcoreStarted, Toast.LENGTH_LONG).show());
                         }
 
-                        if (!mIsRestarting && mHardcorePolicy.canLoadState())
+                        if (!mIsRestarting)
                         {
                             final String latestSave = mGameDataManager.getLatestAutoSave();
-                            RetroAchievementsManager.loadProgress(latestSave);
-                            mCoreInterface.emuLoadFile(latestSave);
+                            mHardcoreGate.loadFile(latestSave);
                         }
 
                         // This call blocks until emulation is stopped
@@ -1209,7 +1242,8 @@ public class CoreService extends Service implements CoreInterface.OnFpsChangedLi
             mGamePrefs = new GamePrefs( this, mRomMd5, mRomCrc, mRomHeaderName, mRomGoodName,
                     CountryCode.getCountryCode(mRomCountryCode).toString(), mAppData, mGlobalPrefs );
 
-            mHardcorePolicy.setActive(mGlobalPrefs.retroAchievementsHardcore && isHardcoreAvailable());
+            mAchievementsUnavailable = false;
+            mHardcoreGate.startGame(mGlobalPrefs.retroAchievementsHardcore && isHardcoreAvailable());
             mActiveCheats.clear();
 
             mGameDataManager = new GameDataManager(mGlobalPrefs, mGamePrefs, mGlobalPrefs.maxAutoSaves);

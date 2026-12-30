@@ -897,6 +897,13 @@ class CoreInterface
         return slot.getValue();
     }
 
+    /** Restarts at once with cleared memory. emuReset, like the console's button, takes a moment. */
+    void emuHardReset()
+    {
+        Pointer parameter = null;
+        mMupen64PlusLibrary.CoreDoCommand(CoreTypes.m64p_command.M64CMD_RESET.ordinal(), 1, parameter);
+    }
+
     void emuReset()
     {
         Pointer parameter = null;

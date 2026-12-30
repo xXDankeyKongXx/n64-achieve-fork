@@ -66,6 +66,14 @@ public class RetroAchievementsManager {
     private static WeakReference<GameLoadListener> sGameLoadListener;
     private static String          sUsername;
     private static boolean         sRichPresencePreference;
+    private static volatile ProblemListener sProblemListener;
+
+    /** Why achievements can't work for this game */
+    public enum Problem { SIGN_IN_AGAIN, NO_CONNECTION, UNKNOWN_GAME }
+
+    public interface ProblemListener {
+        void onAchievementsUnavailable(Problem problem);
+    }
 
     // File logging — debug builds only, so testers can share /sdcard/M64Plus/retroachievements_log.txt
     private static PrintWriter sLogWriter;
@@ -120,11 +128,13 @@ public class RetroAchievementsManager {
 
     // Called from CoreInterface when credentials are available
     public static void init(AeBridgeLibrary bridge, Context context,
-                            String username, String token, boolean hardcore) {
+                            String username, String token, boolean hardcore,
+                            ProblemListener problemListener) {
         sAeBridge   = bridge;
         sAppContext = context.getApplicationContext();
         sMainHandler = new Handler(Looper.getMainLooper());
         sUsername    = username;
+        sProblemListener = problemListener;
         openLogFile();
         android.content.SharedPreferences prefs =
                 androidx.preference.PreferenceManager.getDefaultSharedPreferences(context);
@@ -187,6 +197,7 @@ public class RetroAchievementsManager {
     }
 
     public static void shutdown() {
+        sProblemListener = null;
         if (sAeBridge != null) {
             sAeBridge.rcheevosShutdown();
             sAeBridge = null;
@@ -346,7 +357,20 @@ public class RetroAchievementsManager {
         });
     }
 
-    public static void onLoginSuccess(String displayName, int score) {
+    /** Native calls this with a Problem ordinal */
+    public static void onUnavailable(int problem) {
+        final Problem reason = Problem.values()[problem];
+        raLogW("Achievements unavailable: " + reason);
+        final ProblemListener listener = sProblemListener;
+        if (sMainHandler == null || listener == null) return;
+        sMainHandler.post(() -> {
+            // The game may have ended while this was waiting
+            if (sProblemListener == listener) listener.onAchievementsUnavailable(reason);
+        });
+    }
+
+    public static void onLoginSuccess(String displayName, int score, String token) {
+        saveRenewedToken(token);
         raLog("Logged in as " + displayName + " (" + score + " softcore pts)");
         if (sMainHandler == null || sAppContext == null) return;
         sMainHandler.post(() ->
@@ -354,6 +378,16 @@ public class RetroAchievementsManager {
                     "RetroAchievements: Logged in as " + displayName + " (" + score + " softcore pts)",
                     Toast.LENGTH_SHORT).show()
         );
+    }
+
+    /** Without this, a renewed token would be lost and the player would have to sign in again */
+    private static void saveRenewedToken(String renewed) {
+        if (sAppContext == null) return;
+        android.content.SharedPreferences prefs =
+                androidx.preference.PreferenceManager.getDefaultSharedPreferences(sAppContext);
+        String token = RaLogin.tokenToSave(prefs.getString("retroAchievementsUsername", ""),
+                prefs.getString("retroAchievementsToken", ""), sUsername, renewed);
+        if (token != null) prefs.edit().putString("retroAchievementsToken", token).apply();
     }
 
     public static void onEmulatorWarning(String title) {

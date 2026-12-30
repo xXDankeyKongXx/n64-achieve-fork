@@ -48,7 +48,6 @@ static void serverCall(const rc_api_request_t* request, rc_client_server_callbac
 
 static void onEvent(const rc_client_event_t* event, rc_client_t*) {
     if (event->type == RC_CLIENT_EVENT_ACHIEVEMENT_TRIGGERED) unlocks++;
-    if (event->type == RC_CLIENT_EVENT_RESET) resetDelay.start();
 }
 
 static void onDone(int result, const char* error, rc_client_t*, void*) {
@@ -116,6 +115,7 @@ static void memoryFromBeforeTheRestartCannotUnlockInHardcore() {
     rc_client_t* client = startGame(false, false);
     frames(client, 2);
     rc_client_set_hardcore_enabled(client, 1);
+    resetDelay.start();
     frames(client, 1);
     memory[1] = 1; // the old session still runs until the core restarts
     frames(client, 3);
@@ -129,12 +129,29 @@ static void memoryFromBeforeTheRestartCannotUnlockInHardcore() {
     rc_client_destroy(client);
 }
 
+// The player can switch before the server has said which game this is
+static void switchingBeforeTheGameIsKnownIsAlsoSafe() {
+    rc_client_t* client = startGame(true, false); // identified after the switch
+    resetDelay.start();
+    frames(client, 1);
+    memory[1] = 1; // old session
+    frames(client, 3);
+    CHECK(unlocks == 0);
+    memory[1] = 0;
+    frames(client, 20);
+    memory[1] = 1;
+    frames(client, 1);
+    CHECK(unlocks == 1);
+    rc_client_destroy(client);
+}
+
 int main() {
     listShowsAnUnlockMadeDuringPlay();
     listIsValidJsonWithQuotesAndLineBreaks();
     listIsEmptyWithoutAGame();
     serverWarningIsReportedButNotListed();
     memoryFromBeforeTheRestartCannotUnlockInHardcore();
-    if (failures == 0) printf("5 tests passed\n");
+    switchingBeforeTheGameIsKnownIsAlsoSafe();
+    if (failures == 0) printf("6 tests passed\n");
     return failures != 0;
 }

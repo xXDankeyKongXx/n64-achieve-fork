@@ -70,6 +70,12 @@ std::string ra_emulator_warning(rc_client_t* client) {
 }
 
 void RaResetDelay::processFrame(rc_client_t* client) {
-    if (mFramesLeft > 0 && --mFramesLeft == 0) rc_client_reset(client);
+    if (mFramesLeft > 0) {
+        if (--mFramesLeft > 0) {
+            rc_client_idle(client);
+            return;
+        }
+        rc_client_reset(client);
+    }
     rc_client_do_frame(client);
 }

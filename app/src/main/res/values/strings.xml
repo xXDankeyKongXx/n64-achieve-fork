@@ -266,6 +266,9 @@
     <string name="confirmHardcore_message">Turn on hardcore mode? The game will restart and unsaved progress will be lost.</string>
     <string name="toast_hardcoreOff">Hardcore mode is off</string>
     <string name="toast_hardcorePauseWait">Wait a moment before pausing again</string>
+    <string name="toast_raOffline">Can\'t reach RetroAchievements, so achievements are off for this game. You\'re still signed in, and your saves will load.</string>
+    <string name="toast_raSignInAgain">RetroAchievements ended your sign-in, for example after a password change. Sign in again in RetroAchievements settings.</string>
+    <string name="toast_raUnknownGame">No achievements found for this game, so hardcore mode is off and your saves will load.</string>
     <string name="toast_hardcoreWarning">%1$s\nUnlocks may only count as casual.</string>
     <string name="toast_hardcoreNoLoad">Loading saves is off in hardcore mode</string>
     <string name="menuItem_achievements">Achievements</string>

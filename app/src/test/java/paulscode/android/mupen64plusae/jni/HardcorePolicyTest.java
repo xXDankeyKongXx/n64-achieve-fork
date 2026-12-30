@@ -47,4 +47,12 @@ public class HardcorePolicyTest {
         assertTrue(policy.isActive());
         assertFalse(policy.canLoadState());
     }
+
+    @Test
+    public void hardcoreAlwaysReportsRichPresence() {
+        assertFalse(HardcorePolicy.reportRichPresence(false, false));
+        assertTrue(HardcorePolicy.reportRichPresence(false, true));
+        assertTrue(HardcorePolicy.reportRichPresence(true, false));
+        assertTrue(HardcorePolicy.reportRichPresence(true, true));
+    }
 }

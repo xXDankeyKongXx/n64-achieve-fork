@@ -24,9 +24,20 @@ These need a real phone, a RetroAchievements account and your own N64 games.
 ## Switching
 - [ ] Pause menu > "Hardcore mode: on" turns it off without a restart, and
       saves load again.
-- [ ] Turning it back on asks first, then restarts the game.
+- [ ] The "Hardcore mode" item is there the first time you open the pause menu.
+- [ ] Turning it back on asks first, then restarts the game at once, without
+      crashing. Try it with a cheat on too.
+- [ ] With hardcore off, pause with a controller button, press load slot, then
+      turn hardcore on: the game restarts instead of loading the save.
 - [ ] With achievements off or signed out, the menu item is gone and nothing
       is blocked.
+
+## Staying signed in
+- [ ] Close the app fully, restart the phone, and start a game: still signed in.
+- [ ] Start a game in airplane mode: a message says you're still signed in,
+      hardcore is off for that game, and saves load. Back online, the next
+      game works without signing in.
+- [ ] Install a newer build over this one: still signed in, saves still there.
 
 ## Achievements
 - [ ] Unlock one. The pop-up appears, and the pause-menu list shows it as

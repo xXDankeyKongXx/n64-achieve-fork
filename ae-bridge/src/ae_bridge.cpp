@@ -79,6 +79,7 @@ static jmethodID   g_ra_leaderboard_scoreboard = nullptr;
 static jmethodID   g_ra_server_error           = nullptr;
 static jmethodID   g_ra_login_success          = nullptr;
 static jmethodID   g_ra_emulator_warning       = nullptr;
+static jmethodID   g_ra_unavailable            = nullptr;
 
 static std::string g_achievements_json;
 
@@ -204,7 +205,7 @@ static void ra_event_handler(const rc_client_event_t* event, rc_client_t* client
             break;
         }
         case RC_CLIENT_EVENT_RESET:
-            g_ra_reset_delay.start();
+            // rcheevosSetHardcoreEnabled has started g_ra_reset_delay, which resets the client
             break;
         case RC_CLIENT_EVENT_SERVER_ERROR:
             if (event->server_error) {
@@ -301,10 +302,24 @@ static void ra_event_handler(const rc_client_event_t* event, rc_client_t* client
     }
 }
 
+// Must match RetroAchievementsManager.Problem
+enum RaProblem { RA_SIGN_IN_AGAIN = 0, RA_NO_CONNECTION = 1, RA_UNKNOWN_GAME = 2 };
+
+static void ra_report_unavailable(RaProblem problem) {
+    if (!g_ra_class || !g_ra_unavailable) return;
+    bool attached; JNIEnv* env = ra_get_env(&attached);
+    env->CallStaticVoidMethod(g_ra_class, g_ra_unavailable, (jint)problem);
+    if (attached) mJavaVM->DetachCurrentThread();
+}
+
 static void ra_login_callback(int result, const char* error_message,
                               rc_client_t* client, void*) {
     if (result != RC_OK) {
         RALOGW("Login failed: %s", error_message ? error_message : "unknown");
+        if (result == RC_INVALID_CREDENTIALS || result == RC_EXPIRED_TOKEN || result == RC_ACCESS_DENIED)
+            ra_report_unavailable(RA_SIGN_IN_AGAIN);
+        else if (result != RC_ABORTED)
+            ra_report_unavailable(RA_NO_CONNECTION);
         return;
     }
     const rc_client_user_t* user = rc_client_get_user_info(client);
@@ -313,8 +328,9 @@ static void ra_login_callback(int result, const char* error_message,
     if (!g_ra_class || !g_ra_login_success || !user) return;
     bool attached; JNIEnv* env = ra_get_env(&attached);
     jstring name = env->NewStringUTF(user->display_name);
-    env->CallStaticVoidMethod(g_ra_class, g_ra_login_success, name, (jint)user->score_softcore);
-    env->DeleteLocalRef(name);
+    jstring token = env->NewStringUTF(user->token ? user->token : "");
+    env->CallStaticVoidMethod(g_ra_class, g_ra_login_success, name, (jint)user->score_softcore, token);
+    env->DeleteLocalRef(name); env->DeleteLocalRef(token);
     if (attached) mJavaVM->DetachCurrentThread();
 }
 
@@ -370,6 +386,7 @@ extern "C" DECLSPEC void rcheevosSetHost(const char* host) {
 
 // JNA-callable: enable or disable rich presence reporting to the RA server
 extern "C" DECLSPEC void rcheevosSetRichPresenceEnabled(int enabled) {
+    std::lock_guard<std::recursive_mutex> lock(g_ra_mutex);
     ra_set_rich_presence_enabled(g_rc_client, enabled);
     RALOGI("Rich presence %s", enabled ? "enabled" : "disabled");
 }
@@ -383,6 +400,7 @@ extern "C" DECLSPEC void rcheevosSetHardcoreEnabled(int enabled) {
         // Progress from a save state must not carry over into a hardcore run
         g_has_pending_progress = false;
         g_pending_progress_path.clear();
+        g_ra_reset_delay.start();
     }
     rc_client_set_hardcore_enabled(g_rc_client, enabled);
     RALOGI("Hardcore %s", enabled ? "enabled" : "disabled");
@@ -409,6 +427,11 @@ static void ra_game_loaded_callback(int result, const char* error_message,
                                     rc_client_t* client, void*) {
     if (result != RC_OK) {
         RALOGW("Game load failed: %s", error_message ? error_message : "unknown");
+        // A failed login is reported by ra_login_callback
+        if (result == RC_NO_GAME_LOADED)
+            ra_report_unavailable(RA_UNKNOWN_GAME);
+        else if (result != RC_ABORTED && result != RC_LOGIN_REQUIRED)
+            ra_report_unavailable(RA_NO_CONNECTION);
         return;
     }
     if (!g_ra_class || !g_ra_game_loaded) return;
@@ -686,7 +709,9 @@ extern jint JNI_OnLoad(JavaVM* vm, void* reserved)
 		g_ra_server_error = env->GetStaticMethodID(clazz,
             "onServerError", "(Ljava/lang/String;Ljava/lang/String;)V");
 		g_ra_login_success = env->GetStaticMethodID(clazz,
-            "onLoginSuccess", "(Ljava/lang/String;I)V");
+            "onLoginSuccess", "(Ljava/lang/String;ILjava/lang/String;)V");
+		g_ra_unavailable = env->GetStaticMethodID(clazz,
+            "onUnavailable", "(I)V");
 		g_ra_emulator_warning = env->GetStaticMethodID(clazz,
             "onEmulatorWarning", "(Ljava/lang/String;)V");
 		env->DeleteLocalRef(clazz);

@@ -15,9 +15,9 @@ std::string ra_achievements_json(rc_client_t* client);
 // The server's warning about this emulator, or empty
 std::string ra_emulator_warning(rc_client_t* client);
 
-// rcheevos stops processing after a switch to hardcore until rc_client_reset is called. The core
-// restarts the game on its next interrupt, so wait for some frames of the restarted game;
-// otherwise memory from before the restart could unlock achievements.
+// After a switch to hardcore the core hard resets on its next interrupt. Ignore memory until some
+// frames of the restarted game have run, otherwise the old session could unlock achievements. This
+// must not rely on RC_CLIENT_EVENT_RESET, which is not raised if the game isn't identified yet.
 class RaResetDelay {
 public:
     void start() { mFramesLeft = 10; }
