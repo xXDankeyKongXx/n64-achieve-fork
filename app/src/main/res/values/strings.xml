@@ -266,6 +266,13 @@
     <string name="confirmHardcore_message">Turn on hardcore mode? The game will restart and unsaved progress will be lost.</string>
     <string name="toast_hardcoreOff">Hardcore mode is off</string>
     <string name="toast_hardcorePauseWait">Wait a moment before pausing again</string>
+    <string name="news_title">RetroAchievements news</string>
+    <string name="news_games">Go to my games</string>
+    <string name="news_loading">Loading news…</string>
+    <string name="news_none">No news right now.</string>
+    <string name="news_failed">Couldn\'t load the news. You can still play your games.</string>
+    <string name="news_old">Couldn\'t get the latest news. Showing the last news.</string>
+    <string name="news_retry">Try again</string>
     <string name="menuItem_checkForUpdates">Check for updates</string>
     <string name="update_checking">Checking for updates…</string>
     <string name="update_none">You have the latest version.</string>

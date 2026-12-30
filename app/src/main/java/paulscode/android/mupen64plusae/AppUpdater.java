@@ -22,13 +22,11 @@ import androidx.preference.PreferenceManager;
 
 import org.json.JSONException;
 
-import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
-import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
@@ -101,7 +99,7 @@ final class AppUpdater {
 
         new Thread(() -> {
             try {
-                AppUpdate update = AppUpdate.parse(fetchLatestRelease(), BuildConfig.VERSION_NAME);
+                AppUpdate update = AppUpdate.parse(RaHttp.get(AppUpdate.LATEST_RELEASE_URL), BuildConfig.VERSION_NAME);
                 onMainThread(() -> {
                     if (update != null) {
                         whenVisible(() -> offer(update));
@@ -207,18 +205,6 @@ final class AppUpdater {
     private static Set<Signature> signers(PackageInfo info) {
         return info.signingInfo == null ? new HashSet<>()
                 : new HashSet<>(Arrays.asList(info.signingInfo.getApkContentsSigners()));
-    }
-
-    private static String fetchLatestRelease() throws IOException {
-        HttpURLConnection connection = open(AppUpdate.LATEST_RELEASE_URL);
-        try (InputStream in = connection.getInputStream()) {
-            ByteArrayOutputStream response = new ByteArrayOutputStream();
-            byte[] buffer = new byte[8192];
-            for (int n; (n = in.read(buffer)) != -1; ) response.write(buffer, 0, n);
-            return new String(response.toByteArray(), StandardCharsets.UTF_8);
-        } finally {
-            connection.disconnect();
-        }
     }
 
     private boolean fetchFile(AppUpdate update, ProgressBar bar) throws IOException {

@@ -33,18 +33,36 @@ public final class RaHttp {
             try (OutputStream out = connection.getOutputStream()) {
                 out.write(body);
             }
-            if (connection.getResponseCode() != HttpURLConnection.HTTP_OK) {
-                throw new IOException("HTTP " + connection.getResponseCode());
-            }
-            ByteArrayOutputStream response = new ByteArrayOutputStream();
-            try (InputStream in = connection.getInputStream()) {
-                byte[] buffer = new byte[8192];
-                for (int n; (n = in.read(buffer)) != -1; ) response.write(buffer, 0, n);
-            }
-            return new String(response.toByteArray(), StandardCharsets.UTF_8);
+            return read(connection);
         } finally {
             connection.disconnect();
         }
+    }
+
+    /** Gets a public page. Must not be called on the UI thread. */
+    public static String get(String url) throws IOException {
+        HttpURLConnection connection = (HttpURLConnection) new URL(url).openConnection();
+        try {
+            connection.setConnectTimeout(10_000);
+            connection.setReadTimeout(10_000);
+            connection.setRequestProperty("User-Agent",
+                    userAgent(BuildConfig.VERSION_NAME, Build.VERSION.RELEASE));
+            return read(connection);
+        } finally {
+            connection.disconnect();
+        }
+    }
+
+    private static String read(HttpURLConnection connection) throws IOException {
+        if (connection.getResponseCode() != HttpURLConnection.HTTP_OK) {
+            throw new IOException("HTTP " + connection.getResponseCode());
+        }
+        ByteArrayOutputStream response = new ByteArrayOutputStream();
+        try (InputStream in = connection.getInputStream()) {
+            byte[] buffer = new byte[8192];
+            for (int n; (n = in.read(buffer)) != -1; ) response.write(buffer, 0, n);
+        }
+        return new String(response.toByteArray(), StandardCharsets.UTF_8);
     }
 
     /**

@@ -193,7 +193,13 @@ public class ActivityHelper
         {
             Intent intent = new Intent( context, GalleryActivity.class );
             intent.putExtras(data);
-            context.startActivity( intent );
+            if (data.hasExtra(Keys.ROM_PATH) || CoreService.isServiceRunning()) {
+                // Go straight to the game
+                context.startActivity( intent );
+            } else {
+                // News is the first page, with the library behind it
+                context.startActivities( new Intent[] { intent, new Intent( context, NewsActivity.class ) } );
+            }
             intent.replaceExtras((Bundle)null);
         }
     }

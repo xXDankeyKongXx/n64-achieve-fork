@@ -3,6 +3,10 @@
     xmlns:mupen64="http://schemas.android.com/apk/res-auto" >
 
     <item
+        android:id="@+id/menuItem_news"
+        android:icon="@drawable/ic_about"
+        android:title="@string/news_title"/>
+    <item
         android:id="@+id/menuItem_refreshRoms"
         android:icon="@drawable/ic_controller"
         android:title="@string/menuItem_refreshRoms"/>
