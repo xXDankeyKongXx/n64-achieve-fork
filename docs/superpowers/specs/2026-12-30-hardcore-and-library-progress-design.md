@@ -26,8 +26,11 @@ sign-in, unlock pop-ups, leaderboards, pause-menu achievement list.
 ## What we build
 
 ### 1. Hardcore mode
-- A switch in RetroAchievements settings, off by default. It takes effect
-  when a game starts.
+- A switch in RetroAchievements settings, on by default (the user's decision).
+  It takes effect when a game starts, and only when signed in with
+  achievements enabled; otherwise the game plays with no restrictions.
+- When a game starts in hardcore, a short message says so and that it can be
+  turned off from the pause menu, since saves will not load.
 - Switching it on from the pause menu asks first, then resets the game.
   Switching it off mid-game takes effect at once, without a reset.
 - While hardcore is active:

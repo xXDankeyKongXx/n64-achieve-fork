@@ -12,7 +12,7 @@
 
 ## Global Constraints
 
-- Hardcore is off by default.
+- Hardcore is on by default, and only active when signed in with achievements enabled.
 - Rules are enforced in `CoreService`, not only in menus.
 - Saving stays allowed in hardcore; fast-forward stays allowed.
 - App ID `org.n64achieve.app`; name "N64 Achieve"; user agent must not contain `mupen64plus-ae`.
@@ -62,8 +62,9 @@ assertEquals("N64Achieve/3.0.400 (Android 14)", RaHttp.userAgent("3.0.400 (beta)
 
 - [ ] Write failing tests. Active: the four `can…` checks for loading, cheats, frame advance and GameShark are false; `canSaveState()` true; `clampSpeed(50) == 100`, `clampSpeed(100) == 100`, `clampSpeed(250) == 250`. Inactive: all true; `clampSpeed(50) == 50`.
 - [ ] Run `HardcorePolicyTest`; expect failure: class missing. Implement; expect pass.
-- [ ] Add the switch to settings, default false. Title "Hardcore mode"; summary "Turns off cheats, loading save states and slow motion. Applies when a game starts."
+- [ ] Add the switch to settings, default true in both the XML and `GlobalPrefs`. Title "Hardcore mode"; summary "Turns off cheats, loading save states and slow motion. Applies when a game starts."
 - [ ] In `CoreService`, create the policy as active only when achievements are enabled, username and token are set, the preference is on, and netplay is off.
+- [ ] When a game starts with the policy active, show "Hardcore mode is on. Saves won't load. You can turn it off in the pause menu."
 - [ ] Guard `loadSlot`, `loadState`, the auto-save load before `emuStart`, the cheat loop, `setCustomSpeed`, `advanceFrame` and `emuGameShark`. The guard comes before `RetroAchievementsManager.loadProgress`.
 - [ ] `loadSlot()` and `loadState(File)` return `boolean`. `CoreFragment` shows "Loading saves is off in hardcore mode" on false and must not show the "loading slot" message.
 - [ ] Run tests and the full build; both pass. Commit: "Enforce hardcore rules in the emulator service".
