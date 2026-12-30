@@ -50,12 +50,19 @@ public class NewsFeedTest {
     }
 
     @Test
+    public void aStoryThatOnlyLinksToTheHomePageHasNoPage() throws IOException {
+        assertNull(NewsFeed.parse(FEED).get(1).link);
+        assertNull(NewsFeed.parse(FEED.replace("https://retroachievements.org</link><description>",
+                "https://retroachievements.org/</link><description>")).get(1).link);
+    }
+
+    @Test
     public void linksOnlyEverOpenRetroAchievements() throws IOException {
         for (String bad : new String[] {"https://retroachievements.org.evil.com/x", "javascript:alert(1)",
                 "intent://x", "http://example.com", ""}) {
             String feed = "<rss><channel><item><title>T</title><link><![CDATA[" + bad
                     + "]]></link></item></channel></rss>";
-            assertEquals("https://retroachievements.org", NewsFeed.parse(feed).get(0).link);
+            assertNull(NewsFeed.parse(feed).get(0).link);
         }
     }
 

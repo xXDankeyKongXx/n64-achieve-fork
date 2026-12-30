@@ -3,7 +3,6 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:background="?attr/selectableItemBackground"
-    android:focusable="true"
     android:orientation="vertical"
     android:paddingHorizontal="20dp"
     android:paddingVertical="14dp">
@@ -16,21 +15,36 @@
         android:textSize="17sp"
         android:textStyle="bold" />
 
-    <TextView
-        android:id="@+id/newsDate"
+    <LinearLayout
+        android:id="@+id/newsDetails"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="2dp"
-        android:textColor="@color/mupen_primary"
-        android:textSize="13sp" />
+        android:orientation="vertical"
+        android:visibility="gone">
 
-    <TextView
-        android:id="@+id/newsSummary"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="6dp"
-        android:ellipsize="end"
-        android:maxLines="6"
-        android:textColor="@color/gray1"
-        android:textSize="15sp" />
+        <TextView
+            android:id="@+id/newsDate"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:textColor="@color/mupen_primary"
+            android:textSize="13sp" />
+
+        <TextView
+            android:id="@+id/newsSummary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:textColor="@color/gray1"
+            android:textSize="15sp" />
+
+        <Button
+            android:id="@+id/newsReadMore"
+            style="?attr/borderlessButtonStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="-12dp"
+            android:text="@string/news_readMore"
+            android:textColor="@color/mupen_primary" />
+    </LinearLayout>
 </LinearLayout>

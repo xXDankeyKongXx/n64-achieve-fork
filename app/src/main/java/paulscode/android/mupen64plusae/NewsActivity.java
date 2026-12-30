@@ -12,13 +12,16 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.view.ViewCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import java.io.File;
 import java.io.IOException;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 import paulscode.android.mupen64plusae.jni.RaHttp;
 import paulscode.android.mupen64plusae.util.LocaleContextWrapper;
@@ -91,18 +94,24 @@ public class NewsActivity extends AppCompatActivity {
 
     private static final class StoryHolder extends RecyclerView.ViewHolder {
         final TextView title;
+        final View details;
         final TextView date;
         final TextView summary;
+        final View readMore;
 
         StoryHolder(View view) {
             super(view);
             title = view.findViewById(R.id.newsTitle);
+            details = view.findViewById(R.id.newsDetails);
             date = view.findViewById(R.id.newsDate);
             summary = view.findViewById(R.id.newsSummary);
+            readMore = view.findViewById(R.id.newsReadMore);
         }
     }
 
+    /** Headlines that open to show more. A story without its own page is only a headline. */
     private static final class NewsAdapter extends RecyclerView.Adapter<StoryHolder> {
+        private final Set<String> mOpen = new HashSet<>(); // By key(), as links can repeat
         private List<NewsFeed.Story> mStories = Collections.emptyList();
 
         void show(List<NewsFeed.Story> stories) {
@@ -120,15 +129,37 @@ public class NewsActivity extends AppCompatActivity {
         @Override
         public void onBindViewHolder(@NonNull StoryHolder holder, int position) {
             final NewsFeed.Story story = mStories.get(position);
+            final Context context = holder.itemView.getContext();
+            final boolean hasPage = story.link != null;
             holder.title.setText(story.title);
+            holder.itemView.setOnClickListener(!hasPage ? null : view -> {
+                if (!mOpen.remove(key(story))) mOpen.add(key(story));
+                showDetails(holder, story);
+            });
+            // Setting a listener, even null, makes a view clickable
+            holder.itemView.setClickable(hasPage);
+            holder.itemView.setFocusable(hasPage);
+
             holder.summary.setText(story.summary);
             holder.summary.setVisibility(story.summary.isEmpty() ? View.GONE : View.VISIBLE);
             holder.date.setVisibility(story.published == null ? View.GONE : View.VISIBLE);
             if (story.published != null) {
-                holder.date.setText(DateUtils.formatDateTime(holder.itemView.getContext(),
-                        story.published.toEpochMilli(), DateUtils.FORMAT_SHOW_DATE | DateUtils.FORMAT_SHOW_YEAR));
+                holder.date.setText(DateUtils.formatDateTime(context, story.published.toEpochMilli(),
+                        DateUtils.FORMAT_SHOW_DATE | DateUtils.FORMAT_SHOW_YEAR));
             }
-            holder.itemView.setOnClickListener(view -> ActivityHelper.launchUri(view.getContext(), story.link));
+            holder.readMore.setOnClickListener(view -> ActivityHelper.launchUri(context, story.link));
+            showDetails(holder, story);
+        }
+
+        private static String key(NewsFeed.Story story) {
+            return story.title + '\n' + story.link;
+        }
+
+        private void showDetails(StoryHolder holder, NewsFeed.Story story) {
+            final boolean open = story.link != null && mOpen.contains(key(story));
+            holder.details.setVisibility(open ? View.VISIBLE : View.GONE);
+            ViewCompat.setStateDescription(holder.itemView, story.link == null ? null
+                    : holder.itemView.getContext().getString(open ? R.string.news_open : R.string.news_closed));
         }
 
         @Override

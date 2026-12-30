@@ -10,9 +10,11 @@ These need a real phone, a RetroAchievements account and your own N64 games.
 - [ ] A game runs at full speed and the touch controls feel right.
 
 ## News
-- [ ] Opening the app shows RetroAchievements news first. "Go to my games" and
-      the back button both go to the library.
-- [ ] Tapping a story opens it in the browser.
+- [ ] Opening the app shows RetroAchievements headlines first. The game pak at
+      the top right and the back button both go to the library.
+- [ ] Tapping a headline opens more of the story under it; tapping again closes
+      it. "Read on the website" opens the browser.
+- [ ] Headlines without their own page do nothing when tapped.
 - [ ] Airplane mode: the last news still shows, with "Try again".
 - [ ] A game shortcut on the home screen skips the news.
 - [ ] The library's side menu can open the news again.

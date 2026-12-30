@@ -26,7 +26,7 @@ import javax.xml.parsers.ParserConfigurationException;
 /** The public news from RetroAchievements. The last news is kept for offline use. */
 public final class NewsFeed {
     public static final String URL = "https://retroachievements.org/rss-news";
-    private static final String SITE = "https://retroachievements.org";
+    private static final String SITE = "https://retroachievements.org/";
 
     public interface Fetcher {
         String fetch() throws IOException;
@@ -35,7 +35,7 @@ public final class NewsFeed {
     public static final class Story {
         public final String title;
         public final String summary;
-        public final String link;
+        public final String link; // Null if the story has no page of its own
         public final Instant published; // Null if unknown
 
         private Story(String title, String summary, String link, Instant published) {
@@ -89,7 +89,7 @@ public final class NewsFeed {
             if (title.isEmpty()) continue;
             String link = text(item, "link");
             stories.add(new Story(title, text(item, "description"),
-                    link.startsWith(SITE + "/") ? link : SITE, date(text(item, "pubDate"))));
+                    link.startsWith(SITE) && !link.equals(SITE) ? link : null, date(text(item, "pubDate"))));
         }
         return stories;
     }
