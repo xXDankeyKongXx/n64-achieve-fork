@@ -646,13 +646,18 @@ public class CoreFragment extends Fragment implements CoreServiceListener, CoreS
         if (mCoreService != null)
         {
             int slot = mCoreService.getSlot();
+            boolean loaded = mCoreService.loadSlot();
             try {
-                Notifier.showToast( requireActivity(), R.string.toast_loadingSlot, slot );
+                if (loaded) {
+                    Notifier.showToast( requireActivity(), R.string.toast_loadingSlot, slot );
+                } else {
+                    Notifier.showToast( requireActivity(), R.string.toast_hardcoreNoLoad );
+                }
             } catch (java.lang.IllegalStateException e) {
                 e.printStackTrace();
             }
 
-            mCoreService.loadSlot();
+            if (!loaded) return;
 
             if(mCoreEventListener != null)
             {
@@ -801,11 +806,26 @@ public class CoreFragment extends Fragment implements CoreServiceListener, CoreS
         }
     }
 
+    /** Tells the player why nothing will load if hardcore mode is active */
+    private boolean isLoadBlockedByHardcore()
+    {
+        if (mCoreService == null || mCoreService.getHardcorePolicy().canLoadState()) {
+            return false;
+        }
+
+        try {
+            Notifier.showToast(requireActivity(), R.string.toast_hardcoreNoLoad);
+        } catch (java.lang.IllegalStateException e) {
+            e.printStackTrace();
+        }
+        return true;
+    }
+
     public void loadFileFromPrompt()
     {
         Log.i(TAG, "loadFileFromPrompt");
 
-        if (!mViewModel.mIsRunning) {
+        if (!mViewModel.mIsRunning || isLoadBlockedByHardcore()) {
             return;
         }
 
@@ -831,7 +851,7 @@ public class CoreFragment extends Fragment implements CoreServiceListener, CoreS
     {
         Log.i(TAG, "loadAutoSaveFromPrompt");
 
-        if (!mViewModel.mIsRunning) {
+        if (!mViewModel.mIsRunning || isLoadBlockedByHardcore()) {
             return;
         }
 
@@ -856,6 +876,8 @@ public class CoreFragment extends Fragment implements CoreServiceListener, CoreS
     private void loadState( File file )
     {
         Log.i(TAG, "loadState");
+
+        if (isLoadBlockedByHardcore()) return;
 
         try {
             Notifier.showToast(requireActivity(), R.string.toast_loadingFile, file.getName());
@@ -1023,8 +1045,9 @@ public class CoreFragment extends Fragment implements CoreServiceListener, CoreS
 
     public int getCurrentSpeed()
     {
-        return mViewModel != null && mViewModel.mUseCustomSpeed ?
+        int speed = mViewModel != null && mViewModel.mUseCustomSpeed ?
                 mViewModel.mCustomSpeed : BASELINE_SPEED;
+        return mCoreService != null ? mCoreService.getHardcorePolicy().clampSpeed(speed) : speed;
     }
 
     public void setCustomSpeedFromPrompt()

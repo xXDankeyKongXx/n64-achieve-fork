@@ -70,6 +70,7 @@ import paulscode.android.mupen64plusae.persistent.AppData;
 import paulscode.android.mupen64plusae.persistent.GamePrefs;
 import paulscode.android.mupen64plusae.persistent.GlobalPrefs;
 import paulscode.android.mupen64plusae.jni.RetroAchievementsManager;
+import paulscode.android.mupen64plusae.util.Notifier;
 import paulscode.android.mupen64plusae.util.CountryCode;
 import paulscode.android.mupen64plusae.util.FileUtil;
 import paulscode.android.mupen64plusae.util.PixelBuffer;
@@ -147,6 +148,7 @@ public class CoreService extends Service implements CoreInterface.OnFpsChangedLi
     private String mZipPath = null;
     private ArrayList<CheatUtils.Cheat> mCheats = null;
     private boolean mIsRestarting = false;
+    private final HardcorePolicy mHardcorePolicy = new HardcorePolicy(false);
     private boolean mUseRaphnetDevicesIfAvailable = false;
     private boolean mIsRunning = false;
     private boolean mIsPaused = false;
@@ -421,16 +423,37 @@ public class CoreService extends Service implements CoreInterface.OnFpsChangedLi
         mCoreInterface.emuSaveSlot();
     }
 
-    void loadSlot()
+    HardcorePolicy getHardcorePolicy()
     {
-        RetroAchievementsManager.loadProgress(mGamePrefs.getUserSaveDir() + "/slot" + mCoreInterface.emuGetSlot());
-        mCoreInterface.emuLoadSlot();
+        return mHardcorePolicy;
     }
 
-    void loadState(File file)
+    /** True if achievements are switched on and the player is signed in */
+    private boolean isRetroAchievementsReady()
     {
+        return mGlobalPrefs.retroAchievementsEnabled
+                && !mGlobalPrefs.retroAchievementsUsername.isEmpty()
+                && !mGlobalPrefs.retroAchievementsToken.isEmpty();
+    }
+
+    /** @return False if hardcore mode blocked the load */
+    boolean loadSlot()
+    {
+        if (!mHardcorePolicy.canLoadState()) return false;
+
+        RetroAchievementsManager.loadProgress(mGamePrefs.getUserSaveDir() + "/slot" + mCoreInterface.emuGetSlot());
+        mCoreInterface.emuLoadSlot();
+        return true;
+    }
+
+    /** @return False if hardcore mode blocked the load */
+    boolean loadState(File file)
+    {
+        if (!mHardcorePolicy.canLoadState()) return false;
+
         RetroAchievementsManager.loadProgress(file.getAbsolutePath());
         mCoreInterface.emuLoadFile( file.getAbsolutePath() );
+        return true;
     }
 
     void screenshot()
@@ -440,7 +463,7 @@ public class CoreService extends Service implements CoreInterface.OnFpsChangedLi
 
     void setCustomSpeed(int value)
     {
-        mCoreInterface.emuSetSpeed( value );
+        mCoreInterface.emuSetSpeed( mHardcorePolicy.clampSpeed( value ) );
     }
 
     void updateControllerConfig(int player, boolean plugged, CoreTypes.PakType pakType)
@@ -453,12 +476,17 @@ public class CoreService extends Service implements CoreInterface.OnFpsChangedLi
 
     void advanceFrame()
     {
-        mCoreInterface.emuAdvanceFrame();
+        if (mHardcorePolicy.canAdvanceFrame()) {
+            mCoreInterface.emuAdvanceFrame();
+        }
     }
 
     void emuGameShark(boolean pressed)
     {
-        mCoreInterface.emuGameShark(pressed);
+        // Releasing the button is always passed on so that it can't get stuck
+        if (!pressed || mHardcorePolicy.canUseGameShark()) {
+            mCoreInterface.emuGameShark(pressed);
+        }
     }
 
     void setControllerState( int controllerNum, boolean[] buttons, double axisX, double axisY, boolean isDigital )
@@ -649,9 +677,7 @@ public class CoreService extends Service implements CoreInterface.OnFpsChangedLi
                         mGlobalPrefs.coreUserCacheDir) == 0;
                 coreStarted = loadingSuccess;
 
-                if (loadingSuccess && mGlobalPrefs.retroAchievementsEnabled
-                        && !mGlobalPrefs.retroAchievementsUsername.isEmpty()
-                        && !mGlobalPrefs.retroAchievementsToken.isEmpty()) {
+                if (loadingSuccess && isRetroAchievementsReady()) {
                     RetroAchievementsManager.init(mCoreInterface.getAeBridgeLibrary(),
                             getApplicationContext(),
                             mGlobalPrefs.retroAchievementsUsername,
@@ -753,7 +779,7 @@ public class CoreService extends Service implements CoreInterface.OnFpsChangedLi
 
                         for (GamePrefs.CheatSelection selection : mGamePrefs.getEnabledCheats())
                         {
-                            if (selection.getIndex() < mCheats.size()) {
+                            if (mHardcorePolicy.canUseCheats() && selection.getIndex() < mCheats.size()) {
                                 CheatUtils.Cheat cheatText = mCheats.get(selection.getIndex());
                                 ArrayList<CoreTypes.m64p_cheat_code> cheats = getCheat(cheatText, selection.getOption());
                                 if (!cheats.isEmpty()) {
@@ -768,7 +794,12 @@ public class CoreService extends Service implements CoreInterface.OnFpsChangedLi
                     }
 
                     if (!mIsShuttingDown) {
-                        if (!mIsRestarting)
+                        if (mHardcorePolicy.isActive()) {
+                            mShutdownHandler.post(() -> Notifier.showToast(getApplicationContext(),
+                                    R.string.toast_hardcoreStarted));
+                        }
+
+                        if (!mIsRestarting && mHardcorePolicy.canLoadState())
                         {
                             final String latestSave = mGameDataManager.getLatestAutoSave();
                             RetroAchievementsManager.loadProgress(latestSave);
@@ -1129,6 +1160,9 @@ public class CoreService extends Service implements CoreInterface.OnFpsChangedLi
 
             mGamePrefs = new GamePrefs( this, mRomMd5, mRomCrc, mRomHeaderName, mRomGoodName,
                     CountryCode.getCountryCode(mRomCountryCode).toString(), mAppData, mGlobalPrefs );
+
+            mHardcorePolicy.setActive(mGlobalPrefs.retroAchievementsHardcore
+                    && isRetroAchievementsReady() && !mUsingNetplay);
 
             mGameDataManager = new GameDataManager(mGlobalPrefs, mGamePrefs, mGlobalPrefs.maxAutoSaves);
             mGameDataManager.makeDirs();

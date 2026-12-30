@@ -256,6 +256,10 @@
     <string name="retroAchievementsRichPresence_summary">Report current game activity to RetroAchievements (e.g. which level you are in)</string>
     <string name="retroAchievementsUnofficialEnabled_title">Test unofficial achievements</string>
     <string name="retroAchievementsUnofficialEnabled_summary">Load and track unofficial achievements (for developers and testers)</string>
+    <string name="retroAchievementsHardcore_title">Hardcore mode</string>
+    <string name="retroAchievementsHardcore_summary">Turns off cheats, loading save states and slow motion. Applies when a game starts.</string>
+    <string name="toast_hardcoreStarted">Hardcore mode is on. Saves won\'t load. You can turn it off in the pause menu.</string>
+    <string name="toast_hardcoreNoLoad">Loading saves is off in hardcore mode</string>
     <string name="menuItem_achievements">Achievements</string>
     <string name="ra_achievements_title">%1$s — %2$d/%3$d</string>
     <string name="ra_achievements_not_loaded">No achievements loaded for this game</string>

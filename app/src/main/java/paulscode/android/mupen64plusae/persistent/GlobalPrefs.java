@@ -407,6 +407,9 @@ public class GlobalPrefs
     /** RetroAchievements: API token for the above account */
     public final String retroAchievementsToken;
 
+    /** RetroAchievements: whether games start in hardcore mode */
+    public final boolean retroAchievementsHardcore;
+
     // Shared preferences keys and key templates
     static final String KEY_EMULATION_PROFILE_DEFAULT = "emulationProfileDefault";
     static final String KEY_TOUCHSCREEN_PROFILE_DEFAULT = "touchscreenProfileDefault";
@@ -794,6 +797,7 @@ public class GlobalPrefs
         retroAchievementsEnabled  = mPreferences.getBoolean( "retroAchievementsEnabled", false );
         retroAchievementsUsername = mPreferences.getString( "retroAchievementsUsername", "" );
         retroAchievementsToken    = mPreferences.getString( "retroAchievementsToken", "" );
+        retroAchievementsHardcore = mPreferences.getBoolean( "retroAchievementsHardcore", true );
 
         supportedGlesVersion = AppData.getOpenGlEsVersion(context);
         gpuRenderer = AppData.getOpenGlEsRenderer();

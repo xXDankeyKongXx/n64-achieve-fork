@@ -8,6 +8,12 @@
         android:summary="@string/retroAchievementsEnabled_summary"
         android:title="@string/retroAchievementsEnabled_title" />
 
+    <androidx.preference.CheckBoxPreference
+        android:defaultValue="true"
+        android:key="retroAchievementsHardcore"
+        android:summary="@string/retroAchievementsHardcore_summary"
+        android:title="@string/retroAchievementsHardcore_title" />
+
     <androidx.preference.Preference
         android:key="retroAchievementsStatus"
         android:selectable="false"
