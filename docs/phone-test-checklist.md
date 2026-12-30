@@ -39,6 +39,15 @@ These need a real phone, a RetroAchievements account and your own N64 games.
       game works without signing in.
 - [ ] Install a newer build over this one: still signed in, saves still there.
 
+## Updates
+- [ ] About > Check for updates says you have the latest version.
+- [ ] With an older version installed, the library offers the new one and shows
+      what's new. "Later" keeps it quiet for a day.
+- [ ] Update: it downloads, Android asks to allow installs the first time, and
+      the new version opens still signed in with your saves.
+- [ ] Cancel during the download: nothing changes.
+- [ ] Airplane mode: opening the app shows no error.
+
 ## Achievements
 - [ ] Unlock one. The pop-up appears, and the pause-menu list shows it as
       unlocked without restarting the game.

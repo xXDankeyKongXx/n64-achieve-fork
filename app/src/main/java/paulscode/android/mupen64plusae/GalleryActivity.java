@@ -124,6 +124,7 @@ public class GalleryActivity extends AppCompatActivity implements GameSidebarAct
     // App data and user preferences
     private AppData mAppData = null;
     private GlobalPrefs mGlobalPrefs = null;
+    private AppUpdater mAppUpdater = null;
 
     // Achievement progress shown under each game
     private static final long PROGRESS_REFRESH_MS = 60_000;
@@ -378,6 +379,7 @@ public class GalleryActivity extends AppCompatActivity implements GameSidebarAct
         // Get app data and user preferences
         mAppData = new AppData( this );
         mGlobalPrefs = new GlobalPrefs( this, mAppData );
+        mAppUpdater = new AppUpdater( this );
         mConfig = new ConfigFile(mGlobalPrefs.romInfoCacheCfg);
 
         // Lay out the content
@@ -617,6 +619,7 @@ public class GalleryActivity extends AppCompatActivity implements GameSidebarAct
         Log.i("GalleryActivity", "onPause");
 
         super.onPause();
+        mAppUpdater.onPause();
 
         GridLayoutManager layoutManager = (GridLayoutManager)mGridView.getLayoutManager();
         if (layoutManager != null) {
@@ -627,6 +630,7 @@ public class GalleryActivity extends AppCompatActivity implements GameSidebarAct
     @Override
     protected void onDestroy() {
         super.onDestroy();
+        if (mAppUpdater != null) mAppUpdater.onDestroy();
         mHandler.removeCallbacksAndMessages(null);
         if (mGridView != null && mGridView.getAdapter() instanceof GalleryItem.Adapter) {
             ((GalleryItem.Adapter) mGridView.getAdapter()).shutdown();
@@ -643,6 +647,7 @@ public class GalleryActivity extends AppCompatActivity implements GameSidebarAct
 
         // A game may have just been played, so don't wait for the usual interval
         refreshProgress(mRefreshNeeded);
+        mAppUpdater.onResume();
 
         //mRefreshNeeded will be set to true whenever a game is launched
         if(mRefreshNeeded)
@@ -895,6 +900,9 @@ public class GalleryActivity extends AppCompatActivity implements GameSidebarAct
             final Popups pop = Popups.newInstance(this, STATE_HARDWARE_INFO_POPUP);
             final FragmentManager fm = getSupportFragmentManager();
             pop.show(fm, STATE_HARDWARE_INFO_POPUP);
+            return true;
+        } else if (item.getItemId() == R.id.menuItem_checkForUpdates) {
+            mAppUpdater.checkNow();
             return true;
         } else if (item.getItemId() == R.id.menuItem_credits) {
             ActivityHelper.launchUri(GalleryActivity.this, R.string.uri_credits);

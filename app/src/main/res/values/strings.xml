@@ -266,6 +266,17 @@
     <string name="confirmHardcore_message">Turn on hardcore mode? The game will restart and unsaved progress will be lost.</string>
     <string name="toast_hardcoreOff">Hardcore mode is off</string>
     <string name="toast_hardcorePauseWait">Wait a moment before pausing again</string>
+    <string name="menuItem_checkForUpdates">Check for updates</string>
+    <string name="update_checking">Checking for updates…</string>
+    <string name="update_none">You have the latest version.</string>
+    <string name="update_checkFailed">Couldn\'t check for updates. Try again later.</string>
+    <string name="update_title">Version %1$s is ready</string>
+    <string name="update_keepsData">Your sign-in, saves and settings are kept.</string>
+    <string name="update_now">Update</string>
+    <string name="update_later">Later</string>
+    <string name="update_downloading">Downloading update</string>
+    <string name="update_downloadFailed">The update couldn\'t be downloaded. Nothing has changed.</string>
+    <string name="update_notGenuine">This update couldn\'t be verified, so it wasn\'t installed.</string>
     <string name="toast_raOffline">Can\'t reach RetroAchievements, so achievements are off for this game. You\'re still signed in, and your saves will load.</string>
     <string name="toast_raSignInAgain">RetroAchievements ended your sign-in, for example after a password change. Sign in again in RetroAchievements settings.</string>
     <string name="toast_raUnknownGame">No achievements found for this game, so hardcore mode is off and your saves will load.</string>

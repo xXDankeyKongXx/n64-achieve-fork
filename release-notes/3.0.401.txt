@@ -1,0 +1,5 @@
+- The app can now update itself.
+- Hardcore mode is on by default once you sign in, with a switch in the pause menu.
+- Your library shows achievement progress for each game.
+- New unlocks show in the pause-menu list straight away.
+- You stay signed in after signing in once.

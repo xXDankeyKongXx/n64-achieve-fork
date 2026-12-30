@@ -1,6 +1,9 @@
 name: Mupen64Plus-AE
 
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
 
 jobs:
   build:
@@ -26,12 +29,26 @@ jobs:
       with:
         fetch-depth: 0
 
+    - name: Check version and release notes
+      if: github.ref_type == 'tag'
+      run: |
+        VERSION="${GITHUB_REF_NAME#v}"
+        if ! grep -qF "versionName = \"$VERSION\"" build_common/version_common.gradle; then
+          echo "::error::Tag $GITHUB_REF_NAME doesn't match versionName in version_common.gradle"
+          exit 1
+        fi
+        if [ ! -s "release-notes/$VERSION.txt" ]; then
+          echo "::error::release-notes/$VERSION.txt is missing"
+          exit 1
+        fi
+
     - name: Decode debug keystore
       env:
         DEBUG_KEYSTORE: ${{ secrets.DEBUG_KEYSTORE }}
       run: |
         if [ -z "$DEBUG_KEYSTORE" ]; then
-          echo "No debug keystore value"
+          echo "::error::Add the DEBUG_KEYSTORE secret. Without it, this build can't update the installed app."
+          exit 1
         else
           mkdir -p "$HOME/.android"
           printf '%s' "$DEBUG_KEYSTORE" | base64 --decode > "$HOME/.android/debug.keystore"
@@ -47,6 +64,18 @@ jobs:
 
     - name: Build artifact
       run: ./gradlew assemble
+
+    - name: Verify signing key
+      env:
+        # Public fingerprint of the key that every release must use, or updates won't install
+        EXPECTED: 2db87bb433fc50b2b7b43cc2ed0244c418bec529df3e28ce1fb0f6cbaeac89ac
+      run: |
+        APKSIGNER="$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -n 1)"
+        "$APKSIGNER" verify --print-certs app/build/outputs/apk/release/Mupen64PlusAE-release.apk | tee certs.txt
+        if ! grep -q "SHA-256 digest: $EXPECTED" certs.txt; then
+          echo "::error::Signed with the wrong key. Check the DEBUG_KEYSTORE secret."
+          exit 1
+        fi
 
     - name: Verify 16 KB page-size alignment
       run: |
@@ -160,27 +189,21 @@ jobs:
       contents: write
 
     steps:
+    - uses: actions/checkout@v7
+
     - name: Download Artifacts
       uses: actions/download-artifact@v8
       with:
         path: dist
 
-    - name: Prepare release artifacts
-      run: |
-        mkdir -p release
-        (cd dist && zip -r "../release/mupen64plus-ae-${GITHUB_REF_NAME}.zip" .)
-        APK_PATH="$(find dist -type f -name 'Mupen64PlusAE-release.apk' | head -n 1)"
-        cp "$APK_PATH" release/Mupen64PlusAE-release.apk
-
+    # The app reads the newest release, so the app file must be attached before it is published.
+    # "gh release create" does that.
     - name: Create Release
-      uses: ncipollo/release-action@v1
-      with:
-        prerelease: false
-        makeLatest: true
-        allowUpdates: true
-        removeArtifacts: true
-        replacesArtifacts: false
-        generateReleaseNotes: true
-        tag: ${{ github.ref_name }}
-        name: ${{ github.ref_name }}
-        artifacts: "release/*"
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        VERSION="${GITHUB_REF_NAME#v}"
+        APK="N64Achieve-$VERSION.apk"
+        cp "$(find dist -type f -name 'Mupen64PlusAE-release.apk' | head -n 1)" "$APK"
+        gh release create "$GITHUB_REF_NAME" "$APK" --verify-tag --latest \
+          --title "N64 Achieve $VERSION" --notes-file "release-notes/$VERSION.txt"

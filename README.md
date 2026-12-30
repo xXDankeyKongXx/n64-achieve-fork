@@ -16,6 +16,9 @@ What it adds to M64Plus FZ:
 RetroAchievements has not approved this app, so unlocks may only count as
 casual, even in hardcore mode.
 
+The app offers new versions itself. To publish one, follow
+[Publishing](docs/superpowers/specs/2026-12-30-in-app-updates-design.md).
+
 To build it, see [.github/workflows/build.yml](.github/workflows/build.yml).
 Tests: `./gradlew :app:testDebugUnitTest` and `ae-bridge/test/run.sh`. Before
 a release, go through the [phone checklist](docs/phone-test-checklist.md).
