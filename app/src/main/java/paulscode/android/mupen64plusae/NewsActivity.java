@@ -36,6 +36,7 @@ public class NewsActivity extends AppCompatActivity {
     private TextView mStatus;
     private View mRetry;
     private boolean mLoading;
+    private ProfilePanel mProfile;
 
     @Override
     protected void attachBaseContext(Context newBase) {
@@ -59,7 +60,14 @@ public class NewsActivity extends AppCompatActivity {
         View games = findViewById(R.id.newsGames);
         games.setOnClickListener(view -> finish());
         games.requestFocus(); // So one press on a controller goes to the games
+        mProfile = new ProfilePanel(this);
         load();
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        mProfile.refresh();
     }
 
     private void load() {

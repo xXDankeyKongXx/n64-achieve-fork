@@ -856,6 +856,12 @@ public class GalleryActivity extends AppCompatActivity implements GameSidebarAct
         if (item.getItemId() == R.id.menuItem_news) {
             startActivity( new Intent( this, NewsActivity.class ) );
             return true;
+        } else if (item.getItemId() == R.id.menuItem_friends) {
+            startActivity( new Intent( this, FriendsActivity.class ) );
+            return true;
+        } else if (item.getItemId() == R.id.menuItem_leaderboards) {
+            startActivity( new Intent( this, LeaderboardsActivity.class ) );
+            return true;
         } else if (item.getItemId() == R.id.menuItem_refreshRoms) {
             Intent intent = new Intent(this, ScanRomsActivity.class);
             mLaunchScanRoms.launch(intent);

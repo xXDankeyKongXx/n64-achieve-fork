@@ -59,8 +59,12 @@ public final class RaPlayers {
         }
 
         public String page() {
-            return SITE + "/user/" + encode(name).replace("+", "%20");
+            return userPage(name);
         }
+    }
+
+    public static String userPage(String user) {
+        return SITE + "/user/" + encode(user).replace("+", "%20");
     }
 
     private final Http mHttp;

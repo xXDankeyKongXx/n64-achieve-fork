@@ -1,7 +1,9 @@
 package paulscode.android.mupen64plusae.persistent;
 
+import paulscode.android.mupen64plusae.ActivityHelper;
 import paulscode.android.mupen64plusae.jni.RaLogin;
 import paulscode.android.mupen64plusae.util.LibraryProgressStore;
+import paulscode.android.mupen64plusae.util.RaPlayers;
 import paulscode.android.mupen64plusae.jni.RaHttp;
 import paulscode.android.mupen64plusae.BuildConfig;
 import android.content.Context;
@@ -41,6 +43,8 @@ public class RetroAchievementsPrefsActivity extends AppCompatPreferenceActivity
     private Preference mPasswordPref;
     private Preference mLoginPref;
     private Preference mLogoutPref;
+    private EditTextPreference mKeyPref;
+    private Preference mKeyPagePref;
 
     @Override
     protected void attachBaseContext(Context newBase) {
@@ -92,6 +96,24 @@ public class RetroAchievementsPrefsActivity extends AppCompatPreferenceActivity
             });
         }
 
+        mKeyPref = (EditTextPreference) findPreference("retroAchievementsWebApiKey");
+        if (mKeyPref != null) {
+            mKeyPref.setOnBindEditTextListener(editText ->
+                    editText.setInputType(InputType.TYPE_CLASS_TEXT
+                            | InputType.TYPE_TEXT_VARIATION_PASSWORD));
+            mKeyPref.setSummaryProvider(pref -> getString(
+                    TextUtils.isEmpty(mKeyPref.getText()) || mKeyPref.getText().trim().isEmpty()
+                            ? R.string.retroAchievementsWebApiKey_notset
+                            : R.string.retroAchievementsWebApiKey_set));
+        }
+        mKeyPagePref = findPreference("retroAchievementsWebApiKeyPage");
+        if (mKeyPagePref != null) {
+            mKeyPagePref.setOnPreferenceClickListener(p -> {
+                ActivityHelper.launchUri(this, RaPlayers.KEY_PAGE);
+                return true;
+            });
+        }
+
         refreshStatus();
     }
 
@@ -129,6 +151,8 @@ public class RetroAchievementsPrefsActivity extends AppCompatPreferenceActivity
         if (mPasswordPref != null) mPasswordPref.setVisible(!loggedIn);
         if (mLoginPref  != null)   mLoginPref.setVisible(!loggedIn);
         if (mLogoutPref != null)   mLogoutPref.setVisible(loggedIn);
+        if (mKeyPref != null)      mKeyPref.setVisible(loggedIn);
+        if (mKeyPagePref != null)  mKeyPagePref.setVisible(loggedIn);
     }
 
     private void doLogin() {
@@ -206,10 +230,12 @@ public class RetroAchievementsPrefsActivity extends AppCompatPreferenceActivity
 
     private void doLogout() {
         clearLibraryProgress();
+        if (mKeyPref != null) mKeyPref.setText(""); // Or the next player would see it as set
         mPrefs.edit()
                 .putString("retroAchievementsToken", "")
                 .putString("retroAchievementsUsername", "")
                 .putString("retroAchievementsPassword", "")
+                .remove("retroAchievementsWebApiKey")
                 .apply();
         Toast.makeText(this, R.string.retroAchievementsLogout_done,
                 Toast.LENGTH_SHORT).show();

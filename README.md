@@ -11,7 +11,8 @@ What it adds to M64Plus FZ:
 
 - Hardcore mode, on by default once you sign in. It blocks cheats, loading
   save states and slow motion.
-- RetroAchievements news when the app opens.
+- RetroAchievements news when the app opens, with your last 5 games behind your picture.
+- Friends and leaderboards in the side menu.
 - Achievement progress under each game in the library.
 - New unlocks show in the pause-menu list straight away.
 

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The web picture a view should show -->
+    <item name="raPicture" type="id" />
+</resources>

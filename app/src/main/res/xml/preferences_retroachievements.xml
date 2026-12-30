@@ -36,6 +36,16 @@
         android:key="retroAchievementsLogout"
         android:title="@string/retroAchievementsLogout_title" />
 
+    <androidx.preference.EditTextPreference
+        android:dialogMessage="@string/retroAchievementsWebApiKey_message"
+        android:key="retroAchievementsWebApiKey"
+        android:title="@string/retroAchievementsWebApiKey_title" />
+
+    <androidx.preference.Preference
+        android:key="retroAchievementsWebApiKeyPage"
+        android:summary="@string/retroAchievementsWebApiKeyPage_summary"
+        android:title="@string/retroAchievementsWebApiKeyPage_title" />
+
     <androidx.preference.CheckBoxPreference
         android:defaultValue="false"
         android:key="retroAchievementsRichPresence"

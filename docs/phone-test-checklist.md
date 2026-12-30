@@ -19,6 +19,20 @@ These need a real phone, a RetroAchievements account and your own N64 games.
 - [ ] A game shortcut on the home screen skips the news.
 - [ ] The library's side menu can open the news again.
 
+## Friends and leaderboards
+- [ ] Your RetroAchievements picture is next to the game pak on the news page.
+- [ ] Without a Web API key: tapping it offers "Add key", and Friends shows
+      each friend's latest game.
+- [ ] RetroAchievements settings: "Find my Web API key" opens the website, and
+      the key you paste is hidden and then says "Added".
+- [ ] With the key: the first tap on your picture shows your last 5 games, and
+      the second opens your page in the browser.
+- [ ] Side menu > Friends: scores are right, and each friend's last 5 games fill
+      in as you scroll.
+- [ ] Side menu > Leaderboards: you and your friends in order, the top 10, and
+      your place on the whole site.
+- [ ] A wrong key is explained. Logging out removes the key.
+
 ## Look
 - [ ] Text is easy to read on every settings page, pop-up and the side menus.
 - [ ] The pause menu over a game still looks right.

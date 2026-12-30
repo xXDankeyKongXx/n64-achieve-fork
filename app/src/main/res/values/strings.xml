@@ -286,6 +286,37 @@
         <item quantity="one">%1$d game</item>
         <item quantity="other">%1$d games</item>
     </plurals>
+    <string name="retroAchievementsWebApiKey_title">Web API key</string>
+    <string name="retroAchievementsWebApiKey_message">Copy it from your settings on retroachievements.org. Keep it to yourself.</string>
+    <string name="retroAchievementsWebApiKey_set">Added</string>
+    <string name="retroAchievementsWebApiKey_notset">Not added. It shows last games and the top players.</string>
+    <string name="retroAchievementsWebApiKeyPage_title">Find my Web API key</string>
+    <string name="retroAchievementsWebApiKeyPage_summary">Opens your settings on retroachievements.org</string>
+    <string name="ra_signIn">Sign in</string>
+    <string name="ra_signInNeeded">Sign in to RetroAchievements to see this.</string>
+    <string name="ra_addKey">Add key</string>
+    <string name="ra_changeKey">Change key</string>
+    <string name="ra_badKey">RetroAchievements didn\'t accept your Web API key. Copy it again from their website.</string>
+    <string name="ra_loading">Loading…</string>
+    <string name="ra_failed">Couldn\'t reach RetroAchievements.</string>
+    <string name="ra_someFailed">Couldn\'t load everything from RetroAchievements.</string>
+    <plurals name="ra_points">
+        <item quantity="one">%1$s point</item>
+        <item quantity="other">%1$s points</item>
+    </plurals>
+    <string name="profile_show">Show my last games</string>
+    <string name="profile_page">Open my RetroAchievements page</string>
+    <string name="profile_addKey">Add your Web API key to see your last 5 games.</string>
+    <string name="profile_noGames">No games played yet.</string>
+    <string name="friends_title">Friends</string>
+    <string name="friends_none">No friends yet. Follow players on retroachievements.org and they show up here.</string>
+    <string name="friends_addKey">Showing each friend\'s latest game. Add your Web API key to see their last 5.</string>
+    <string name="leaderboards_title">Leaderboards</string>
+    <string name="leaderboards_top">Top 10 players</string>
+    <string name="leaderboards_friends">You and your friends</string>
+    <string name="leaderboards_rank">Your place on the whole site: %1$s</string>
+    <string name="leaderboards_noRank">You don\'t have a place on the whole site yet.</string>
+    <string name="leaderboards_addKey">Add your Web API key to see the top 10 players and your place.</string>
     <string name="news_title">RetroAchievements news</string>
     <string name="news_games">Go to my games</string>
     <string name="news_readMore">Read on the website</string>

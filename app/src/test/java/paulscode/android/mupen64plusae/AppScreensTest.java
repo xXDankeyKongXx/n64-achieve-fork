@@ -47,6 +47,19 @@ public class AppScreensTest {
     }
 
     @Test
+    public void sideMenuHasFriendsAndLeaderboards() throws Exception {
+        Activity library = Robolectric.buildActivity(GalleryActivity.class).setup().get();
+        TestLibrary.settle();
+        library.<androidx.drawerlayout.widget.DrawerLayout>findViewById(R.id.drawerLayout)
+                .openDrawer(androidx.core.view.GravityCompat.START, false);
+        TestLibrary.settle();
+        Screenshots.save(library, "side-menu");
+        MenuListView menu = library.findViewById(R.id.drawerNavigation);
+        assertNotNull(menu.getMenu().findItem(R.id.menuItem_friends));
+        assertNotNull(menu.getMenu().findItem(R.id.menuItem_leaderboards));
+    }
+
+    @Test
     public void retroAchievementsSettingsOpen() throws Exception {
         Activity settings = Robolectric.buildActivity(RetroAchievementsPrefsActivity.class).setup().get();
         TestLibrary.settle();
