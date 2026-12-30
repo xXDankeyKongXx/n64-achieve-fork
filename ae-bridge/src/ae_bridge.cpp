@@ -77,10 +77,22 @@ static jmethodID   g_ra_progress_indicator     = nullptr;
 static jmethodID   g_ra_leaderboard_scoreboard = nullptr;
 static jmethodID   g_ra_server_error           = nullptr;
 static jmethodID   g_ra_login_success          = nullptr;
+static jmethodID   g_ra_emulator_warning       = nullptr;
 
 static std::string g_achievements_json;
 
 static std::string g_ra_host_override;
+
+// Achievements from this ID up are messages from the server, such as "Unknown Emulator".
+// RC_CLIENT_ACHIEVEMENT_WARNING_ID in rc_client.c, not in the public header.
+static const uint32_t RA_WARNING_ID = 101000001u;
+static std::string g_ra_warning;
+
+// rcheevos stops processing after a hardcore switch until rc_client_reset is called. The core
+// restarts the game on its next interrupt, so wait for some frames of the restarted game;
+// otherwise memory from before the restart could unlock achievements.
+static const int RA_RESET_FRAMES = 10;
+static int g_ra_reset_frames_left = 0;
 
 // Restore requested before the game finished identifying; applied on game load.
 static std::string g_pending_progress_path;
@@ -142,6 +154,7 @@ static void ra_event_handler(const rc_client_event_t* event, rc_client_t* client
     switch (event->type) {
         case RC_CLIENT_EVENT_ACHIEVEMENT_TRIGGERED: {
             if (!g_ra_class || !g_ra_achievement_triggered) break;
+            if (event->achievement->id >= RA_WARNING_ID) break; // reported by ra_report_warning
             bool attached; JNIEnv* env = ra_get_env(&attached);
             jstring title      = env->NewStringUTF(event->achievement->title);
             jstring desc       = env->NewStringUTF(event->achievement->description);
@@ -199,7 +212,7 @@ static void ra_event_handler(const rc_client_event_t* event, rc_client_t* client
             break;
         }
         case RC_CLIENT_EVENT_RESET:
-            rc_client_reset(client);
+            g_ra_reset_frames_left = RA_RESET_FRAMES;
             break;
         case RC_CLIENT_EVENT_SERVER_ERROR:
             if (event->server_error) {
@@ -313,6 +326,17 @@ static void ra_login_callback(int result, const char* error_message,
     if (attached) mJavaVM->DetachCurrentThread();
 }
 
+// Tells the player if the server says this emulator can't earn hardcore unlocks
+static void ra_report_warning() {
+    if (!g_rc_client || !rc_client_get_hardcore_enabled(g_rc_client)) return;
+    if (g_ra_warning.empty() || !g_ra_class || !g_ra_emulator_warning) return;
+    bool attached; JNIEnv* env = ra_get_env(&attached);
+    jstring title = env->NewStringUTF(g_ra_warning.c_str());
+    env->CallStaticVoidMethod(g_ra_class, g_ra_emulator_warning, title);
+    env->DeleteLocalRef(title);
+    if (attached) mJavaVM->DetachCurrentThread();
+}
+
 // JNA-callable: create client and log in with a saved token
 extern "C" DECLSPEC void rcheevosInit(const char* username, const char* token) {
     std::lock_guard<std::recursive_mutex> lock(g_ra_mutex);
@@ -322,6 +346,8 @@ extern "C" DECLSPEC void rcheevosInit(const char* username, const char* token) {
     g_has_pending_progress = false;
     g_pending_progress_path.clear();
     g_achievements_json.clear();
+    g_ra_warning.clear();
+    g_ra_reset_frames_left = 0;
     g_rc_client = rc_client_create(ra_read_memory, ra_server_call);
     rc_client_enable_logging(g_rc_client, RC_CLIENT_LOG_LEVEL_INFO, ra_log_callback);
     rc_client_set_hardcore_enabled(g_rc_client, 0);
@@ -354,6 +380,30 @@ extern "C" DECLSPEC void rcheevosSetHost(const char* host) {
 extern "C" DECLSPEC void rcheevosSetRichPresenceEnabled(int enabled) {
     ra_set_rich_presence_enabled(g_rc_client, enabled);
     RALOGI("Rich presence %s", enabled ? "enabled" : "disabled");
+}
+
+// JNA-callable: enable or disable hardcore mode. When enabling during a game, the caller must
+// also reset the emulator.
+extern "C" DECLSPEC void rcheevosSetHardcoreEnabled(int enabled) {
+    std::lock_guard<std::recursive_mutex> lock(g_ra_mutex);
+    if (!g_rc_client) return;
+    if (enabled) {
+        // Progress from a save state must not carry over into a hardcore run
+        g_has_pending_progress = false;
+        g_pending_progress_path.clear();
+    }
+    rc_client_set_hardcore_enabled(g_rc_client, enabled);
+    RALOGI("Hardcore %s", enabled ? "enabled" : "disabled");
+    if (enabled) ra_report_warning();
+}
+
+// JNA-callable: returns 0 if the player may pause, otherwise how many frames are left until they
+// may. Only call this when the player asks to pause.
+extern "C" DECLSPEC int rcheevosCanPause() {
+    std::lock_guard<std::recursive_mutex> lock(g_ra_mutex);
+    uint32_t frames = 0;
+    if (!g_rc_client || rc_client_can_pause(g_rc_client, &frames)) return 0;
+    return frames > 0 ? (int)frames : 1;
 }
 
 // JNA-callable: enable or disable loading of unofficial achievements
@@ -429,7 +479,10 @@ static void ra_game_loaded_callback(int result, const char* error_message,
                 const rc_client_achievement_t* ach = bucket->achievements[a];
                 // RC_CLIENT_ACHIEVEMENT_WARNING_ID = 101000001 (rc_client.c, not public header).
                 // The summary API already excludes these; skip them here to keep counts consistent.
-                if (ach->id >= 101000001u) continue;
+                if (ach->id >= RA_WARNING_ID) {
+                    if (g_ra_warning.empty() && ach->title) g_ra_warning = ach->title;
+                    continue;
+                }
                 bool unlocked = (ach->state == RC_CLIENT_ACHIEVEMENT_STATE_UNLOCKED);
                 if (!first) g_achievements_json += ',';
                 first = false;
@@ -454,6 +507,7 @@ static void ra_game_loaded_callback(int result, const char* error_message,
     env->CallStaticVoidMethod(g_ra_class, g_ra_game_loaded,
                               title, (jint)total, (jint)earned,
                               (jint)unsupported, gameBadgeUrl);
+    ra_report_warning();
     env->DeleteLocalRef(title); env->DeleteLocalRef(gameBadgeUrl);
     if (attached) mJavaVM->DetachCurrentThread();
 }
@@ -683,6 +737,8 @@ extern jint JNI_OnLoad(JavaVM* vm, void* reserved)
             "onServerError", "(Ljava/lang/String;Ljava/lang/String;)V");
 		g_ra_login_success = env->GetStaticMethodID(clazz,
             "onLoginSuccess", "(Ljava/lang/String;I)V");
+		g_ra_emulator_warning = env->GetStaticMethodID(clazz,
+            "onEmulatorWarning", "(Ljava/lang/String;)V");
 		env->DeleteLocalRef(clazz);
 	}
 	return JNI_VERSION_1_6;
@@ -1069,8 +1125,11 @@ extern DECLSPEC m64p_error VidExtFuncGLSwapBuf()
 		if (g_rc_client) {
 			if (isPaused)
 				rc_client_idle(g_rc_client);
-			else
+			else {
+				if (g_ra_reset_frames_left > 0 && --g_ra_reset_frames_left == 0)
+					rc_client_reset(g_rc_client);
 				rc_client_do_frame(g_rc_client);
+			}
 		}
 	}
 

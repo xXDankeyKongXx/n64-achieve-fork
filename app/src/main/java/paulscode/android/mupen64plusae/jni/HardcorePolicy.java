@@ -42,6 +42,11 @@ public final class HardcorePolicy {
         return !mActive;
     }
 
+    /** RetroAchievements requires rich presence in hardcore, whatever the player's setting. */
+    public static boolean reportRichPresence(boolean preference, boolean hardcore) {
+        return preference || hardcore;
+    }
+
     /** Fast-forward is allowed in hardcore; slow motion is not. */
     public int clampSpeed(int percent) {
         return mActive ? Math.max(NORMAL_SPEED, percent) : percent;

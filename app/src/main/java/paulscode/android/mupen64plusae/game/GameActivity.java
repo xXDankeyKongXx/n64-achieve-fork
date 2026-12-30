@@ -813,6 +813,17 @@ public class GameActivity extends AppCompatActivity implements PromptConfirmList
             mGameSidebar.getMenu().findItem(R.id.menuItem_disable_frame_limiter);
         frameLimiterItem.setTitle(this.getString(resId));
 
+        //Reload hardcore mode, which only makes sense with achievements on
+        final MenuItem hardcoreItem = mGameSidebar.getMenu().findItem(R.id.menuItem_hardcore);
+        if (hardcoreItem != null) {
+            if (mCoreFragment.isHardcoreAvailable()) {
+                hardcoreItem.setTitle(mCoreFragment.isHardcoreActive() ?
+                        R.string.menuItem_hardcoreOn : R.string.menuItem_hardcoreOff);
+            } else {
+                mGameSidebar.getMenu().removeItem(R.id.menuItem_hardcore);
+            }
+        }
+
         //Reload player pak settings
         UpdateControllerMenu(R.id.menuItem_player_one, mGamePrefs.isPlugged[0], 1);
         UpdateControllerMenu(R.id.menuItem_player_two, mGamePrefs.isPlugged[1], 2);
@@ -960,6 +971,9 @@ public class GameActivity extends AppCompatActivity implements PromptConfirmList
             mCoreFragment.restart();
         } else if (menuItem.getItemId() == R.id.menuItem_achievements) {
             showAchievementsDialog();
+        } else if (menuItem.getItemId() ==  R.id.menuItem_hardcore) {
+            mCoreFragment.toggleHardcore();
+            ReloadAllMenus();
         }
     }
 

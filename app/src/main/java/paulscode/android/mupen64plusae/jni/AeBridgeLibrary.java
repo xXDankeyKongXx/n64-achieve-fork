@@ -78,6 +78,12 @@ public interface AeBridgeLibrary extends Library {
     // RetroAchievements: enable (1) or disable (0) rich presence reporting to the server
     void rcheevosSetRichPresenceEnabled(int enabled);
 
+    // RetroAchievements: enable (1) or disable (0) hardcore mode
+    void rcheevosSetHardcoreEnabled(int enabled);
+
+    // RetroAchievements: 0 if the player may pause now, otherwise frames left until they may
+    int rcheevosCanPause();
+
     // RetroAchievements: enable (1) or disable (0) unofficial achievement loading
     void rcheevosSetUnofficialEnabled(int enabled);
 

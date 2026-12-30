@@ -129,6 +129,8 @@ public class CoreFragment extends Fragment implements CoreServiceListener, CoreS
     private static final int SAVE_STATE_FILE_CONFIRM_DIALOG_ID = 3;
     private static final int RESET_CONFIRM_DIALOG_ID = 4;
     private static final int EXIT_CONFIRM_DIALOG_ID = 5;
+    private static final int HARDCORE_CONFIRM_DIALOG_ID = 6;
+    private static final String HARDCORE_CONFIRM_DIALOG_STATE = "HARDCORE_CONFIRM_DIALOG_STATE";
 
     //Progress dialog for extracting ROMs
     private ProgressDialog mProgress = null;
@@ -806,6 +808,40 @@ public class CoreFragment extends Fragment implements CoreServiceListener, CoreS
         }
     }
 
+    public boolean isHardcoreAvailable()
+    {
+        return mCoreService != null && mCoreService.isHardcoreAvailable();
+    }
+
+    public boolean isHardcoreActive()
+    {
+        return mCoreService != null && mCoreService.getHardcorePolicy().isActive();
+    }
+
+    /** Turning hardcore off is immediate; turning it on asks first because the game restarts */
+    public void toggleHardcore()
+    {
+        Log.i(TAG, "toggleHardcore");
+
+        if (mCoreService == null) return;
+
+        try {
+            FragmentActivity activity = requireActivity();
+
+            if (isHardcoreActive()) {
+                mCoreService.setHardcore(false);
+                Notifier.showToast(activity, R.string.toast_hardcoreOff);
+            } else {
+                ConfirmationDialog confirmationDialog = ConfirmationDialog.newInstance(
+                        HARDCORE_CONFIRM_DIALOG_ID, activity.getString(R.string.confirm_title),
+                        activity.getString(R.string.confirmHardcore_message));
+                confirmationDialog.show(activity.getSupportFragmentManager(), HARDCORE_CONFIRM_DIALOG_STATE);
+            }
+        } catch (java.lang.IllegalStateException e) {
+            e.printStackTrace();
+        }
+    }
+
     /** Tells the player why nothing will load if hardcore mode is active */
     private boolean isLoadBlockedByHardcore()
     {
@@ -1096,6 +1132,19 @@ public class CoreFragment extends Fragment implements CoreServiceListener, CoreS
             if(mCoreEventListener != null)
             {
                 mCoreEventListener.onRestart( which == DialogInterface.BUTTON_POSITIVE );
+            }
+        }
+        else if (id == HARDCORE_CONFIRM_DIALOG_ID)
+        {
+            if (which == DialogInterface.BUTTON_POSITIVE && mCoreService != null)
+            {
+                mViewModel.mUseCustomSpeed = false;
+                mCoreService.setHardcore(true);
+
+                // Closes the menu, which resumes the game
+                if (mCoreEventListener != null) {
+                    mCoreEventListener.onSaveLoad();
+                }
             }
         }
         else if (id == EXIT_CONFIRM_DIALOG_ID)

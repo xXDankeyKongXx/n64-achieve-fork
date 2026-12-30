@@ -3,6 +3,7 @@ package paulscode.android.mupen64plusae.jni;
 import android.content.Context;
 import android.os.Environment;
 import paulscode.android.mupen64plusae.BuildConfig;
+import paulscode.android.mupen64plusae.R;
 import android.os.Handler;
 import android.os.Looper;
 import android.util.Log;
@@ -64,6 +65,7 @@ public class RetroAchievementsManager {
     private static Handler         sMainHandler;
     private static WeakReference<GameLoadListener> sGameLoadListener;
     private static String          sUsername;
+    private static boolean         sRichPresencePreference;
 
     // File logging — debug builds only, so testers can share /sdcard/M64Plus/retroachievements_log.txt
     private static PrintWriter sLogWriter;
@@ -118,7 +120,7 @@ public class RetroAchievementsManager {
 
     // Called from CoreInterface when credentials are available
     public static void init(AeBridgeLibrary bridge, Context context,
-                            String username, String token) {
+                            String username, String token, boolean hardcore) {
         sAeBridge   = bridge;
         sAppContext = context.getApplicationContext();
         sMainHandler = new Handler(Looper.getMainLooper());
@@ -132,11 +134,28 @@ public class RetroAchievementsManager {
         bridge.rcheevosInit(username, token);
         boolean rpEnabled       = prefs.getBoolean("retroAchievementsRichPresence", false);
         boolean unofficialEnabled = prefs.getBoolean("retroAchievementsUnofficialEnabled", false);
-        bridge.rcheevosSetRichPresenceEnabled(rpEnabled ? 1 : 0);
+        sRichPresencePreference = rpEnabled;
+        setHardcore(hardcore);
         bridge.rcheevosSetUnofficialEnabled(unofficialEnabled ? 1 : 0);
         raLog("Initialized for user: " + username
+                + ", hardcore: " + hardcore
                 + ", rich presence: " + rpEnabled
                 + ", unofficial: " + unofficialEnabled);
+    }
+
+    /** When turning this on during a game, the caller must also reset the emulator. */
+    public static void setHardcore(boolean hardcore) {
+        AeBridgeLibrary bridge = sAeBridge;
+        if (bridge == null) return;
+        bridge.rcheevosSetHardcoreEnabled(hardcore ? 1 : 0);
+        bridge.rcheevosSetRichPresenceEnabled(
+                HardcorePolicy.reportRichPresence(sRichPresencePreference, hardcore) ? 1 : 0);
+    }
+
+    /** Hardcore limits rapid pausing. Only call this when the player asks to pause. */
+    public static boolean canPause() {
+        AeBridgeLibrary bridge = sAeBridge;
+        return bridge == null || bridge.rcheevosCanPause() == 0;
     }
 
     public static String getUsername() { return sUsername; }
@@ -334,6 +353,15 @@ public class RetroAchievementsManager {
             Toast.makeText(sAppContext,
                     "RetroAchievements: Logged in as " + displayName + " (" + score + " softcore pts)",
                     Toast.LENGTH_SHORT).show()
+        );
+    }
+
+    public static void onEmulatorWarning(String title) {
+        raLogW("Emulator warning: " + title);
+        if (sMainHandler == null || sAppContext == null) return;
+        sMainHandler.post(() ->
+            Toast.makeText(sAppContext, sAppContext.getString(R.string.toast_hardcoreWarning, title),
+                    Toast.LENGTH_LONG).show()
         );
     }
 
