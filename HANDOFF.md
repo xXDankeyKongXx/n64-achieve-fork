@@ -61,10 +61,11 @@ Use JDK 21, the Android SDK, NDK 30.0.16248370 and CMake 3.22.1. On Linux, also 
 
 ```
 ./gradlew :app:testDebugUnitTest     # also saves screenshots to app/build/screenshots
-./gradlew :app:assembleDebug -Pandroid.injected.build.abi=arm64-v8a
+./gradlew :app:assembleDebug -Pandroid.injected.build.abi=arm64-v8a -Pandroid.injected.testOnly=false
 ae-bridge/test/run.sh                # C++ tests
 ```
 
+- **Keep `testOnly=false`.** Choosing one ABI otherwise marks the app "test only", and phones refuse to install it.
 - **Signing:** Android only installs an update signed with the same key. An app you build with your
   own key won't install over the owner's, and uninstalling theirs deletes its data. The key is a
   GitHub secret, `DEBUG_KEYSTORE`. Never commit it.
