@@ -1,0 +1,40 @@
+# Phone test checklist
+
+These need a real phone, a RetroAchievements account and your own N64 games.
+
+## Install and sign in
+- [ ] "N64 Achieve" installs and opens. If you have M64Plus FZ, both are there.
+- [ ] Choose a games folder; games appear with box art.
+- [ ] RetroAchievements settings: turn it on, sign in, and check that hardcore
+      mode is already on.
+- [ ] A game runs at full speed and the touch controls feel right.
+
+## Hardcore on
+- [ ] Starting a game says hardcore is on.
+- [ ] Play, exit, start again: the game begins at its title screen.
+- [ ] Load slot, load file and load auto-save are refused, from the menu and
+      from a controller button.
+- [ ] Saving a state still works.
+- [ ] Speed 50% stays at normal speed; 200% works.
+- [ ] Frame advance and GameShark buttons do nothing.
+- [ ] A cheat switched on for the game has no effect.
+- [ ] Pressing a controller pause button quickly and repeatedly is refused.
+- [ ] If RetroAchievements doesn't recognise the app, a message says so.
+
+## Switching
+- [ ] Pause menu > "Hardcore mode: on" turns it off without a restart, and
+      saves load again.
+- [ ] Turning it back on asks first, then restarts the game.
+- [ ] With achievements off or signed out, the menu item is gone and nothing
+      is blocked.
+
+## Achievements
+- [ ] Unlock one. The pop-up appears, and the pause-menu list shows it as
+      unlocked without restarting the game.
+- [ ] Note whether the website lists it as hardcore or casual.
+
+## Library
+- [ ] Games you've played show a count, such as "🏆 12 / 80".
+- [ ] The count goes up after you unlock something and go back.
+- [ ] Airplane mode: counts are still there.
+- [ ] Sign out: counts disappear.

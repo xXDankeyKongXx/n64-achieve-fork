@@ -6,6 +6,20 @@ hardcore mode and achievement progress in the games library. In development.
 - Design: [docs/superpowers/specs](docs/superpowers/specs)
 - Plan: [docs/superpowers/plans](docs/superpowers/plans)
 
+What it adds to M64Plus FZ:
+
+- Hardcore mode, on by default once you sign in. It blocks cheats, loading
+  save states and slow motion.
+- Achievement progress under each game in the library.
+- New unlocks show in the pause-menu list straight away.
+
+RetroAchievements has not approved this app, so unlocks may only count as
+casual, even in hardcore mode.
+
+To build it, see [.github/workflows/build.yml](.github/workflows/build.yml).
+Tests: `./gradlew :app:testDebugUnitTest` and `ae-bridge/test/run.sh`. Before
+a release, go through the [phone checklist](docs/phone-test-checklist.md).
+
 Based on [M64Plus FZ](https://github.com/mupen64plus-ae/mupen64plus-ae) by its
 authors; their README is in [README-M64PlusFZ.md](README-M64PlusFZ.md).
 Licensed under the GPL; see [gpl-license](gpl-license). No games are included.
