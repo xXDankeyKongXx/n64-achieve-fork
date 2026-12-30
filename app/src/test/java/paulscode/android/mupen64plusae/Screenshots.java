@@ -5,6 +5,7 @@ import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.os.Looper;
 import android.view.View;
+import android.view.Window;
 
 import org.robolectric.Shadows;
 
@@ -17,8 +18,13 @@ final class Screenshots {
     private Screenshots() {}
 
     static void save(Activity activity, String name) throws IOException {
+        save(activity.getWindow(), name);
+    }
+
+    /** For a dialog, which has a window of its own */
+    static void save(Window screen, String name) throws IOException {
         Shadows.shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofMillis(20));
-        View window = activity.getWindow().getDecorView();
+        View window = screen.getDecorView();
         Bitmap bitmap = Bitmap.createBitmap(window.getWidth(), window.getHeight(), Bitmap.Config.ARGB_8888);
         window.draw(new Canvas(bitmap));
         File folder = new File(System.getProperty("screenshots", "build/screenshots"));

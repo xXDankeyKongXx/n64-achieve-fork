@@ -44,6 +44,7 @@ import android.util.Log;
 import paulscode.android.mupen64plusae.R;
 
 import java.io.File;
+import java.io.IOException;
 import java.util.ArrayList;
 
 import paulscode.android.mupen64plusae.ActivityHelper;
@@ -63,6 +64,8 @@ import paulscode.android.mupen64plusae.task.ExtractCheatsTask;
 import paulscode.android.mupen64plusae.task.ExtractCheatsTask.ExtractCheatListener;
 import paulscode.android.mupen64plusae.util.CountryCode;
 import paulscode.android.mupen64plusae.util.FileUtil;
+import paulscode.android.mupen64plusae.util.GameLooks;
+import paulscode.android.mupen64plusae.util.Pictures;
 import paulscode.android.mupen64plusae.util.LegacyFilePicker;
 import paulscode.android.mupen64plusae.util.LocaleContextWrapper;
 import paulscode.android.mupen64plusae.util.Notifier;
@@ -384,21 +387,20 @@ public class GamePrefsActivity extends AppCompatPreferenceActivity implements On
 
     private void copyGalleryImageAndUpdateConfig(Uri uri)
     {
-        if (FileUtil.isFileImage(getApplicationContext(), uri)) {
-            DocumentFile file = FileUtil.getDocumentFileSingle(getApplicationContext(), uri);
-            if (file != null && FileUtil.copyFolder(getApplicationContext(), file, new File(mGlobalPrefs.coverArtDir + "/" + file.getName() ), true )) {
-
-                ConfigFile configFile = new ConfigFile(mGlobalPrefs.romInfoCacheCfg);
-                configFile.put(mRomMd5, "artPath", mGlobalPrefs.coverArtDir + "/" + file.getName());
-                configFile.save();
-            }
+        try {
+            String name = Pictures.save(getContentResolver(), uri, GameLooks.pictures(getFilesDir()));
+            GameLooks.load(getFilesDir()).setPicture(mRomMd5, name);
+        } catch (IOException | RuntimeException e) {
+            Log.w("GamePrefsActivity", "Picture not loaded: " + e);
+            Notifier.showToast(getApplicationContext(), R.string.folder_pictureFailed);
         }
     }
 
     private void clearCoverArt()
     {
+        GameLooks.load(getFilesDir()).setPicture(mRomMd5, null);
         RomDatabase romDatabase = RomDatabase.getInstance();
-        RomDetail detail = romDatabase.lookupByMd5WithFallback( mRomMd5, mRomDisplayName, mRomCrc, CountryCode.getCountryCode(mRomCountryCode) );
+        RomDetail detail = romDatabase.lookupByMd5WithFallback( mRomMd5, mRomGoodName, mRomCrc, CountryCode.getCountryCode(mRomCountryCode) );
         ConfigFile configFile = new ConfigFile(mGlobalPrefs.romInfoCacheCfg);
         configFile.put(mRomMd5, "artPath", mGlobalPrefs.coverArtDir + "/" + detail.artName);
         configFile.save();

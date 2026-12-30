@@ -13,6 +13,7 @@ What it adds to M64Plus FZ:
   save states and slow motion.
 - RetroAchievements news when the app opens, with your last 5 games behind your picture.
 - Friends and leaderboards in the side menu.
+- Tap a game to see its achievements, rename it, or give it your own box art.
 - Achievement progress under each game in the library.
 - Separate on-screen button layouts for portrait and landscape.
 - New unlocks show in the pause-menu list straight away.

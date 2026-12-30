@@ -7,5 +7,6 @@
 - Friends and Leaderboards in the side menu.
 - Folders for your games. Hold a game to drag it into order or onto a folder.
 - Your library shows achievement progress for each game.
+- Tap a game to see its achievements, rename it, or choose your own box art.
 - New unlocks show in the pause-menu list straight away.
 - You stay signed in after signing in once.

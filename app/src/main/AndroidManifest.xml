@@ -112,6 +112,11 @@
             android:label="@string/news_title"
             android:theme="@style/Theme.Mupen64plusaeTheme.NoActionBar" />
         <activity
+            android:name="paulscode.android.mupen64plusae.AchievementsActivity"
+            android:exported="false"
+            android:label="@string/menuItem_achievements"
+            android:theme="@style/Theme.Mupen64plusaeTheme.NoActionBar" />
+        <activity
             android:name="paulscode.android.mupen64plusae.FriendsActivity"
             android:exported="false"
             android:label="@string/friends_title"

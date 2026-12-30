@@ -95,3 +95,13 @@ Set Display > Screen orientation to Auto, then copy a touchscreen profile and se
 - [ ] The count goes up after you unlock something and go back.
 - [ ] Airplane mode: counts are still there.
 - [ ] Sign out: counts disappear.
+
+## Tapping a game
+- [ ] Rename: the new name shows in the library, and your saves still load.
+- [ ] Rename > "Original name" brings the old name back.
+- [ ] Change box art: choose a photo and it shows in the library. Change box art
+      again offers the original.
+- [ ] Refresh the game list: the new name and picture stay.
+- [ ] Achievements: the list matches the game's page on the website, unlocked
+      ones first.
+- [ ] Achievements for a ROM hack or homebrew says there are none.

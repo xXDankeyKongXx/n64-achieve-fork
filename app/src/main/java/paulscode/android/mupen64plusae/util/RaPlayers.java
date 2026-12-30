@@ -4,11 +4,16 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import paulscode.android.mupen64plusae.jni.RaHttp;
+
 import java.io.IOException;
 import java.net.URLEncoder;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
+import java.util.Set;
 
 /**
  * Players on RetroAchievements, read as the signed-in player. The last five games and the
@@ -17,6 +22,8 @@ import java.util.List;
 public final class RaPlayers {
     public static final String KEY_PAGE = "https://retroachievements.org/settings";
     private static final String SITE = "https://retroachievements.org";
+    private static final int OFFICIAL = 3;
+    private static final int FIRST_WARNING_ID = 101_000_000;
     private static final String MEDIA = "https://media.retroachievements.org";
 
     public interface Http {
@@ -60,6 +67,31 @@ public final class RaPlayers {
 
         public String page() {
             return userPage(name);
+        }
+    }
+
+    public static final class Achievement {
+        public final int id;
+        public final String title;
+        public final String description;
+        public final int points;
+        public final String badge;
+        public final boolean unlocked;
+        public final boolean hardcore;
+
+        Achievement(int id, String title, String description, int points, String badge, boolean unlocked,
+                    boolean hardcore) {
+            this.id = id;
+            this.title = title;
+            this.description = description;
+            this.points = points;
+            this.badge = badge;
+            this.unlocked = unlocked;
+            this.hardcore = hardcore;
+        }
+
+        public String page() {
+            return SITE + "/achievement/" + id;
         }
     }
 
@@ -118,6 +150,53 @@ public final class RaPlayers {
         }
     }
 
+    /**
+     * Needs only the sign-in.
+     * @param md5 Of the game file
+     * @return The game's achievements in the set's order. Empty if RetroAchievements has none for it.
+     */
+    public List<Achievement> achievements(String md5) throws IOException {
+        try {
+            JSONObject game;
+            try {
+                game = request("patch", "&m=" + encode(md5.toLowerCase(Locale.ROOT))).getJSONObject("PatchData");
+            } catch (RaHttp.Refused e) {
+                if (e.status == 404) return Collections.emptyList(); // Not a game they know
+                throw e;
+            }
+            JSONArray json = game.getJSONArray("Achievements");
+            List<JSONObject> official = new ArrayList<>();
+            for (int i = 0; i < json.length(); i++) {
+                JSONObject achievement = json.getJSONObject(i);
+                int id = achievement.getInt("ID");
+                // They add made-up ones to warn about apps or game versions they don't support
+                if (id > 0 && id < FIRST_WARNING_ID && achievement.optInt("Flags") == OFFICIAL) official.add(achievement);
+            }
+            if (official.isEmpty()) return Collections.emptyList();
+            Set<Integer> hardcore = unlocks(game.getInt("ID"), true);
+            Set<Integer> unlocked = unlocks(game.getInt("ID"), false);
+            List<Achievement> achievements = new ArrayList<>();
+            for (JSONObject each : official) {
+                int id = each.getInt("ID");
+                boolean isHardcore = hardcore.contains(id);
+                boolean isUnlocked = isHardcore || unlocked.contains(id);
+                achievements.add(new Achievement(id, each.getString("Title"), each.optString("Description"),
+                        each.optInt("Points"), each.optString(isUnlocked ? "BadgeURL" : "BadgeLockedURL"),
+                        isUnlocked, isHardcore));
+            }
+            return achievements;
+        } catch (JSONException e) {
+            throw new IOException("Unexpected reply");
+        }
+    }
+
+    private Set<Integer> unlocks(int game, boolean hardcore) throws IOException, JSONException {
+        JSONArray json = request("unlocks", "&g=" + game + "&h=" + (hardcore ? 1 : 0)).getJSONArray("UserUnlocks");
+        Set<Integer> ids = new HashSet<>();
+        for (int i = 0; i < json.length(); i++) ids.add(json.getInt(i));
+        return ids;
+    }
+
     public List<Game> recentGames(String user) throws IOException {
         try {
             JSONArray json = new JSONArray(api("GetUserRecentlyPlayedGames", "&u=" + encode(user) + "&c=5"));
@@ -160,7 +239,11 @@ public final class RaPlayers {
     }
 
     private JSONObject request(String type) throws IOException, JSONException {
-        JSONObject json = new JSONObject(mHttp.post("r=" + type + "&u=" + encode(mUser) + "&t=" + encode(mToken)));
+        return request(type, "");
+    }
+
+    private JSONObject request(String type, String more) throws IOException, JSONException {
+        JSONObject json = new JSONObject(mHttp.post("r=" + type + "&u=" + encode(mUser) + "&t=" + encode(mToken) + more));
         if (!json.optBoolean("Success")) throw new IOException("Refused");
         return json;
     }

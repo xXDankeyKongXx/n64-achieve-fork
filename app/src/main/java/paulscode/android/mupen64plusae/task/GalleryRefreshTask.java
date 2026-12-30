@@ -41,6 +41,7 @@ import paulscode.android.mupen64plusae.persistent.ConfigFile;
 import paulscode.android.mupen64plusae.persistent.GlobalPrefs;
 import paulscode.android.mupen64plusae.util.CountryCode;
 import paulscode.android.mupen64plusae.util.FileUtil;
+import paulscode.android.mupen64plusae.util.GameLooks;
 
 public class GalleryRefreshTask
 {
@@ -123,9 +124,10 @@ public class GalleryRefreshTask
      * @param config Config file
      * @param md5 MD5 in config
      * @param displayName Text to display for this ROM
+     * @param picture Box art the player chose, or null
      * @return A gallery item if one was created successfully.
      */
-    private GalleryItem createGalleryItem(final ConfigFile config, String md5, String displayName)
+    private GalleryItem createGalleryItem(final ConfigFile config, String md5, String displayName, File picture)
     {
         GalleryItem item = null;
 
@@ -151,6 +153,9 @@ public class GalleryRefreshTask
 
         if(artPath != null)
             artPath = mGlobalPrefs.coverArtDir + "/" + artPath;
+
+        if(picture != null && picture.exists())
+            artPath = picture.getPath();
 
         String crc = config.get( md5, "crc" );
         String headerName = config.get( md5, "headerName" );
@@ -186,6 +191,10 @@ public class GalleryRefreshTask
      */
     public void generateGridItemsAndSaveConfig(List<GalleryItem> items, List<GalleryItem> allItems, @NonNull List<GalleryItem> recentItems)
     {
+        final Context context = mContext.get();
+        if( context == null )
+            return;
+        final GameLooks looks = GameLooks.load( context.getFilesDir() );
         final String query = mSearchQuery.toLowerCase( Locale.US );
         String[] searches = null;
         if( query.length() > 0 )
@@ -218,10 +227,15 @@ public class GalleryRefreshTask
                         }
                     }
 
+                    // Searching finds a renamed game by either name
+                    final String originalName = displayName;
+                    if( looks.name( md5 ) != null )
+                        displayName = looks.name( md5 );
+
                     boolean matchesSearch = true;
                     if ( searches != null && searches.length > 0 && displayName != null) {
                         // Make sure the ROM name contains every token in the query
-                        final String lowerName = displayName.toLowerCase( Locale.US );
+                        final String lowerName = ( displayName + " " + originalName ).toLowerCase( Locale.US );
                         for ( final String search : searches ) {
                             if ( search.length() > 0 && !lowerName.contains( search ) ) {
                                 matchesSearch = false;
@@ -231,7 +245,7 @@ public class GalleryRefreshTask
                     }
 
                     if ( matchesSearch && displayName != null) {
-                        GalleryItem item = createGalleryItem(mConfig, md5, displayName);
+                        GalleryItem item = createGalleryItem(mConfig, md5, displayName, looks.picture(md5));
 
                         if (item != null) {
                             allItems.add(item);

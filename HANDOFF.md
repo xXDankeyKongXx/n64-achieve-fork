@@ -21,6 +21,7 @@ This is what the owner asked for last.
 | Folder icon at the top of the library; name a folder and choose its picture | Done |
 | Hold a game to drag it into order, or onto a folder | Done, not tried on a phone |
 | News page: the player's RA picture next to the game pak. First tap shows their last 5 games in a grid, second tap opens their RA page | Done, not tried with a real account |
+| Tap a game: rename it, choose its box art, see its achievements | Done, not tried on a phone or with a real account |
 | Side menu: Friends, with each friend's score and last 5 games | Done, not tried with a real account |
 | Side menu: Leaderboards | Done, not tried with a real account |
 | Button mapping for both horizontal and vertical play | On-screen buttons done, not tried on a phone. Physical controllers use one mapping for both |
@@ -37,6 +38,15 @@ Friends, leaderboards and the profile, for anyone changing them:
 
 Touch layouts: a touchscreen profile holds both. Portrait keys start with `portrait-` and are only
 written once portrait is first changed; until then it uses the landscape layout. See `profile/TouchscreenLayout`.
+
+Names, box art and achievements, for anyone changing them:
+
+- `util/GameLooks` saves the player's names and pictures in `files/looks`, by MD5, apart from
+  `romInfoCache.cfg`, so a new scan doesn't lose them. `GalleryRefreshTask` applies them. Only
+  `displayName` changes: saves are kept under `goodName`.
+- "Change cover art" in a game's settings uses the same pictures.
+- `AchievementsActivity` needs only the sign-in (`patch` and `unlocks` on `dorequest.php`). RA adds
+  made-up achievements, with IDs from 101000001, to warn about apps it doesn't know; `RaPlayers` drops them.
 
 Folders, for anyone changing them:
 

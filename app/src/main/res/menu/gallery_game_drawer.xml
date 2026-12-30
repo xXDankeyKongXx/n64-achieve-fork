@@ -12,6 +12,18 @@
         android:title="@string/actionStart_title"
         android:titleCondensed="@string/actionStart_summary"/>
     <item
+        android:id="@+id/menuItem_gameAchievements"
+        android:icon="@drawable/ic_trophy"
+        android:title="@string/menuItem_achievements"/>
+    <item
+        android:id="@+id/menuItem_rename"
+        android:icon="@drawable/ic_rename"
+        android:title="@string/look_rename"/>
+    <item
+        android:id="@+id/menuItem_boxArt"
+        android:icon="@drawable/ic_picture"
+        android:title="@string/look_boxArt"/>
+    <item
         android:id="@+id/menuItem_connectNetplayServer"
         android:icon="@drawable/ic_users"
         android:title="@string/actionConnectNetplay_title"
@@ -27,7 +39,7 @@
         android:title="@string/menuItem_settings"/>
     <item
         android:id="@+id/menuItem_moveToFolder"
-        android:icon="@drawable/ic_folder_new"
+        android:icon="@drawable/ic_folder_move"
         android:title="@string/folder_move"/>
     <item
         android:id="@+id/menuItem_remove"

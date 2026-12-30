@@ -20,6 +20,13 @@
  */
 package paulscode.android.mupen64plusae;
 
+import androidx.annotation.VisibleForTesting;
+import java.io.IOException;
+import paulscode.android.mupen64plusae.util.GameLooks;
+import paulscode.android.mupen64plusae.util.Pictures;
+import android.widget.FrameLayout;
+import android.widget.EditText;
+import android.text.InputFilter;
 import android.widget.ImageButton;
 import android.widget.Toast;
 import androidx.appcompat.app.AlertDialog;
@@ -112,6 +119,7 @@ public class GalleryActivity extends AppCompatActivity implements GameSidebarAct
     private static final String STATE_QUERY = "STATE_QUERY";
     private static final String STATE_FOLDER = "STATE_FOLDER";
     private static final String STATE_SIDEBAR = "STATE_SIDEBAR";
+    private static final String STATE_BOX_ART_FOR = "STATE_BOX_ART_FOR";
     private static final String STATE_FILE_TO_DELETE = "STATE_FILE_TO_DELETE";
     private static final String STATE_CACHE_ROM_INFO_FRAGMENT = "STATE_CACHE_ROM_INFO_FRAGMENT";
     private static final String STATE_GALLERY_REFRESH_NEEDED = "STATE_GALLERY_REFRESH_NEEDED";
@@ -191,6 +199,11 @@ public class GalleryActivity extends AppCompatActivity implements GameSidebarAct
     List<GalleryItem> mItemsCache = new ArrayList<>();
     List<GalleryItem> mAllItems = new ArrayList<>();
     List<GalleryItem> mRecentItemsCache = new ArrayList<>();
+
+    /** MD5 of the game that box art is being chosen for */
+    private String mBoxArtFor;
+    private final ActivityResultLauncher<String> mBoxArtPicker =
+            registerForActivityResult( new ActivityResultContracts.GetContent(), this::setBoxArt );
 
     ActivityResultLauncher<Intent> mLaunchGame = registerForActivityResult(
             new ActivityResultContracts.StartActivityForResult(),
@@ -384,6 +397,7 @@ public class GalleryActivity extends AppCompatActivity implements GameSidebarAct
                 mSearchQuery = query;
 
             mOpenFolder = savedInstanceState.getString( STATE_FOLDER );
+            mBoxArtFor = savedInstanceState.getString( STATE_BOX_ART_FOR );
             mPathToDelete = savedInstanceState.getString( STATE_FILE_TO_DELETE );
             mRefreshNeeded = savedInstanceState.getBoolean(STATE_GALLERY_REFRESH_NEEDED);
             mGameStartedExternally = savedInstanceState.getBoolean(STATE_GAME_STARTED_EXTERNALLY);
@@ -705,6 +719,7 @@ public class GalleryActivity extends AppCompatActivity implements GameSidebarAct
         if( mSelectedItem != null )
             savedInstanceState.putString( STATE_SIDEBAR, mSelectedItem.md5 );
         savedInstanceState.putString(STATE_FOLDER, mOpenFolder);
+        savedInstanceState.putString(STATE_BOX_ART_FOR, mBoxArtFor);
         savedInstanceState.putBoolean(STATE_GALLERY_REFRESH_NEEDED, mRefreshNeeded);
         savedInstanceState.putBoolean(STATE_GAME_STARTED_EXTERNALLY, mGameStartedExternally);
         savedInstanceState.putString(STATE_FILE_TO_DELETE, mPathToDelete);
@@ -1068,6 +1083,14 @@ public class GalleryActivity extends AppCompatActivity implements GameSidebarAct
             confirmationDialog.show(fm, STATE_REMOVE_FROM_LIBRARY_DIALOG);
         } else if (menuItem.getItemId() == R.id.menuItem_createShortcut) {
             createGameShortcut(item);
+        } else if (menuItem.getItemId() == R.id.menuItem_gameAchievements) {
+            startActivity( new Intent( this, AchievementsActivity.class )
+                    .putExtra( AchievementsActivity.GAME_MD5, item.md5 )
+                    .putExtra( AchievementsActivity.GAME_NAME, item.toString() ) );
+        } else if (menuItem.getItemId() == R.id.menuItem_rename) {
+            renameGame(item);
+        } else if (menuItem.getItemId() == R.id.menuItem_boxArt) {
+            changeBoxArt(item);
         } else if (menuItem.getItemId() == R.id.menuItem_moveToFolder) {
             chooseFolder(item);
         }
@@ -1194,6 +1217,95 @@ public class GalleryActivity extends AppCompatActivity implements GameSidebarAct
     private void saveFolders()
     {
         if (!mFolders.save()) Toast.makeText( this, R.string.folder_saveFailed, Toast.LENGTH_LONG ).show();
+    }
+
+    private void renameGame( GalleryItem item )
+    {
+        final EditText name = new EditText( this );
+        name.setHint( R.string.look_name );
+        name.setSingleLine();
+        name.setFilters( new InputFilter[] { new InputFilter.LengthFilter( 100 ) } );
+        name.setText( item.toString() );
+        name.selectAll();
+        final int space = getResources().getDimensionPixelSize( R.dimen.look_dialogSpace );
+        final FrameLayout frame = new FrameLayout( this );
+        frame.setPadding( space, space / 2, space, 0 );
+        frame.addView( name );
+        final AlertDialog.Builder builder = new AlertDialog.Builder( this )
+                .setTitle( R.string.look_rename )
+                .setView( frame )
+                .setNegativeButton( android.R.string.cancel, null )
+                .setPositiveButton( R.string.folder_save, (dialog, which) -> {
+                    // Leaving it as it was isn't a new name
+                    final String text = name.getText().toString();
+                    if (!text.trim().equals( item.toString() )) setGameName( item.md5, text );
+                } );
+        if (GameLooks.load( getFilesDir() ).name( item.md5 ) != null)
+            builder.setNeutralButton( R.string.look_originalName, (dialog, which) -> setGameName( item.md5, null ) );
+        final AlertDialog dialog = builder.create();
+        dialog.getWindow().setSoftInputMode( WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE );
+        dialog.show();
+        name.requestFocus();
+    }
+
+    private void setGameName( String md5, String name )
+    {
+        lookChanged( GameLooks.load( getFilesDir() ).setName( md5, name ) );
+    }
+
+    private void changeBoxArt( GalleryItem item )
+    {
+        if (GameLooks.load( getFilesDir() ).picture( item.md5 ) == null) {
+            pickBoxArt( item.md5 );
+            return;
+        }
+        new AlertDialog.Builder( this )
+                .setTitle( R.string.look_boxArt )
+                .setItems( new CharSequence[] { getText( R.string.look_choosePicture ),
+                        getText( R.string.look_originalArt ) }, (dialog, which) -> {
+                    if (which == 0) pickBoxArt( item.md5 );
+                    else lookChanged( GameLooks.load( getFilesDir() ).setPicture( item.md5, null ) );
+                } )
+                .setNegativeButton( android.R.string.cancel, null )
+                .show();
+    }
+
+    private void pickBoxArt( String md5 )
+    {
+        mBoxArtFor = md5;
+        try {
+            mBoxArtPicker.launch( "image/*" );
+        } catch (android.content.ActivityNotFoundException e) {
+            Toast.makeText( this, R.string.folder_pictureFailed, Toast.LENGTH_LONG ).show();
+        }
+    }
+
+    @VisibleForTesting
+    void setBoxArt( Uri uri )
+    {
+        final String md5 = mBoxArtFor;
+        if (uri == null || md5 == null) return;
+        new Thread( () -> {
+            try {
+                final String picture = Pictures.save( getContentResolver(), uri, GameLooks.pictures( getFilesDir() ) );
+                final boolean saved = GameLooks.load( getFilesDir() ).setPicture( md5, picture );
+                runOnUiThread( () -> {
+                    if (!isDestroyed()) lookChanged( saved );
+                } );
+            } catch (IOException | RuntimeException e) {
+                Log.w( "GalleryActivity", "Picture not loaded: " + e );
+                runOnUiThread( () -> Toast.makeText( this, R.string.folder_pictureFailed, Toast.LENGTH_LONG ).show() );
+            }
+        }, "BoxArt" ).start();
+    }
+
+    /** Shows a new name or picture, in the library and the open side menu */
+    private void lookChanged( boolean saved )
+    {
+        if (!saved) Toast.makeText( this, R.string.look_saveFailed, Toast.LENGTH_LONG ).show();
+        final GridLayoutManager layoutManager = (GridLayoutManager) mGridView.getLayoutManager();
+        if (layoutManager != null) mCurrentVisiblePosition = Math.max( 0, layoutManager.findFirstVisibleItemPosition() );
+        refreshGridAsync();
     }
 
     /** Another way to use folders, for controllers and screen readers */

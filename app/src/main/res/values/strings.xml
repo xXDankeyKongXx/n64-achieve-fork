@@ -266,6 +266,17 @@
     <string name="confirmHardcore_message">Turn on hardcore mode? The game will restart and unsaved progress will be lost.</string>
     <string name="toast_hardcoreOff">Hardcore mode is off</string>
     <string name="toast_hardcorePauseWait">Wait a moment before pausing again</string>
+    <string name="look_rename">Rename</string>
+    <string name="look_name">Name in your library</string>
+    <string name="look_originalName">Original name</string>
+    <string name="look_boxArt">Change box art</string>
+    <string name="look_choosePicture">Choose a picture</string>
+    <string name="look_originalArt">Use the original box art</string>
+    <string name="look_saveFailed">Couldn\'t save the change. Check that your phone has free space.</string>
+    <string name="achievements_none">RetroAchievements has no achievements for this version of the game.</string>
+    <string name="achievements_unlocked">Unlocked: %1$d of %2$d</string>
+    <string name="achievements_locked">Still to unlock: %1$d</string>
+    <string name="achievements_hardcore">%1$s · Hardcore</string>
     <string name="folder_new">New folder</string>
     <string name="folder_edit">Edit folder</string>
     <string name="folder_name">Folder name</string>

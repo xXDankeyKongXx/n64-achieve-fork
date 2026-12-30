@@ -10,4 +10,5 @@
     <dimen name="galleryTextHeight">50dp</dimen>
     <dimen name="galleryHalfSpacing">8dp</dimen>
 
+    <dimen name="look_dialogSpace">20dp</dimen>
 </resources>

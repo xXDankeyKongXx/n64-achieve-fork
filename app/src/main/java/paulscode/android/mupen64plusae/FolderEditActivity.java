@@ -3,7 +3,6 @@ package paulscode.android.mupen64plusae;
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
-import android.graphics.ImageDecoder;
 import android.net.Uri;
 import android.os.Bundle;
 import android.text.TextUtils;
@@ -21,18 +20,16 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
 import java.io.File;
-import java.io.FileOutputStream;
 import java.io.IOException;
-import java.util.UUID;
 
 import paulscode.android.mupen64plusae.util.GameFolders;
 import paulscode.android.mupen64plusae.util.LocaleContextWrapper;
+import paulscode.android.mupen64plusae.util.Pictures;
 
 /** Makes a folder for the library, or changes the one in {@link #FOLDER_ID} */
 public class FolderEditActivity extends AppCompatActivity {
     static final String FOLDER_ID = "FOLDER_ID";
     private static final String STATE_PICTURE = "STATE_PICTURE";
-    private static final int MAX_PICTURE = 768;
 
     private GameFolders mFolders;
     private GameFolders.Folder mFolder;
@@ -99,33 +96,17 @@ public class FolderEditActivity extends AppCompatActivity {
         }
     }
 
-    /** Copies a chosen picture, made smaller, so it stays if the original is deleted */
     @VisibleForTesting
     void showPicture(Uri uri) {
         if (uri == null) return;
         new Thread(() -> {
-            String name = UUID.randomUUID() + ".png";
-            File file = new File(GameFolders.pictures(getFilesDir()), name);
             try {
-                Bitmap bitmap = ImageDecoder.decodeBitmap(ImageDecoder.createSource(getContentResolver(), uri),
-                        (decoder, info, source) -> {
-                            int width = info.getSize().getWidth();
-                            int height = info.getSize().getHeight();
-                            float scale = Math.min(1f, MAX_PICTURE / (float) Math.max(width, height));
-                            decoder.setTargetSize(Math.max(1, Math.round(width * scale)),
-                                    Math.max(1, Math.round(height * scale)));
-                            decoder.setAllocator(ImageDecoder.ALLOCATOR_SOFTWARE);
-                        });
-                file.getParentFile().mkdirs();
-                try (FileOutputStream out = new FileOutputStream(file)) {
-                    if (!bitmap.compress(Bitmap.CompressFormat.PNG, 100, out)) throw new IOException("Not saved");
-                }
+                String name = Pictures.save(getContentResolver(), uri, GameFolders.pictures(getFilesDir()));
                 runOnUiThread(() -> {
                     if (!isDestroyed()) setPicture(name);
                 });
             } catch (IOException | RuntimeException e) {
                 Log.w("FolderEditActivity", "Picture not loaded: " + e);
-                file.delete();
                 runOnUiThread(() -> Toast.makeText(this, R.string.folder_pictureFailed, Toast.LENGTH_LONG).show());
             }
         }, "FolderPicture").start();
