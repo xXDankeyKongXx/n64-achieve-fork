@@ -1,0 +1,30 @@
+
+android {
+    compileSdk = 37
+    ndkVersion = "30.0.16248370"
+
+    defaultConfig {
+        minSdk = 28
+    }
+}
+
+plugins.withId('com.android.application') {
+    android {
+        defaultConfig {
+            targetSdk = 37
+            versionCode = 400
+            versionName = "3.0.400 (beta)"
+        }
+    }
+}
+
+plugins.withId('com.android.library') {
+    android {
+        lint {
+            targetSdk = 37
+        }
+        testOptions {
+            targetSdk = 37
+        }
+    }
+}

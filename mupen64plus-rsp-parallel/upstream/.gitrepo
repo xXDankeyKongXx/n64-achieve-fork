@@ -1,0 +1,12 @@
+; DO NOT EDIT (unless you know what you are doing)
+;
+; This subdirectory is a git "subrepo", and this file is maintained by the
+; git-subrepo command. See https://github.com/git-commands/git-subrepo#readme
+;
+[subrepo]
+	remote = https://github.com/mupen64plus-ae/parallel-rsp.git
+	branch = master
+	commit = 62f55fd95f89291633761fb51d567f59ea0d562d
+	parent = 7e6df05ffd53899395023609a7a54b72a64a31c6
+	method = merge
+	cmdver = 0.4.9
