@@ -22,6 +22,7 @@
 package paulscode.android.mupen64plusae.jni;
 
 
+import paulscode.android.mupen64plusae.BuildConfig;
 import android.app.PendingIntent;
 import android.content.BroadcastReceiver;
 import android.content.Context;
@@ -55,7 +56,7 @@ class RaphnetControllerHandler
         void onDeviceReady();
     }
 
-    private static final String ACTION_USB_PERMISSION = "org.mupen64plusae.v3.alpha.USB_PERMISSION";
+    private static final String ACTION_USB_PERMISSION = BuildConfig.APPLICATION_ID + ".USB_PERMISSION";
     private static final int RAPHNET_VENDOR_ID = 0x289b;
 
     private final Context mContext;

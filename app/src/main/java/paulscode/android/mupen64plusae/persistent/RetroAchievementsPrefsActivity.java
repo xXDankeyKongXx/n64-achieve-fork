@@ -1,5 +1,7 @@
 package paulscode.android.mupen64plusae.persistent;
 
+import paulscode.android.mupen64plusae.jni.RaHttp;
+import paulscode.android.mupen64plusae.BuildConfig;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.Bundle;
@@ -155,7 +157,8 @@ public class RetroAchievementsPrefsActivity extends AppCompatPreferenceActivity
                 conn.setReadTimeout(10_000);
                 conn.setRequestProperty("Content-Type",
                         "application/x-www-form-urlencoded");
-                conn.setRequestProperty("User-Agent", "mupen64plus-ae/RetroAchievements");
+                conn.setRequestProperty("User-Agent", RaHttp.userAgent(BuildConfig.VERSION_NAME,
+                                android.os.Build.VERSION.RELEASE));
                 byte[] bodyBytes = postBody.getBytes(StandardCharsets.UTF_8);
                 conn.setFixedLengthStreamingMode(bodyBytes.length);
                 conn.getOutputStream().write(bodyBytes);
@@ -164,7 +167,6 @@ public class RetroAchievementsPrefsActivity extends AppCompatPreferenceActivity
                 InputStream is = status < 400
                         ? conn.getInputStream() : conn.getErrorStream();
                 String body = new String(readAll(is), StandardCharsets.UTF_8);
-                Log.d(TAG, "Login response: " + body);
 
                 JSONObject json = new JSONObject(body);
                 if (json.optBoolean("Success")) {

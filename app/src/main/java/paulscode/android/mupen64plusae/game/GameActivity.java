@@ -20,6 +20,8 @@
  */
 package paulscode.android.mupen64plusae.game;
 
+import paulscode.android.mupen64plusae.jni.RaHttp;
+import paulscode.android.mupen64plusae.BuildConfig;
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.DialogInterface;
@@ -1384,7 +1386,8 @@ public class GameActivity extends AppCompatActivity implements PromptConfirmList
                 HttpURLConnection conn = (HttpURLConnection) new URL(url).openConnection();
                 conn.setConnectTimeout(5000);
                 conn.setReadTimeout(5000);
-                conn.setRequestProperty("User-Agent", "mupen64plus-ae/3.0 (Android)");
+                conn.setRequestProperty("User-Agent", RaHttp.userAgent(BuildConfig.VERSION_NAME,
+                                android.os.Build.VERSION.RELEASE));
                 conn.connect();
                 Bitmap bmp = BitmapFactory.decodeStream(conn.getInputStream());
                 runOnUiThread(() -> callback.accept(bmp));

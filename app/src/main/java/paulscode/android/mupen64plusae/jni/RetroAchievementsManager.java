@@ -196,7 +196,8 @@ public class RetroAchievementsManager {
                 HttpURLConnection conn = (HttpURLConnection) new URL(url).openConnection();
                 conn.setConnectTimeout(10_000);
                 conn.setReadTimeout(10_000);
-                conn.setRequestProperty("User-Agent", "mupen64plus-ae/3.0 (Android)");
+                conn.setRequestProperty("User-Agent", RaHttp.userAgent(BuildConfig.VERSION_NAME,
+                                android.os.Build.VERSION.RELEASE));
                 if (postData != null && !postData.isEmpty()) {
                     conn.setRequestMethod("POST");
                     conn.setDoOutput(true);
@@ -215,7 +216,7 @@ public class RetroAchievementsManager {
                 if (httpStatus >= 400 || body.contains("\"Success\":false"))
                     raLogW("HTTP " + httpStatus + " " + shortUrl + " -> " + snippet);
                 else
-                    Log.d(TAG, "HTTP " + httpStatus + " " + shortUrl + " -> " + snippet);
+                    Log.d(TAG, "HTTP " + httpStatus + " " + shortUrl); // body may hold the login token
             } catch (Exception e) {
                 raLogW("HTTP request failed for " + url.split("\\?")[0] + ": " + e.getMessage());
                 // RC_API_SERVER_RESPONSE_RETRYABLE_CLIENT_ERROR = -2
