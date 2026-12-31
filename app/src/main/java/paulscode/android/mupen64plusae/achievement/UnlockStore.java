@@ -17,16 +17,7 @@ public final class UnlockStore {
 
     /** @return When it was unlocked, or 0 */
     public long unlockedAt(GameAchievements game, GameAchievements.Achievement achievement) {
-        if (!achievement.needsAllOthers()) return mUnlocks.getLong(key(game, achievement), 0);
-        // Not saved but worked out, so it follows the list when achievements are added
-        long last = 0;
-        for (GameAchievements.Achievement each : game.achievements) {
-            if (each.needsAllOthers()) continue;
-            long time = unlockedAt(game, each);
-            if (time == 0) return 0;
-            last = Math.max(last, time);
-        }
-        return last;
+        return mUnlocks.getLong(key(game, achievement), 0);
     }
 
     public boolean isUnlocked(GameAchievements game, GameAchievements.Achievement achievement) {
@@ -36,6 +27,14 @@ public final class UnlockStore {
     public void unlock(GameAchievements game, GameAchievements.Achievement achievement, long time) {
         // Saved before going on, so that a crash can't lose it
         if (!isUnlocked(game, achievement)) mUnlocks.edit().putLong(key(game, achievement), time).commit();
+    }
+
+    /** @return Whether the player has everything apart from the achievement for that */
+    public boolean hasAllOthers(GameAchievements game) {
+        for (GameAchievements.Achievement each : game.achievements) {
+            if (!each.needsAllOthers() && !isUnlocked(game, each)) return false;
+        }
+        return true;
     }
 
     public int count(GameAchievements game) {

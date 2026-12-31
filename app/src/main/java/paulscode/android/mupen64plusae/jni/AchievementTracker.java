@@ -51,6 +51,7 @@ final class AchievementTracker {
         AchievementIcons.prepare(context, game, romUri, zipUri, null);
         listener.onAchievementMessage(title, context.getString(R.string.achievements_progress,
                 tracker.mStore.count(game), game.achievements.size()), null);
+        tracker.unlockTheOneForAll(); // In case the app closed before it could
         return tracker;
     }
 
@@ -68,8 +69,16 @@ final class AchievementTracker {
         GameAchievements.Achievement achievement = mGame.achievements.get(id - 1);
         mStore.unlock(mGame, achievement, System.currentTimeMillis());
         announce(achievement);
+        unlockTheOneForAll();
+    }
+
+    /** Once unlocked it stays, even if achievements are added to the game later */
+    private void unlockTheOneForAll() {
+        if (!mStore.hasAllOthers(mGame)) return;
         for (GameAchievements.Achievement each : mGame.achievements) {
-            if (each.needsAllOthers() && mStore.isUnlocked(mGame, each)) announce(each);
+            if (!each.needsAllOthers() || mStore.isUnlocked(mGame, each)) continue;
+            mStore.unlock(mGame, each, System.currentTimeMillis());
+            announce(each);
         }
     }
 

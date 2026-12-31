@@ -76,14 +76,30 @@ public class AchievementTrackerTest {
         assertEquals(0, watched.size());
         assertEquals(Arrays.asList("Achievements: 32 of 32 unlocked"), messages);
 
-        // As if one had been added to the game since
-        context.getSharedPreferences("achievement_unlocks", Context.MODE_PRIVATE).edit()
-                .remove("ocarina-of-time/all-bottles").commit();
+        // As if one had been added to the game since: the one for all stays, and isn't announced again
+        remove("all-bottles");
         start(OCARINA, false, false);
-        assertEquals("Achievements: 30 of 32 unlocked", messages.get(0));
+        assertEquals(Arrays.asList("Achievements: 31 of 32 unlocked"), messages);
         assertEquals(1, watched.size());
         unlocked.invoke(watched.get(0));
+        assertEquals(2, messages.size());
+
+        // Players who hadn't got it need the added one too
+        remove("all-bottles");
+        remove("all-achievements");
+        start(OCARINA, false, false);
+        assertEquals(Arrays.asList("Achievements: 30 of 32 unlocked"), messages);
+        unlocked.invoke(watched.get(0));
         assertEquals("Achievement unlocked!: Hero of Time · 100 points", messages.get(2));
+
+        // As if the app closed just before it was saved
+        remove("all-achievements");
+        start(OCARINA, false, false);
+        assertEquals("Achievement unlocked!: Hero of Time · 100 points", messages.get(1));
+    }
+
+    private void remove(String id) {
+        context.getSharedPreferences("achievement_unlocks", Context.MODE_PRIVATE).edit().remove("ocarina-of-time/" + id).commit();
     }
 
     @Test

@@ -10,8 +10,8 @@ version, so any version not listed gets no achievements.
   library to check rules; it never contacts RetroAchievements. `{save+A4}` is an address in the save
   data. `{playing}` is the file's own condition for "a saved game is being played", which keeps the title
   screen and opening a file from counting.
-- The rule `all` means every other achievement in the game. It isn't saved, so when achievements are added it
-  locks again until the player has those too. Each game should end with one.
+- The rule `all` means every other achievement in the game. Achievements added later count too, but
+  players who already have this one keep it. Each game should end with one.
 - Memory is stored as 32-bit words in reverse byte order. The byte at `X` in a Nintendo 64 address is at `X ^ 3`,
   a 16-bit value at `X ^ 2`; 32-bit values stay where they are.
 
