@@ -2,6 +2,7 @@ package paulscode.android.mupen64plusae;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 
 import android.app.Activity;
@@ -75,5 +76,12 @@ public class AppScreensTest {
         TestLibrary.settle();
         Screenshots.save(settings, "settings");
         assertFalse(settings.isFinishing());
+    }
+
+    @Test
+    public void startScreenShowsTheLogo() throws Exception {
+        Activity start = Robolectric.buildActivity(SplashActivity.class).setup().get();
+        Screenshots.save(start, "start");
+        assertNotNull(start.<android.widget.ImageView>findViewById(R.id.mainImage).getDrawable());
     }
 }

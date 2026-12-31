@@ -23,6 +23,7 @@
         android:layout_height="match_parent"
         android:layout_gravity="center"
         android:contentDescription="@string/app_name"
-        android:src="@drawable/publisherlogo" />
+        android:padding="48dp"
+        android:src="@drawable/logo" />
     
 </LinearLayout>

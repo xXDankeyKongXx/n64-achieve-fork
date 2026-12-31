@@ -212,7 +212,7 @@ public class SplashActivity extends AppCompatActivity implements ExtractAssetsLi
         if ( mGlobalPrefs.isBigScreenMode )
         {
             final ImageView splash = findViewById( R.id.mainImage );
-            splash.setImageResource( R.drawable.publisherlogo);
+            splash.setImageResource( R.drawable.logo);
         }
 
         if (mAppData.isAndroidTv && mAppData.getChannelId() == -1)
