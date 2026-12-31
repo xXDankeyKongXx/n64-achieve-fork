@@ -1,6 +1,8 @@
 package paulscode.android.mupen64plusae.achievement;
 
+import android.app.Activity;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.TextView;
 
 import java.util.ArrayDeque;
@@ -16,8 +18,11 @@ public final class AchievementPopup {
     private final ArrayDeque<String[]> mWaiting = new ArrayDeque<>();
     private boolean mShowing;
 
-    public AchievementPopup(View view) {
-        mView = view;
+    /** Adds itself to the screen, so that it works in every layout, upright and sideways */
+    public AchievementPopup(Activity activity) {
+        ViewGroup screen = activity.findViewById(android.R.id.content);
+        mView = activity.getLayoutInflater().inflate(R.layout.achievement_popup, screen, false);
+        screen.addView(mView);
     }
 
     public void show(String title, String text) {

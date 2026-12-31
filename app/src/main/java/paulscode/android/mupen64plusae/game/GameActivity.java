@@ -527,7 +527,7 @@ public class GameActivity extends AppCompatActivity implements PromptConfirmList
     @Override
     public void onAchievementMessage(String title, String text)
     {
-        if (mAchievementPopup == null) mAchievementPopup = new AchievementPopup(findViewById(R.id.achievementPopup));
+        if (mAchievementPopup == null) mAchievementPopup = new AchievementPopup(this);
         mAchievementPopup.show(title, text);
     }
 

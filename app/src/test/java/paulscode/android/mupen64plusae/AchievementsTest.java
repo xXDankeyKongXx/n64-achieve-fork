@@ -7,10 +7,8 @@ import static org.junit.Assert.assertTrue;
 
 import android.app.Application;
 import android.content.Context;
-import android.graphics.Color;
 import android.os.Looper;
 import android.view.View;
-import android.widget.FrameLayout;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AlertDialog;
@@ -103,16 +101,25 @@ public class AchievementsTest {
 
     @Test
     public void popupsWaitForEachOther() throws Exception {
+        checkPopups("achievement-popup");
+    }
+
+    @Test
+    @Config(qualifiers = "w891dp-h411dp-land-night-xxhdpi")
+    public void popupsWorkSideways() throws Exception {
+        checkPopups("achievement-popup-sideways");
+    }
+
+    /** Uses the game screen's own layout, which differs between upright and sideways */
+    private void checkPopups(String screenshot) throws Exception {
         AppCompatActivity screen = screen();
-        FrameLayout game = new FrameLayout(screen);
-        game.setBackgroundColor(Color.BLACK);
-        screen.setContentView(game);
-        View view = screen.getLayoutInflater().inflate(R.layout.achievement_popup, game).findViewById(R.id.achievementPopup);
-        AchievementPopup popup = new AchievementPopup(view);
+        screen.setContentView(R.layout.game_activity);
+        AchievementPopup popup = new AchievementPopup(screen);
+        View view = screen.findViewById(R.id.achievementPopup);
         popup.show("Achievement unlocked!", "Boy With a Blade · 5 points");
         popup.show("Achievement unlocked!", "Out of the Woods · 10 points");
         Shadows.shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(2));
-        Screenshots.save(screen, "achievement-popup");
+        Screenshots.save(screen, screenshot);
         assertEquals("Boy With a Blade · 5 points", view.<TextView>findViewById(R.id.popupText).getText().toString());
         Shadows.shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(5));
         assertEquals("Out of the Woods · 10 points", view.<TextView>findViewById(R.id.popupText).getText().toString());

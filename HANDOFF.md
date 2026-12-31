@@ -11,8 +11,8 @@ fork of M64Plus FZ. Work goes straight to `main`. The [README](README.md) says w
   before the first release: it can't change later without losing players' data.
 - Achievements work offline: 21 for Ocarina of Time (USA 1.0, 1.1, 1.2), a list in the game menu and pause
   menu, and pop-ups. See [docs/achievements.md](docs/achievements.md).
-- **The app has never run on a phone or emulator, so no achievement has been earned in the real game.** Tests
-  open the real screens and check the rules against made-up memory. The GitHub build has never run.
+- The owner plays on a phone, and Ocarina of Time's first achievement was detected there. In an Android emulator,
+  the core's test ROM ran with test achievements, upright, sideways and turned in between. The GitHub build has never run.
 
 ## Next
 
@@ -65,6 +65,11 @@ Use JDK 21, the Android SDK, NDK 30.0.16248370 and CMake 3.22.1. On Linux, also 
   for the emulator engine.
 - **HTTP 429 from Maven Central while building:** add Google's mirror,
   `https://maven-central.storage-download.googleapis.com/maven2`, in your own `~/.gradle/init.d`.
+- **Running games without a phone:** build with `abi=x86_64` and add a temporary achievements file for
+  `m64p_test_rom.v64` with a rule such as `1=1.100.`, which fires after 100 pictures. Android's emulator runs without
+  hardware support if `ANDROID_I_WANT_MY_TCG=yes` is set; then set `ro.hw_timeout_multiplier` to 20 and restart
+  Android, or it times out. The small `atd` images also need `debug.hwui.drawing_enabled` set to 1 to draw the app.
+- **The game screen has two layouts,** `layout` and `layout-land`. Test changes to it both ways.
 - **Dragging tests:** keep the `ShadowChoreographer` lines, or a drag to the top edge never ends.
 
 ## Before a release

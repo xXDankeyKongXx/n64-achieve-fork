@@ -25,7 +25,8 @@ public final class UnlockStore {
     }
 
     public void unlock(GameAchievements game, GameAchievements.Achievement achievement, long time) {
-        if (!isUnlocked(game, achievement)) mUnlocks.edit().putLong(key(game, achievement), time).apply();
+        // Saved before going on, so that a crash can't lose it
+        if (!isUnlocked(game, achievement)) mUnlocks.edit().putLong(key(game, achievement), time).commit();
     }
 
     public int count(GameAchievements game) {
