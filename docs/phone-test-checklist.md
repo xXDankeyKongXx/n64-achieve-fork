@@ -41,6 +41,7 @@ Set Display > Screen orientation to Auto, then copy a touchscreen profile and se
 - [ ] With a cheat on, the game says achievements are off.
 
 ## Achievements (Diddy Kong Racing)
+- [ ] Hero of Time (gold with medallions) and Island Legend (racing flag with balloons) have special frames.
 - [ ] The list shows 27 achievements with icons, including the bosses.
 - [ ] Adventure: getting the first Golden Balloon shows a pop-up.
 - [ ] Beating Tricky shows a pop-up.

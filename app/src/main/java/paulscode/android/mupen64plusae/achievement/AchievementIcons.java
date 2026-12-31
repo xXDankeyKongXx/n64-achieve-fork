@@ -113,6 +113,7 @@ public final class AchievementIcons {
 
         JSONArray back = icon.getJSONArray("back");
         RectF tile = new RectF(1, 1, UNITS - 1, UNITS - 1);
+        if (icon.has("frame")) tile.inset(3, 3); // What is on the frame may stick out
         Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
         paint.setShader(new LinearGradient(0, 0, 0, UNITS, Color.parseColor(back.getString(0)),
                 Color.parseColor(back.getString(1)), Shader.TileMode.CLAMP));
@@ -133,7 +134,57 @@ public final class AchievementIcons {
         Path inside = new Path();
         inside.addRoundRect(tile, 10, 10, Path.Direction.CW);
         canvas.clipPath(inside);
-        JSONArray layers = icon.getJSONArray("layers");
+        drawLayers(canvas, icon.getJSONArray("layers"), art);
+        canvas.restore();
+
+        paint.setShader(null);
+        if (icon.has("frame")) {
+            drawFrame(canvas, icon.getJSONObject("frame"), art);
+            return result;
+        }
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(2);
+        paint.setColor(FRAME);
+        canvas.drawRoundRect(tile, 10, 10, paint);
+        return result;
+    }
+
+    /** A wide frame in two colours or made of a repeated picture, with thin edges and its own layers on top */
+    private static void drawFrame(Canvas canvas, JSONObject frame, Map<String, Bitmap> art) throws JSONException {
+        RectF outside = new RectF(3, 3, UNITS - 3, UNITS - 3);
+        RectF inside = new RectF(outside);
+        inside.inset(8, 8);
+        Path band = new Path();
+        band.setFillType(Path.FillType.EVEN_ODD);
+        band.addRoundRect(outside, 9, 9, Path.Direction.CW);
+        band.addRoundRect(inside, 4, 4, Path.Direction.CW);
+        Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
+        if (frame.has("picture")) {
+            Bitmap picture = art.get(frame.getString("picture"));
+            if (picture == null) throw new JSONException("No art called " + frame.getString("picture"));
+            BitmapShader shader = new BitmapShader(picture, Shader.TileMode.REPEAT, Shader.TileMode.REPEAT);
+            Matrix size = new Matrix();
+            float repeat = (float) frame.getDouble("repeat"); // How big one is
+            size.setScale(repeat / picture.getWidth(), repeat / picture.getHeight());
+            size.postTranslate(outside.left, outside.top);
+            shader.setLocalMatrix(size);
+            paint.setShader(shader);
+        } else {
+            JSONArray colours = frame.getJSONArray("colours");
+            int light = Color.parseColor(colours.getString(0)), dark = Color.parseColor(colours.getString(1));
+            paint.setShader(new LinearGradient(0, 0, UNITS, UNITS, new int[] {light, dark, light, dark, light}, null, Shader.TileMode.CLAMP));
+        }
+        canvas.drawPath(band, paint);
+        paint.setShader(null);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(1.5f);
+        paint.setColor(Color.parseColor(frame.getString("edges")));
+        canvas.drawRoundRect(outside, 9, 9, paint);
+        canvas.drawRoundRect(inside, 4, 4, paint);
+        drawLayers(canvas, frame.getJSONArray("layers"), art);
+    }
+
+    private static void drawLayers(Canvas canvas, JSONArray layers, Map<String, Bitmap> art) throws JSONException {
         for (int i = 0; i < layers.length(); i++) {
             JSONArray layer = layers.getJSONArray(i);
             Bitmap picture = art.get(layer.getString(0));
@@ -148,13 +199,5 @@ public final class AchievementIcons {
                     ? new PorterDuffColorFilter(Color.parseColor(layer.getString(5)), PorterDuff.Mode.MULTIPLY) : null);
             canvas.drawBitmap(picture, null, place, layerPaint);
         }
-        canvas.restore();
-
-        paint.setShader(null);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(2);
-        paint.setColor(FRAME);
-        canvas.drawRoundRect(tile, 10, 10, paint);
-        return result;
     }
 }

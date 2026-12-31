@@ -89,6 +89,12 @@ public class AchievementsTest {
                 }
                 assertTrue(game.achievements.get(game.achievements.size() - 1).needsAllOthers());
             }
+            // The one for getting all the others has its own frame, and only that one
+            org.json.JSONArray achievements = json.getJSONArray("achievements");
+            for (int i = 0; i < achievements.length(); i++) {
+                org.json.JSONObject each = achievements.getJSONObject(i);
+                assertEquals(each.getString("id"), each.getString("rule").equals("all"), each.getJSONObject("icon").has("frame"));
+            }
         }
     }
 

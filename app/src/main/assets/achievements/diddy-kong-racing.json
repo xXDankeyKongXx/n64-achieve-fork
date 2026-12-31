@@ -87,7 +87,12 @@
     "first": {"pictures": ["2dc7312d3c52cb95bbdb909915d7c8dbee94c3ff", "847df1c1251cdeb302f437ae0f6851a37a78950f"]},
     "number-4": {"pictures": ["5dee80804f87d89adf4c93520e935ea6da3488f1"]},
     "number-7": {"pictures": ["5ec0312e0293defbc1682b60b97de8694e4a9ea0"]},
-    "diddy": {"model": "ca590dcd56f459d6fee72d6fbedbba5429b4b095", "turn": 205, "tilt": 4, "zoom": 1.7, "x": 0.5, "y": 0.73}
+    "diddy": {"model": "ca590dcd56f459d6fee72d6fbedbba5429b4b095", "turn": 205, "tilt": 4, "zoom": 1.7, "x": 0.5, "y": 0.73},
+    "blue-balloon": {"pictures": ["dd32fa8e6764ec9f524e80fdbc68329df176f7a8", "c42c59599f657ade5f633a4e86d62431c7e340fa"]},
+    "red-balloon": {"pictures": ["d3168090f31c3d54fe0f5a450c062bcaba225cb6", "dcd6df505897a247b9f12ababfab4e8b23ccf857"]},
+    "green-balloon": {"pictures": ["6df697c3233ca224bea7787ac94b817013e49378", "602a715cc1ac985cb269607943426bbe5c45ec35"]},
+    "purple-balloon": {"pictures": ["4118cc874326a78c9d3eb7e894dc10840e880e16", "f559b8c46be7412a140d1a28267e06e72f871623"]},
+    "race-flag": {"pictures": ["fb068658da75967df0da477684234c3000e6292f"]}
   },
   "achievements": [
     {
@@ -465,9 +470,20 @@
       "icon": {
         "back": ["#FFD84D", "#B3541E"],
         "layers": [
-          ["diddy", -5, 2, 61, 61],
-          ["first", 39, 29, 22, 32]
-        ]
+          ["diddy", -2, 7, 52, 52],
+          ["first", 38, 31, 15, 22]
+        ],
+        "frame": {
+          "picture": "race-flag",
+          "repeat": 9.67,
+          "edges": "#FFC61A",
+          "layers": [
+            ["blue-balloon", -1, -1, 19, 19],
+            ["red-balloon", 46, -1, 19, 19],
+            ["green-balloon", -1, 46, 19, 19],
+            ["purple-balloon", 46, 46, 19, 19]
+          ]
+        }
       }
     }
   ]

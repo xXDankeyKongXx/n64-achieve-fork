@@ -30,6 +30,9 @@ If that fails, trophies show instead.
 - `art`: what the reader needs to find each picture. The reader's own comment explains it.
 - `icon`: `back` has the top and bottom background colours, or `picture` names art to use instead. `layers` are drawn in order: art name, left, top,
   width and height on a 64 × 64 square, then an optional colour for white art.
+- `frame` (in `icon`): a special frame for the achievement for getting all the others. Each game needs one that fits it.
+  It is made of a `picture` from `art` that repeats every `repeat` units, or two `colours`, and has `edges` and its
+  own `layers`, which may stick out.
 
 `ZeldaRom` reads Ocarina of Time. Majora's Mask uses the same kind of file list. Ocarina's positions come from the decompilation's `assets/xml` and
 `baseroms/*/segments.csv` (a file's number is its line there, counting `makerom` as 0).
