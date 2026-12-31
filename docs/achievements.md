@@ -50,6 +50,10 @@ describes, with the places of their sprites. The end pictures are two files, the
 `BanjoKazooieRom` reads the numbered files whose names are in `enum asset_e` (`include/enums.h`) of the
 [decompilation](https://gitlab.com/banjo.decomp/banjo-kazooie). The worlds are the paintings in Gruntilda's Lair, each 16 textures that zigzag.
 
+`GloverRom` reads pictures and models by the CRC-32 (polynomial 0x04C11DB7, starting from 0) of their file's name, such as `gball.ndo`. The game's
+[decompilation](https://github.com/0perand9/glover-decomp) knows many names. `time` is a moment in all of a model's animations in a row. Look at
+the hand's poses before using one: some look rude when still.
+
 To see the icons, put your own games in a folder and run `TEST_ROMS=<folder> ./gradlew :app:testDebugUnitTest
 --tests '*RealRomsTest*'`. They are saved in `app/build/real-icons`; don't commit them.
 
@@ -103,6 +107,17 @@ Banjo-Kazooie's comes from its decompilation too (`src/core2`: `jiggyscore.c`, `
 - Furnace Fun also takes the moves away, so its rules can't use `{play}`.
 - Click Clock Wood is level 8 and Rusty Bucket Bay 9, though the game shows them the other way round.
 - The Stop 'n' Swop eggs and key have no achievement, as they need long codes.
+
+Glover's comes from its [decompilation](https://github.com/0perand9/glover-decomp) (`src/game/game.c`):
+
+- `state` has the mode (4 is playing), the level, the one before and the world. Stages are 10 + 5 x world + 0 to 2, then its boss and bonus level.
+  Space has 38 to 40 as its boss and 41 as its bonus level.
+- At +0x11 is why a level is being left (1 stage done, 3 boss beaten, 5 bonus level) and at +0x54 whether it counts (3 if it does). Running out of
+  time in a bonus level leaves it too, without counting.
+- `saves` are 28 bytes each. `slot` 6 isn't a save but the practice, time trial and demos.
+- `stats` are 32-bit numbers: score, Garibs, lives, hearts, the level's time and then timers of potions. Falling costs a life and no hearts.
+- `cheats` has bit 0 set on Easy by itself, as it shows where Garibs are. Any other cheat turns the achievements off.
+- `times` start with the developers' best times, which `all-times` compares with.
 
 How it runs: `jni/AchievementTracker` starts with a game, `ae-bridge/src/achievements.cpp` checks the rules for
 each picture shown, and `achievement/UnlockStore` saves unlocks on the device. Achievements are off with cheats or

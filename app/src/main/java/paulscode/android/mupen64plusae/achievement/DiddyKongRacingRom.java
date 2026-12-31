@@ -234,9 +234,7 @@ final class DiddyKongRacingRom implements GameArt {
             point[2] *= scale;
         }
 
-        int[] pixels = new int[MODEL_SIZE * MODEL_SIZE];
-        float[] depths = new float[pixels.length];
-        Arrays.fill(depths, -Float.MAX_VALUE);
+        ModelPicture picture = new ModelPicture(MODEL_SIZE);
         for (int group = groupsAt; group < groupsAt + groups * 12; group += 12) {
             int number = data.get(group) & 0xFF;
             Texture texture = number == NO_TEXTURE ? null : textures[number];
@@ -252,53 +250,11 @@ final class DiddyKongRacingRom implements GameArt {
                     corners[i][4] = data.getShort(at + 6 + i * 4) / 32f;
                     for (int c = 0; c < 3; c++) corners[i][5 + c] = colours ? (data.get(pointsAt + point * 10 + 6 + c) & 0xFF) / 255f : 1;
                 }
-                triangle(corners[0], corners[1], corners[2], texture, !colours, pixels, depths);
+                picture.triangle(corners[0], corners[1], corners[2], !colours, texture == null ? null : texture.pixels,
+                        texture == null ? 0 : texture.width, texture == null ? 0 : texture.height,
+                        texture != null && (texture.flags & CLAMP_X) != 0, texture != null && (texture.flags & CLAMP_Y) != 0);
             }
         }
-        return Bitmap.createBitmap(pixels, MODEL_SIZE, MODEL_SIZE, Bitmap.Config.ARGB_8888);
-    }
-
-    private static void triangle(float[] a, float[] b, float[] c, Texture texture, boolean lit, int[] pixels, float[] depths) {
-        float area = (b[0] - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (b[1] - a[1]);
-        if (Math.abs(area) < 1e-4f) return;
-        float light = 1;
-        if (lit) { // From the top left
-            float x = (a[1] - b[1]) * (c[2] - a[2]) - (b[2] - a[2]) * (a[1] - c[1]);
-            float y = (b[2] - a[2]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[2] - a[2]);
-            float z = -area;
-            float length = (float) Math.sqrt(x * x + y * y + z * z) * Math.signum(z);
-            light = 0.6f + 0.4f * Math.max(0, (-0.4f * x + 0.6f * y + 0.69f * z) / length);
-        }
-        int fromX = Math.max(0, (int) Math.min(a[0], Math.min(b[0], c[0])));
-        int toX = Math.min(MODEL_SIZE - 1, (int) Math.max(a[0], Math.max(b[0], c[0])));
-        int fromY = Math.max(0, (int) Math.min(a[1], Math.min(b[1], c[1])));
-        int toY = Math.min(MODEL_SIZE - 1, (int) Math.max(a[1], Math.max(b[1], c[1])));
-        float[] at = new float[8];
-        for (int y = fromY; y <= toY; y++) {
-            for (int x = fromX; x <= toX; x++) {
-                float shareB = ((x + 0.5f - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (y + 0.5f - a[1])) / area;
-                float shareC = ((b[0] - a[0]) * (y + 0.5f - a[1]) - (x + 0.5f - a[0]) * (b[1] - a[1])) / area;
-                float shareA = 1 - shareB - shareC;
-                if (shareA < -1e-4f || shareB < -1e-4f || shareC < -1e-4f) continue;
-                for (int i = 2; i < 8; i++) at[i] = shareA * a[i] + shareB * b[i] + shareC * c[i];
-                int pixel = y * MODEL_SIZE + x;
-                if (at[2] < depths[pixel] - 1) continue; // Eyes lie flat on faces and are drawn after them
-                int colour = texture == null ? 0xFFFFFFFF
-                        : texture.pixels[inside((int) Math.floor(at[4]), texture.height, texture.flags & CLAMP_Y) * texture.width
-                                + inside((int) Math.floor(at[3]), texture.width, texture.flags & CLAMP_X)];
-                if (colour >>> 24 < 100) continue;
-                depths[pixel] = at[2];
-                pixels[pixel] = 0xFF000000 | shade(colour >> 16 & 0xFF, at[5] * light) << 16
-                        | shade(colour >> 8 & 0xFF, at[6] * light) << 8 | shade(colour & 0xFF, at[7] * light);
-            }
-        }
-    }
-
-    private static int inside(int at, int size, int clamp) {
-        return clamp != 0 ? Math.max(0, Math.min(size - 1, at)) : Math.floorMod(at, size);
-    }
-
-    private static int shade(int colour, float light) {
-        return Math.max(0, Math.min(255, (int) (colour * light)));
+        return picture.bitmap();
     }
 }

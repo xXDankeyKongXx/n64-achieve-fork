@@ -199,6 +199,10 @@ public class ProfileTest {
         File saved = profile().picture();
         assertTrue(saved.getName().endsWith(".gif"));
         ImageView view = screen.findViewById(R.id.profilePicture);
+        for (int i = 0; i < 100 && view.getDrawable() == null; i++) { // Shown a moment after it's saved
+            Thread.sleep(50);
+            settle();
+        }
         assertNotNull(view.getDrawable());
         assertTrue(view.getClipToOutline());
         profile().removePicture();

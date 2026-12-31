@@ -70,6 +70,11 @@ Set Display > Screen orientation to Auto, then copy a touchscreen profile and se
 - [ ] The first Jiggy shows a pop-up at once.
 - [ ] Moving between saves in the file menu, the demos and loading a save that is further on unlock nothing.
 
+## Achievements (Glover, USA)
+- [ ] The list shows 37 achievements with the game's art, and In Good Hands has a gold frame.
+- [ ] Reaching the end of the first stage shows Firm Handshake at once.
+- [ ] The demos, the menu, loading a save and going back to the castle unlock nothing.
+
 ## Library background
 - [ ] The grid rolls towards you and the stars drift. Scrolling through the games stays smooth.
 - [ ] Settings > Library > Moving background turns the movement off, and so does Android's "Remove animations".

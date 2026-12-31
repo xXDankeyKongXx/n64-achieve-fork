@@ -21,6 +21,7 @@ interface GameArt {
             case "bomberman-64": return new Bomberman64Rom(rom, filesAt);
             case "super-smash-bros": return new SmashBrosRom(rom, filesAt);
             case "banjo-kazooie": return new BanjoKazooieRom(rom, filesAt);
+            case "glover": return new GloverRom(rom, filesAt);
             default: throw new IllegalArgumentException(reader);
         }
     }
