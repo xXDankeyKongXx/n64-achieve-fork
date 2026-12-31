@@ -68,6 +68,9 @@ own, so they need `paint`; `light` brightens models that are dark in the game.
 costumes, 5-9 Minnie, 10-14 Donald, 15-19 Goofy, 20 the weasel, 21 the wolf and 22 Pete. Only machines 0, 2 and 3 have the right colours. The
 painting of the scarecrow (16) is best left out.
 
+`NewTetrisRom` reads The New Tetris' numbered pictures, textures and 3D scenes. The scenes 186, 314, 374, 470, 557, 755 and 888 are the finished
+wonders, with much more around them, so choose `parts`. 1006 and 1046 have loose pieces, 1378, 1385 and 1392 the medals and 1425 the cup.
+
 To see the icons, put your own games in a folder and run `TEST_ROMS=<folder> ./gradlew :app:testDebugUnitTest
 --tests '*RealRomsTest*'`. They are saved in `app/build/real-icons`; don't commit them.
 
@@ -152,6 +155,18 @@ Magical Tetris Challenge's was found by comparing memory and reading the game's 
   for Normal and -3 for Expert, +5A 0 for Magical, 1 for Updown and 2 for Endless Tetris, and +74 the difficulty with the option in it (lower is harder).
 - One battle's sent-back attacks, all clears and combo are at +70, +71 and +72. +96 to +9E count how often 1 to 5 lines were cleared at once, +A0
   is opponents beaten in Endless Magical Tetris, +A4 lines and +104 points. These keep counting through a story.
+
+The New Tetris' was found by comparing memory while a script played:
+
+- `players` points to each player, and is 0 outside a game: +0 is 1 while playing, +1 is 1 once filled up, +4 is 1 in the title screen's demo, +8 the
+  state (2 a piece falls, 8 finished; quitting never gets to 8), +440 the rows cleared and +444 those of the last piece, +44F how many squares are on
+  the board and +450 their kinds (1 silver, 2 gold), 18 bytes apart.
+- Lines, with the bonus for squares, are the sum of +6820 and +6824, as the game splits them. From +3BDC on there are pointers to the board's 200
+  cells, top row first; their second byte is 7 when empty.
+- `game` counts frames, 60 a second. +4 is the mode (0 Marathon, 1 Sprint, 2 Ultra), +38 the number of players and +39 how many of those are the
+  computer. The last one blinks while the screen is drawn, so its rules also look at the frame before. `level` is the computer's (1 Easy to 4 Very Hard).
+- `results`+3C points to the player's name, or is 0 for a guest: +C8 are its rows and +CC its bonus lines from all games, saved when a game ends. The game
+  builds wonders from all names together, and the achievements look at one name.
 
 How it runs: `jni/AchievementTracker` starts with a game, `ae-bridge/src/achievements.cpp` checks the rules for
 each picture shown, and `achievement/UnlockStore` saves unlocks on the device. Achievements are off with cheats or

@@ -24,6 +24,7 @@ interface GameArt {
             case "glover": return new GloverRom(rom, filesAt);
             case "beetle": return new BeetleRom(rom, filesAt);
             case "magicalTetris": return new MagicalTetrisRom(rom, filesAt);
+            case "newTetris": return new NewTetrisRom(rom, filesAt);
             default: throw new IllegalArgumentException(reader);
         }
     }

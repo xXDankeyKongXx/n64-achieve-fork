@@ -90,6 +90,12 @@ For the rest, turn off Display > Ask before each game and set Screen orientation
 - [ ] Clearing 4 lines with one piece shows Four on the Floor at once, in every mode.
 - [ ] Sending back 5 attacks, and finishing a two-player battle, show theirs.
 
+## Achievements (The New Tetris, USA)
+- [ ] The list shows 33 achievements with the game's art, and The Eighth Wonder has a frame made of pieces.
+- [ ] Clearing the first line shows Making Room at once. The title screen's demo shows none.
+- [ ] Building a silver or gold square shows its achievement when the square forms.
+- [ ] Beating the Easy computer in Marathon shows Beginner's Block when it fills up.
+
 ## Library background
 - [ ] The grid rolls towards you and the stars drift. Scrolling through the games stays smooth.
 - [ ] Settings > Library > Moving background turns the movement off, and so does Android's "Remove animations".
