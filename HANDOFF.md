@@ -9,7 +9,7 @@ fork of M64Plus FZ. Work goes straight to `main`. The [README](README.md) says w
 - The owner named this app **Mupen64 Afterscore Edition**. Afterscore is the achievement service. The app ID (`org.n64achieve.fork`), save folder
   (`N64AchieveFork`) and repository keep the old name, so test installs keep their data. Decide on the ID
   before the first release: it can't change later without losing players' data.
-- Achievements work offline: 32 for Ocarina of Time (USA 1.0, 1.1, 1.2), 41 for Majora's Mask (USA), 27 for Diddy Kong Racing (all 5 versions), 34 for Bomberman 64 (USA) and 43 for Super Smash Bros. (USA), a list in the game menu and pause
+- Achievements work offline: 32 for Ocarina of Time (USA 1.0, 1.1, 1.2), 41 for Majora's Mask (USA), 27 for Diddy Kong Racing (all 5 versions), 34 for Bomberman 64 (USA), 43 for Super Smash Bros. (USA) and 58 for Banjo-Kazooie (USA 1.0), a list in the game menu and pause
   menu, pop-ups, and a count on every game in the library. Icons are made on the device from the player's own game. See [docs/achievements.md](docs/achievements.md).
 - The Profile tab in the menu opens a small profile; "View full profile" opens the rest (package `player`). It is only on
   this device: name, round picture (GIFs move), 5 chosen achievements, last 5 games, full history, and a milestone badge
@@ -23,6 +23,8 @@ fork of M64Plus FZ. Work goes straight to `main`. The [README](README.md) says w
   layout, a real boss win and a real final-stage win (Draco's fight set to count as Sirius's) were checked the same way; nobody has played it through.
   Super Smash Bros.' icons and memory layout were checked the same way too, with real wins (enemies were moved off the stage or weakened first)
   for the first fight, Master Hand, Captain Falcon's challenge, Break the Targets and a VS battle. The other rules only ran on made-up data.
+  Banjo-Kazooie's icons, memory layout, saving and loading, losing a life and entering the final battle were checked in the real game, with its
+  progress filled in rather than played. Furnace Fun, the picture puzzles and beating Gruntilda only ran on made-up data.
   In an Android emulator,
   the core's test ROM ran with test achievements, upright, sideways and turned in between. The GitHub build has never run.
 

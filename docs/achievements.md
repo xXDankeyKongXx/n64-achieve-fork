@@ -47,6 +47,9 @@ and items are cut out of the pictures with the game's messages.
 `SmashBrosRom` reads the numbered files that `tools/relocFileDescriptions.us.txt` in the [decompilation](https://github.com/VetriTheRetri/ssb-decomp-re)
 describes, with the places of their sprites. The end pictures are two files, the lower half first.
 
+`BanjoKazooieRom` reads the numbered files whose names are in `enum asset_e` (`include/enums.h`) of the
+[decompilation](https://gitlab.com/banjo.decomp/banjo-kazooie). The worlds are the paintings in Gruntilda's Lair, each 16 textures that zigzag.
+
 To see the icons, put your own games in a folder and run `TEST_ROMS=<folder> ./gradlew :app:testDebugUnitTest
 --tests '*RealRomsTest*'`. They are saved in `app/build/real-icons`; don't commit them.
 
@@ -90,6 +93,16 @@ Super Smash Bros.' comes from its decompilation (`src/sc/sctypes.h`, `src/lb/lbt
 - `targets` and `platforms` count down from 10. `tasks` is the battle of a bonus stage and `vs` that of a VS battle.
 - `race` also needs time and stocks to be left, as running out of either goes to the results as well.
 - The Sound Test has no achievement of its own.
+
+Banjo-Kazooie's comes from its decompilation too (`src/core2`: `jiggyscore.c`, `honeycombscore.c`, `code_98CB0.c`, `abilityprogress.c`):
+
+- `jiggies` and `honeycombs` have a bit for each, counted from 1: number n is bit n & 7 of byte (n - 1) / 8. `flags` are `enum file_progress_e`,
+  `items` are 32-bit counts by `enum item_e`, and `notes` (best counts) and `times` (seconds, as floats) go by `enum level_e`.
+- `{play}` keeps out what isn't playing: the demos (another `mode`), the menu (map 145), which loads each save it shows, and the credits and
+  picture puzzles, which empty everything and load the save again. During those, `moves` is 0 or has bits that aren't moves.
+- Furnace Fun also takes the moves away, so its rules can't use `{play}`.
+- Click Clock Wood is level 8 and Rusty Bucket Bay 9, though the game shows them the other way round.
+- The Stop 'n' Swop eggs and key have no achievement, as they need long codes.
 
 How it runs: `jni/AchievementTracker` starts with a game, `ae-bridge/src/achievements.cpp` checks the rules for
 each picture shown, and `achievement/UnlockStore` saves unlocks on the device. Achievements are off with cheats or

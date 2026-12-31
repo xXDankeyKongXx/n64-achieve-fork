@@ -65,6 +65,11 @@ Set Display > Screen orientation to Auto, then copy a touchscreen profile and se
 - [ ] Break the Targets shows a pop-up at the tenth target, also in practice.
 - [ ] Starting with a save that is further on, Training Mode and the demos unlock nothing by themselves.
 
+## Achievements (Banjo-Kazooie, USA 1.0)
+- [ ] The list shows 58 achievements with the game's art, and The Bear, the Bird and Everything has a gold frame.
+- [ ] The first Jiggy shows a pop-up at once.
+- [ ] Moving between saves in the file menu, the demos and loading a save that is further on unlock nothing.
+
 ## Library background
 - [ ] The grid rolls towards you and the stars drift. Scrolling through the games stays smooth.
 - [ ] Settings > Library > Moving background turns the movement off, and so does Android's "Remove animations".
