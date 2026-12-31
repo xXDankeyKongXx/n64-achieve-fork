@@ -75,6 +75,11 @@ wonders, with much more around them, so choose `parts`. 1006 and 1046 have loose
 those hold many pictures. A racer's kart is a 64 x 64 picture with its own 192 colours and 64 more for the wheels. "cut" clears the black
 around the items and the neon signs, and halves like the piranha plant are drawn twice, once with "mirror".
 
+`SuperMario64Rom` draws any of Super Mario 64's models by its layout's address, with the ROM addresses of the numbered files it needs (they differ
+for each level's group of characters, so the same number can be another character). A `pose` is an animation's address, or the number of one of
+Mario's 209. `show` picks a part by the address of the game's function that chooses it, such as Metal Mario or closed eyes. The halves of the
+fire painting are stored in the wrong order, so it's two layers. Models are square pictures: keep their layers square.
+
 To see the icons, put your own games in a folder and run `TEST_ROMS=<folder> ./gradlew :app:testDebugUnitTest
 --tests '*RealRomsTest*'`. They are saved in `app/build/real-icons`; don't commit them.
 
@@ -180,6 +185,14 @@ the position at +14, effects (spins, boosts, star, Boo) at +BC and Lakitu's help
 `points` has a byte for each character and `order` the characters by points, which only changes on the results screen, so during a race it is the order before it.
 `records` is the save: 0x18 bytes for each course, with 10 minutes (C0 27 09) for no record, then at +180 a byte for each class with 2 bits for each cup, 3 for gold.
 `chosen` is the first player's character, `menu` +1 the cup and +3 the race in it (0 to 3). `hud` has the time in hundredths at +8 and +70 turns 1 at the finish.
+
+Super Mario 64's came from its [decompilation](https://github.com/n64decomp/sm64) and were checked in the running game, with its rules running along:
+`mario` is his state: the action at +C and the one before at +10, the position from +3C, coins at +A8, stars at +AA, lives at +AD, and power at +AE,
+whose first byte is the number of pieces. `demo` isn't 0 while the title screen plays by itself. `clock` is Tick Tock Clock's speed, 3 for stopped.
+There are 4 files of 0x70 bytes from `saves`+70, so rules start with `I:0x {file+2}*112_`. In each, +8 has flags (Toads' and MIPS' stars, where the
+cap was lost, switches and keys) and from +C a byte for each course: 7 bits for its stars, the last for the 100 coins, and one for the *previous* course's cannon.
+The game writes a star there at the moment it's taken, so most rules use `{grab}`, Mario's star dance. That also lets an older save earn them with its next star.
+Timed feats only count while Mario moves. Otherwise they'd go on while a message or the pause menu is open.
 
 How it runs: `jni/AchievementTracker` starts with a game, `ae-bridge/src/achievements.cpp` checks the rules for
 each picture shown, and `achievement/UnlockStore` saves unlocks on the device. Achievements are off with cheats or

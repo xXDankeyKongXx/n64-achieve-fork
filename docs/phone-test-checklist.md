@@ -102,6 +102,12 @@ For the rest, turn off Display > Ask before each game and set Screen orientation
 - [ ] Winning a cup shows its achievement when the trophy ceremony starts.
 - [ ] A Time Trial on Luigi Raceway in 1'52"00 or less shows Lighter than Air.
 
+## Achievements (Super Mario 64, USA)
+- [ ] The list shows 50 achievements with the game's characters, and Star of the Show has a frame of stars.
+- [ ] Taking a star shows First Light during Mario's dance. The title screen's demos show none.
+- [ ] Leaving Mario alone for about 40 seconds shows Forty Winks when he falls asleep.
+- [ ] Taking all 7 stars of a course shows its achievement.
+
 ## Library background
 - [ ] The grid rolls towards you and the stars drift. Scrolling through the games stays smooth.
 - [ ] Settings > Library > Moving background turns the movement off, and so does Android's "Remove animations".
