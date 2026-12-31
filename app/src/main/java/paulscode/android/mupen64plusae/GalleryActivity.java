@@ -89,9 +89,6 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
-import android.os.SystemClock;
-import paulscode.android.mupen64plusae.jni.RaHttp;
-import paulscode.android.mupen64plusae.util.LibraryProgressStore;
 import paulscode.android.mupen64plusae.GameSidebar.GameSidebarActionHandler;
 import paulscode.android.mupen64plusae.dialog.ConfirmationDialog;
 import paulscode.android.mupen64plusae.dialog.ConfirmationDialog.PromptConfirmListener;
@@ -142,13 +139,6 @@ public class GalleryActivity extends AppCompatActivity implements GameSidebarAct
     private AppData mAppData = null;
     private GlobalPrefs mGlobalPrefs = null;
     private AppUpdater mAppUpdater = null;
-
-    // Achievement progress shown under each game
-    private static final long PROGRESS_REFRESH_MS = 60_000;
-    private volatile LibraryProgressStore mProgressStore = null;
-    private String mProgressUser = "";
-    private boolean mProgressHardcore = true;
-    private long mLastProgressRefresh = 0;
 
     // Widgets
     private RecyclerView mGridView;
@@ -680,7 +670,6 @@ public class GalleryActivity extends AppCompatActivity implements GameSidebarAct
         super.onResume();
 
         // A game may have just been played, so don't wait for the usual interval
-        refreshProgress(mRefreshNeeded);
         mAppUpdater.onResume();
 
         if (mFoldersChanged) {
@@ -868,16 +857,7 @@ public class GalleryActivity extends AppCompatActivity implements GameSidebarAct
     @Override
     public boolean onOptionsItemSelected( MenuItem item )
     {
-        if (item.getItemId() == R.id.menuItem_news) {
-            startActivity( new Intent( this, NewsActivity.class ) );
-            return true;
-        } else if (item.getItemId() == R.id.menuItem_friends) {
-            startActivity( new Intent( this, FriendsActivity.class ) );
-            return true;
-        } else if (item.getItemId() == R.id.menuItem_leaderboards) {
-            startActivity( new Intent( this, LeaderboardsActivity.class ) );
-            return true;
-        } else if (item.getItemId() == R.id.menuItem_refreshRoms) {
+        if (item.getItemId() == R.id.menuItem_refreshRoms) {
             Intent intent = new Intent(this, ScanRomsActivity.class);
             mLaunchScanRoms.launch(intent);
             return true;
@@ -909,9 +889,6 @@ public class GalleryActivity extends AppCompatActivity implements GameSidebarAct
             return true;
         } else if (item.getItemId() == R.id.menuItem_categoryNetplay) {
             ActivityHelper.startNetplayPrefsActivity( this );
-            return true;
-        } else if (item.getItemId() == R.id.menuItem_categoryRetroAchievements) {
-            ActivityHelper.startRetroAchievementsPrefsActivity( this );
             return true;
          } else if (item.getItemId() == R.id.menuItem_categoryDefaults) {
             ActivityHelper.startDefaultPrefsActivity( this );
@@ -1083,10 +1060,6 @@ public class GalleryActivity extends AppCompatActivity implements GameSidebarAct
             confirmationDialog.show(fm, STATE_REMOVE_FROM_LIBRARY_DIALOG);
         } else if (menuItem.getItemId() == R.id.menuItem_createShortcut) {
             createGameShortcut(item);
-        } else if (menuItem.getItemId() == R.id.menuItem_gameAchievements) {
-            startActivity( new Intent( this, AchievementsActivity.class )
-                    .putExtra( AchievementsActivity.GAME_MD5, item.md5 )
-                    .putExtra( AchievementsActivity.GAME_NAME, item.toString() ) );
         } else if (menuItem.getItemId() == R.id.menuItem_rename) {
             renameGame(item);
         } else if (menuItem.getItemId() == R.id.menuItem_boxArt) {
@@ -1380,54 +1353,6 @@ public class GalleryActivity extends AppCompatActivity implements GameSidebarAct
                     mFolders.arrange( md5s, folder.id ).size(), false, mGlobalPrefs.coverArtScale ) );
         }
         return result;
-    }
-
-    /** @return For example "12 / 80", or null if there is nothing to show for this game */
-    String getProgressLabel(String md5)
-    {
-        LibraryProgressStore store = mProgressStore;
-        return store == null ? null : store.label(mProgressUser, md5, mProgressHardcore);
-    }
-
-    private void refreshProgress(boolean force)
-    {
-        // Settings may have changed since mGlobalPrefs was loaded
-        final GlobalPrefs prefs = new GlobalPrefs( this, mAppData );
-        final String token = prefs.retroAchievementsToken;
-        final boolean signedIn = prefs.retroAchievementsEnabled && !token.isEmpty();
-        final String user = signedIn ? prefs.retroAchievementsUsername.trim() : "";
-
-        final boolean userChanged = !user.equals(mProgressUser);
-        if (userChanged || mProgressHardcore != prefs.retroAchievementsHardcore) {
-            mProgressUser = user;
-            mProgressHardcore = prefs.retroAchievementsHardcore;
-            showProgress();
-        }
-
-        final long now = SystemClock.elapsedRealtime();
-        final boolean recent = mLastProgressRefresh != 0 && now - mLastProgressRefresh < PROGRESS_REFRESH_MS;
-        if (user.isEmpty() || (recent && !force && !userChanged)) return;
-        mLastProgressRefresh = now;
-
-        final File dir = LibraryProgressStore.directory(getFilesDir());
-        new Thread(() -> {
-            LibraryProgressStore store = mProgressStore;
-            if (store == null) {
-                store = new LibraryProgressStore(dir, RaHttp::post);
-                mProgressStore = store;
-                runOnUiThread(this::showProgress);
-            }
-            if (store.refresh(user, token)) {
-                runOnUiThread(this::showProgress);
-            }
-        }, "RA-Progress").start();
-    }
-
-    private void showProgress()
-    {
-        if (mGridView != null && mGridView.getAdapter() != null) {
-            mGridView.getAdapter().notifyDataSetChanged();
-        }
     }
 
     void refreshGrid()

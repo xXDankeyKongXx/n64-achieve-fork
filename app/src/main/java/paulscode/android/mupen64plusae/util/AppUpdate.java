@@ -58,6 +58,11 @@ public final class AppUpdate {
         throw new JSONException("Release " + tag + " has no app file");
     }
 
+    /** How this app names itself to GitHub */
+    public static String userAgent(String versionName, String androidRelease) {
+        return "N64AchieveFork/" + versionName.split(" ")[0] + " (Android " + androidRelease + ")";
+    }
+
     /** Compares versions such as "v3.0.401" and "3.0.400 (beta)" */
     static boolean isNewer(String candidate, String installed) {
         int[] a = numbers(candidate);

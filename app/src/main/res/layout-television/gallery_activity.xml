@@ -41,7 +41,7 @@
         <com.google.android.material.appbar.AppBarLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@color/ra_background"
+            android:background="@color/app_background"
             app:elevation="0dp">
 
             <androidx.appcompat.widget.Toolbar

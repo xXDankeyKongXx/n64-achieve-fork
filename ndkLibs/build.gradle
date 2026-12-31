@@ -81,9 +81,6 @@ android {
         EGLLoader {
             headers = "${prefabHeadersDir}/EGLLoader"
         }
-        rcheevos {
-            headers = "rcheevos/include"
-        }
         SDL2_net {
             headers = "SDL_net/include"
         }

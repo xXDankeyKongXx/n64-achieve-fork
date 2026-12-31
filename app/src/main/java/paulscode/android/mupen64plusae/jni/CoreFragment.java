@@ -53,7 +53,6 @@ import paulscode.android.mupen64plusae.dialog.ProgressDialog;
 import paulscode.android.mupen64plusae.dialog.Prompt;
 import paulscode.android.mupen64plusae.jni.CoreService.CoreServiceListener;
 import paulscode.android.mupen64plusae.jni.CoreService.LocalBinder;
-import paulscode.android.mupen64plusae.jni.RetroAchievementsManager;
 import paulscode.android.mupen64plusae.persistent.GamePrefs;
 import paulscode.android.mupen64plusae.persistent.GlobalPrefs;
 import paulscode.android.mupen64plusae.util.FileUtil;
@@ -129,8 +128,6 @@ public class CoreFragment extends Fragment implements CoreServiceListener, CoreS
     private static final int SAVE_STATE_FILE_CONFIRM_DIALOG_ID = 3;
     private static final int RESET_CONFIRM_DIALOG_ID = 4;
     private static final int EXIT_CONFIRM_DIALOG_ID = 5;
-    private static final int HARDCORE_CONFIRM_DIALOG_ID = 6;
-    private static final String HARDCORE_CONFIRM_DIALOG_STATE = "HARDCORE_CONFIRM_DIALOG_STATE";
 
     //Progress dialog for extracting ROMs
     private ProgressDialog mProgress = null;
@@ -648,18 +645,13 @@ public class CoreFragment extends Fragment implements CoreServiceListener, CoreS
         if (mCoreService != null)
         {
             int slot = mCoreService.getSlot();
-            boolean loaded = mCoreService.loadSlot();
             try {
-                if (loaded) {
-                    Notifier.showToast( requireActivity(), R.string.toast_loadingSlot, slot );
-                } else {
-                    Notifier.showToast( requireActivity(), R.string.toast_hardcoreNoLoad );
-                }
+                Notifier.showToast( requireActivity(), R.string.toast_loadingSlot, slot );
             } catch (java.lang.IllegalStateException e) {
                 e.printStackTrace();
             }
 
-            if (!loaded) return;
+            mCoreService.loadSlot();
 
             if(mCoreEventListener != null)
             {
@@ -808,61 +800,11 @@ public class CoreFragment extends Fragment implements CoreServiceListener, CoreS
         }
     }
 
-    public boolean isHardcoreAvailable()
-    {
-        return mCoreService != null && mCoreService.isHardcoreAvailable();
-    }
-
-    public boolean isHardcoreActive()
-    {
-        return mCoreService != null && mCoreService.getHardcorePolicy().isActive();
-    }
-
-    /** Turning hardcore off is immediate; turning it on asks first because the game restarts */
-    public void toggleHardcore()
-    {
-        Log.i(TAG, "toggleHardcore");
-
-        if (mCoreService == null) return;
-
-        try {
-            FragmentActivity activity = requireActivity();
-
-            if (isHardcoreActive()) {
-                mCoreService.setHardcore(false);
-                mCoreService.setCustomSpeed(getCurrentSpeed()); // may be a slow speed held at 100%
-                Notifier.showToast(activity, R.string.toast_hardcoreOff);
-            } else {
-                ConfirmationDialog confirmationDialog = ConfirmationDialog.newInstance(
-                        HARDCORE_CONFIRM_DIALOG_ID, activity.getString(R.string.confirm_title),
-                        activity.getString(R.string.confirmHardcore_message));
-                confirmationDialog.show(activity.getSupportFragmentManager(), HARDCORE_CONFIRM_DIALOG_STATE);
-            }
-        } catch (java.lang.IllegalStateException e) {
-            e.printStackTrace();
-        }
-    }
-
-    /** Tells the player why nothing will load if hardcore mode is active */
-    private boolean isLoadBlockedByHardcore()
-    {
-        if (mCoreService == null || mCoreService.getHardcorePolicy().canLoadState()) {
-            return false;
-        }
-
-        try {
-            Notifier.showToast(requireActivity(), R.string.toast_hardcoreNoLoad);
-        } catch (java.lang.IllegalStateException e) {
-            e.printStackTrace();
-        }
-        return true;
-    }
-
     public void loadFileFromPrompt()
     {
         Log.i(TAG, "loadFileFromPrompt");
 
-        if (!mViewModel.mIsRunning || isLoadBlockedByHardcore()) {
+        if (!mViewModel.mIsRunning) {
             return;
         }
 
@@ -888,7 +830,7 @@ public class CoreFragment extends Fragment implements CoreServiceListener, CoreS
     {
         Log.i(TAG, "loadAutoSaveFromPrompt");
 
-        if (!mViewModel.mIsRunning || isLoadBlockedByHardcore()) {
+        if (!mViewModel.mIsRunning) {
             return;
         }
 
@@ -913,8 +855,6 @@ public class CoreFragment extends Fragment implements CoreServiceListener, CoreS
     private void loadState( File file )
     {
         Log.i(TAG, "loadState");
-
-        if (isLoadBlockedByHardcore()) return;
 
         try {
             Notifier.showToast(requireActivity(), R.string.toast_loadingFile, file.getName());
@@ -994,7 +934,6 @@ public class CoreFragment extends Fragment implements CoreServiceListener, CoreS
 
         if (mCoreService != null)
         {
-            RetroAchievementsManager.reset();
             mCoreService.restart();
         }
     }
@@ -1082,9 +1021,8 @@ public class CoreFragment extends Fragment implements CoreServiceListener, CoreS
 
     public int getCurrentSpeed()
     {
-        int speed = mViewModel != null && mViewModel.mUseCustomSpeed ?
+        return mViewModel != null && mViewModel.mUseCustomSpeed ?
                 mViewModel.mCustomSpeed : BASELINE_SPEED;
-        return mCoreService != null ? mCoreService.getHardcorePolicy().clampSpeed(speed) : speed;
     }
 
     public void setCustomSpeedFromPrompt()
@@ -1133,19 +1071,6 @@ public class CoreFragment extends Fragment implements CoreServiceListener, CoreS
             if(mCoreEventListener != null)
             {
                 mCoreEventListener.onRestart( which == DialogInterface.BUTTON_POSITIVE );
-            }
-        }
-        else if (id == HARDCORE_CONFIRM_DIALOG_ID)
-        {
-            if (which == DialogInterface.BUTTON_POSITIVE && mCoreService != null)
-            {
-                mViewModel.mUseCustomSpeed = false;
-                mCoreService.setHardcore(true);
-
-                // Closes the menu, which resumes the game
-                if (mCoreEventListener != null) {
-                    mCoreEventListener.onSaveLoad();
-                }
             }
         }
         else if (id == EXIT_CONFIRM_DIALOG_ID)

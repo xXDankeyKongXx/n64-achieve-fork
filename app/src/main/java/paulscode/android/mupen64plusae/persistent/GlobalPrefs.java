@@ -398,18 +398,6 @@ public class GlobalPrefs
     /** Server UDP/TCP port number */
     public final int netplayServerUdpTcpPort;
 
-    /** RetroAchievements: whether achievements are enabled */
-    public final boolean retroAchievementsEnabled;
-
-    /** RetroAchievements: retroachievements.org username */
-    public final String retroAchievementsUsername;
-
-    /** RetroAchievements: API token for the above account */
-    public final String retroAchievementsToken;
-
-    /** RetroAchievements: whether games start in hardcore mode */
-    public final boolean retroAchievementsHardcore;
-
     // Shared preferences keys and key templates
     static final String KEY_EMULATION_PROFILE_DEFAULT = "emulationProfileDefault";
     static final String KEY_TOUCHSCREEN_PROFILE_DEFAULT = "touchscreenProfileDefault";
@@ -721,10 +709,10 @@ public class GlobalPrefs
 
         String savedPath = mPreferences.getString(PATH_GAME_SAVES, "");
         if (storageType.equals("external") && savedPath.isEmpty()) {
-            // Default save location: /sdcard/M64Plus
-            File m64PlusDir = new File(Environment.getExternalStorageDirectory(), "M64Plus");
-            if (!m64PlusDir.exists()) m64PlusDir.mkdirs();
-            savedPath = Uri.fromFile(m64PlusDir).toString();
+            // Default save location, apart from the one other versions of this emulator use
+            File saveDir = new File(Environment.getExternalStorageDirectory(), "N64AchieveFork");
+            if (!saveDir.exists()) saveDir.mkdirs();
+            savedPath = Uri.fromFile(saveDir).toString();
             mPreferences.edit().putString(PATH_GAME_SAVES, savedPath).apply();
         }
         externalFileStoragePath = savedPath;
@@ -793,11 +781,6 @@ public class GlobalPrefs
         netplayRoomTcpPort = tempRoomTcpPort > 1024 ? tempRoomTcpPort : 43821;
         int tempServerUdpTcpPort = getSafeInt( mPreferences, SERVER_UDP_TCP_PORT, 43822 );
         netplayServerUdpTcpPort = tempServerUdpTcpPort > 1024 && tempServerUdpTcpPort != tempRoomTcpPort ? tempServerUdpTcpPort : 43822;
-
-        retroAchievementsEnabled  = mPreferences.getBoolean( "retroAchievementsEnabled", false );
-        retroAchievementsUsername = mPreferences.getString( "retroAchievementsUsername", "" );
-        retroAchievementsToken    = mPreferences.getString( "retroAchievementsToken", "" );
-        retroAchievementsHardcore = mPreferences.getBoolean( "retroAchievementsHardcore", true );
 
         supportedGlesVersion = AppData.getOpenGlEsVersion(context);
         gpuRenderer = AppData.getOpenGlEsRenderer();

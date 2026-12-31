@@ -46,7 +46,6 @@ import paulscode.android.mupen64plusae.persistent.GamePrefsActivity;
 import paulscode.android.mupen64plusae.persistent.InputPrefsActivity;
 import paulscode.android.mupen64plusae.persistent.LibraryPrefsActivity;
 import paulscode.android.mupen64plusae.persistent.NetplayPrefsActivity;
-import paulscode.android.mupen64plusae.persistent.RetroAchievementsPrefsActivity;
 import paulscode.android.mupen64plusae.persistent.ShaderPrefsActivity;
 import paulscode.android.mupen64plusae.persistent.TouchscreenPrefsActivity;
 import paulscode.android.mupen64plusae.profile.ManageControllerProfilesActivity;
@@ -193,13 +192,7 @@ public class ActivityHelper
         {
             Intent intent = new Intent( context, GalleryActivity.class );
             intent.putExtras(data);
-            if (data.hasExtra(Keys.ROM_PATH) || CoreService.isServiceRunning()) {
-                // Go straight to the game
-                context.startActivity( intent );
-            } else {
-                // News is the first page, with the library behind it
-                context.startActivities( new Intent[] { intent, new Intent( context, NewsActivity.class ) } );
-            }
+            context.startActivity( intent );
             intent.replaceExtras((Bundle)null);
         }
     }
@@ -240,12 +233,6 @@ public class ActivityHelper
     static void startNetplayPrefsActivity( Context context )
     {
         Intent intent = new Intent( context, NetplayPrefsActivity.class );
-        context.startActivity( intent );
-    }
-
-    static void startRetroAchievementsPrefsActivity( Context context )
-    {
-        Intent intent = new Intent( context, RetroAchievementsPrefsActivity.class );
         context.startActivity( intent );
     }
     

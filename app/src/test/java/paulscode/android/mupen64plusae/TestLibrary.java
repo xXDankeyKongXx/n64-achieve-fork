@@ -7,8 +7,6 @@ import android.graphics.Color;
 import android.graphics.Paint;
 import android.os.Looper;
 
-import androidx.preference.PreferenceManager;
-
 import org.robolectric.Shadows;
 import org.robolectric.util.ReflectionHelpers;
 
@@ -17,7 +15,6 @@ import java.io.FileOutputStream;
 
 import paulscode.android.mupen64plusae.persistent.AppData;
 import paulscode.android.mupen64plusae.persistent.ConfigFile;
-import paulscode.android.mupen64plusae.util.LibraryProgressStore;
 
 /** A library of made-up games, for tests that open screens */
 final class TestLibrary {
@@ -36,8 +33,6 @@ final class TestLibrary {
         ReflectionHelpers.setStaticField(AppData.class, "openGlRenderer", "Test");
 
         ConfigFile library = new ConfigFile(context.getFilesDir() + "/romInfoCache.cfg");
-        StringBuilder hashes = new StringBuilder();
-        StringBuilder progress = new StringBuilder();
         for (int i = 0; i < GAMES.length; i++) {
             String md5 = md5(i);
             File art = new File(context.getCacheDir(), i + ".png");
@@ -60,18 +55,8 @@ final class TestLibrary {
             library.put(md5, "countryCode", "69");
             library.put(md5, "artPath", art.getPath());
             library.put(md5, "lastPlayed", i < 2 ? "" + (1000 + i) : "0");
-            hashes.append(i == 0 ? "" : ",").append("\"").append(md5).append("\":").append(i + 1);
-            if (i != 3) progress.append(i == 0 ? "" : ",").append("\"").append(i + 1)
-                    .append("\":{\"Achievements\":80,\"Unlocked\":40,\"UnlockedHardcore\":").append(12 * i).append("}");
         }
         library.save();
-
-        PreferenceManager.getDefaultSharedPreferences(context).edit()
-                .putBoolean("retroAchievementsEnabled", true).putString("retroAchievementsUsername", "Player")
-                .putString("retroAchievementsToken", "test").commit();
-        new LibraryProgressStore(LibraryProgressStore.directory(context.getFilesDir()),
-                form -> form.startsWith("r=hashlibrary") ? "{\"Success\":true,\"MD5List\":{" + hashes + "}}"
-                        : "{\"Success\":true,\"Response\":{" + progress + "}}").refresh("Player", "test");
     }
 
     static void settle() throws InterruptedException {

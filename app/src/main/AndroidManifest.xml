@@ -107,26 +107,6 @@
             android:launchMode="singleTask"
             android:theme="@style/Theme.Mupen64plusaeTheme.NoActionBar" />
         <activity
-            android:name="paulscode.android.mupen64plusae.NewsActivity"
-            android:exported="false"
-            android:label="@string/news_title"
-            android:theme="@style/Theme.Mupen64plusaeTheme.NoActionBar" />
-        <activity
-            android:name="paulscode.android.mupen64plusae.AchievementsActivity"
-            android:exported="false"
-            android:label="@string/menuItem_achievements"
-            android:theme="@style/Theme.Mupen64plusaeTheme.NoActionBar" />
-        <activity
-            android:name="paulscode.android.mupen64plusae.FriendsActivity"
-            android:exported="false"
-            android:label="@string/friends_title"
-            android:theme="@style/Theme.Mupen64plusaeTheme.NoActionBar" />
-        <activity
-            android:name="paulscode.android.mupen64plusae.LeaderboardsActivity"
-            android:exported="false"
-            android:label="@string/leaderboards_title"
-            android:theme="@style/Theme.Mupen64plusaeTheme.NoActionBar" />
-        <activity
             android:name="paulscode.android.mupen64plusae.FolderEditActivity"
             android:exported="false"
             android:label="@string/folder_new"
@@ -195,17 +175,6 @@
             android:theme="@style/Theme.Mupen64plusaeTheme" >
             <intent-filter>
                 <action android:name=".persistent.NetplayPrefsActivity" />
-                <category android:name="android.intent.category.DEFAULT" />
-            </intent-filter>
-        </activity>
-        <activity
-            android:name="paulscode.android.mupen64plusae.persistent.RetroAchievementsPrefsActivity"
-            android:exported="false"
-            android:label="@string/categoryRetroAchievements_title"
-            android:launchMode="singleTop"
-            android:theme="@style/Theme.Mupen64plusaeTheme" >
-            <intent-filter>
-                <action android:name=".persistent.RetroAchievementsPrefsActivity" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
@@ -435,14 +404,6 @@
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
-            </intent-filter>
-        </receiver>
-
-        <receiver android:name="paulscode.android.mupen64plusae.jni.RetroAchievementsHostOverrideReceiver"
-            android:exported="false"> <!-- otherwise any app could redirect the login token -->
-            <intent-filter>
-                <action android:name="${applicationId}.action.SET_RETROACHIEVEMENTS_HOST_OVERRIDE" />
-                <action android:name="${applicationId}.action.CLEAR_RETROACHIEVEMENTS_HOST_OVERRIDE" />
             </intent-filter>
         </receiver>
 

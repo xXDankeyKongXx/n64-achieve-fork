@@ -21,10 +21,8 @@ import android.widget.EditText;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AlertDialog;
-import androidx.preference.PreferenceManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -36,73 +34,27 @@ import org.robolectric.annotation.Config;
 import org.robolectric.annotation.GraphicsMode;
 import org.robolectric.shadows.ShadowDialog;
 
-import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.CopyOnWriteArrayList;
 
-import paulscode.android.mupen64plusae.jni.RaHttp;
 import paulscode.android.mupen64plusae.util.GameLooks;
-import paulscode.android.mupen64plusae.util.RaPlayers;
 
-/** What the player can do after tapping a game: rename it, change its box art, see its achievements */
+/** What the player can do after tapping a game: rename it or change its box art */
 @RunWith(RobolectricTestRunner.class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = 35, application = Application.class, qualifiers = "w411dp-h891dp-night-xxhdpi",
         shadows = ShadowCoreInterface.class, instrumentedPackages = "paulscode.android.mupen64plusae.jni")
 public class GameMenuTest {
-    private static final String BADGES = "https://media.retroachievements.org/Badge/";
     private static final String GAME = "Turbo Penguin";
     private static final String MD5 = TestLibrary.md5(5);
 
     private final Context context = RuntimeEnvironment.getApplication();
-    private final List<String> requests = new CopyOnWriteArrayList<>();
-    private final RaPlayers.Http oldHttp = RaAccount.sHttp;
-    private final RaImages.Fetcher oldPictures = RaImages.sFetcher;
-    private volatile boolean offline;
-    private volatile String patch;
 
     @Before
-    public void fakeLibraryAndRetroAchievements() throws Exception {
+    public void addGames() throws Exception {
         TestLibrary.create(context);
-        RaImages.forget();
-        RaImages.sFetcher = GameMenuTest::badge;
-        patch = "{\"Success\":true,\"PatchData\":{\"ID\":6,\"Achievements\":["
-                + achievement(1, "Off the Ice", "Win any race", 5, 3) + ","
-                + achievement(2, "Slippery Slope", "Win the Penguin Cup without falling off the track once", 10, 3) + ","
-                + achievement(3, "Cold Feet", "Finish a race in reverse", 25, 3) + ","
-                + achievement(4, "Not Ready Yet", "Unofficial", 1, 5) + ","
-                + achievement(101000001, "Warning: Unknown Emulator", "Not real", 0, 3) + "]}}";
-        RaAccount.sHttp = new RaPlayers.Http() {
-            @Override public String get(String url) throws IOException {
-                throw new IOException("Not needed");
-            }
-
-            @Override public String post(String form) throws IOException {
-                requests.add(form);
-                if (offline) throw new IOException("offline");
-                if (form.startsWith("r=patch")) {
-                    if (patch == null) throw new RaHttp.Refused(404, 0);
-                    return patch;
-                }
-                return "{\"Success\":true,\"UserUnlocks\":" + (form.endsWith("h=1") ? "[2]" : "[2,3,101000001]") + "}";
-            }
-        };
-    }
-
-    @After
-    public void restore() {
-        RaAccount.sHttp = oldHttp;
-        RaImages.sFetcher = oldPictures;
-    }
-
-    private static String achievement(int id, String title, String description, int points, int flags) {
-        return "{\"ID\":" + id + ",\"Title\":\"" + title + "\",\"Description\":\"" + description + "\",\"Points\":"
-                + points + ",\"Flags\":" + flags + ",\"BadgeURL\":\"" + BADGES + id + ".png\",\"BadgeLockedURL\":\""
-                + BADGES + id + "_lock.png\"}";
     }
 
     private static Bitmap picture(int width, int height, int color, String text) {
@@ -115,13 +67,6 @@ public class GameMenuTest {
         paint.setTextAlign(Paint.Align.CENTER);
         canvas.drawText(text, width / 2f, height * 0.58f, paint);
         return bitmap;
-    }
-
-    private static byte[] badge(String url) {
-        ByteArrayOutputStream out = new ByteArrayOutputStream();
-        picture(96, 96, url.contains("_lock") ? Color.DKGRAY : 0xFF7A4E9E, "A")
-                .compress(Bitmap.CompressFormat.PNG, 100, out);
-        return out.toByteArray();
     }
 
     private static GalleryActivity open() throws Exception {
@@ -269,78 +214,5 @@ public class GameMenuTest {
         TestLibrary.settle();
         assertEquals(original, item(library, GAME).artPath);
         assertNull(GameLooks.load(context.getFilesDir()).picture(MD5));
-    }
-
-    @Test
-    public void achievementsOpenForTheTappedGame() throws Exception {
-        GalleryActivity library = open();
-        tap(library, GAME, R.id.menuItem_gameAchievements);
-        Intent intent = Shadows.shadowOf(library).getNextStartedActivity();
-        assertEquals(AchievementsActivity.class.getName(), intent.getComponent().getClassName());
-        AchievementsActivity screen = achievements(intent);
-        assertEquals(GAME, screen.<TextView>findViewById(R.id.raTitle).getText().toString());
-        RecyclerView list = screen.findViewById(R.id.raPlayers);
-        // Unofficial ones and the server's warnings are left out
-        assertEquals(5, list.getAdapter().getItemCount());
-        assertEquals("Unlocked: 2 of 3", ((TextView) row(list, 0)).getText().toString());
-        assertEquals("Slippery Slope", text(row(list, 1), R.id.raAchievementTitle));
-        assertEquals("10 points · Hardcore", text(row(list, 1), R.id.raAchievementPoints));
-        assertEquals("Cold Feet", text(row(list, 2), R.id.raAchievementTitle));
-        assertEquals("25 points", text(row(list, 2), R.id.raAchievementPoints));
-        assertEquals("Still to unlock: 1", ((TextView) row(list, 3)).getText().toString());
-        assertEquals("Off the Ice", text(row(list, 4), R.id.raAchievementTitle));
-        assertTrue(requests.get(0).contains("&m=" + MD5));
-        Screenshots.save(screen, "achievements");
-        row(list, 1).performClick();
-        assertEquals("https://retroachievements.org/achievement/2",
-                Shadows.shadowOf(screen).getNextStartedActivity().getDataString());
-    }
-
-    private AchievementsActivity achievements(Intent intent) throws Exception {
-        AchievementsActivity screen = Robolectric.buildActivity(AchievementsActivity.class, intent).setup().get();
-        TestLibrary.settle();
-        return screen;
-    }
-
-    private Intent intent() {
-        return new Intent(context, AchievementsActivity.class).putExtra(AchievementsActivity.GAME_MD5, MD5)
-                .putExtra(AchievementsActivity.GAME_NAME, GAME);
-    }
-
-    private static View row(RecyclerView list, int position) {
-        return list.findViewHolderForAdapterPosition(position).itemView;
-    }
-
-    private static String text(View view, int id) {
-        return view.<TextView>findViewById(id).getText().toString();
-    }
-
-    @Test
-    public void achievementsSaySoWhenThereAreNoneOrNoConnection() throws Exception {
-        patch = null;
-        AchievementsActivity screen = achievements(intent());
-        assertEquals(context.getString(R.string.achievements_none),
-                screen.<TextView>findViewById(R.id.raStatus).getText().toString());
-        assertFalse(screen.findViewById(R.id.raRetry).isShown());
-        Screenshots.save(screen, "achievements-none");
-
-        offline = true;
-        screen = achievements(intent());
-        assertTrue(screen.findViewById(R.id.raRetry).isShown());
-        offline = false;
-        patch = "{\"Success\":true,\"PatchData\":{\"ID\":6,\"Achievements\":[" + achievement(1, "A", "B", 5, 3) + "]}}";
-        screen.findViewById(R.id.raRetry).performClick();
-        TestLibrary.settle();
-        assertEquals(2, screen.<RecyclerView>findViewById(R.id.raPlayers).getAdapter().getItemCount());
-    }
-
-    @Test
-    public void achievementsAskSignedOutPlayersToSignIn() throws Exception {
-        PreferenceManager.getDefaultSharedPreferences(context).edit().remove("retroAchievementsToken").commit();
-        requests.clear();
-        AchievementsActivity screen = achievements(intent());
-        assertTrue(screen.findViewById(R.id.raHint).isShown());
-        assertTrue(requests.isEmpty());
-        Screenshots.save(screen, "achievements-signed-out");
     }
 }

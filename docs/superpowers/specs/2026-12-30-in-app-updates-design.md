@@ -1,7 +1,7 @@
 # In-app updates
 
 **Why:** players should get new versions without finding and installing files by hand, and
-without losing their sign-in or saves.
+without losing their saves.
 
 **Approaches considered**
 - Public repository, updates read from its GitHub releases. **Chosen:** simplest, and it meets the GPL.
@@ -15,7 +15,7 @@ without losing their sign-in or saves.
 - The offer shows what's new, with Update and Later. It only appears over the library, never a game.
 - The download shows progress and can be cancelled. The file must be the expected size, be this app,
   be newer, and have the same signing key. Then Android asks the player to confirm.
-- Updating in place keeps the sign-in, saves and settings.
+- Updating in place keeps the saves and settings.
 
 **Publishing**
 1. Raise `versionCode` and `versionName` in `build_common/version_common.gradle`.

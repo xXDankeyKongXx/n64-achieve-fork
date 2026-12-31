@@ -22,17 +22,18 @@ import androidx.preference.PreferenceManager;
 
 import org.json.JSONException;
 
+import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.concurrent.TimeUnit;
 
-import paulscode.android.mupen64plusae.jni.RaHttp;
 import paulscode.android.mupen64plusae.util.AppUpdate;
 
 /**
@@ -99,7 +100,7 @@ final class AppUpdater {
 
         new Thread(() -> {
             try {
-                AppUpdate update = AppUpdate.parse(RaHttp.get(AppUpdate.LATEST_RELEASE_URL), BuildConfig.VERSION_NAME);
+                AppUpdate update = AppUpdate.parse(fetchText(AppUpdate.LATEST_RELEASE_URL), BuildConfig.VERSION_NAME);
                 onMainThread(() -> {
                     if (update != null) {
                         whenVisible(() -> offer(update));
@@ -207,6 +208,18 @@ final class AppUpdater {
                 : new HashSet<>(Arrays.asList(info.signingInfo.getApkContentsSigners()));
     }
 
+    private static String fetchText(String url) throws IOException {
+        HttpURLConnection connection = open(url);
+        try (InputStream in = connection.getInputStream()) {
+            ByteArrayOutputStream text = new ByteArrayOutputStream();
+            byte[] buffer = new byte[8192];
+            for (int n; (n = in.read(buffer)) != -1; ) text.write(buffer, 0, n);
+            return new String(text.toByteArray(), StandardCharsets.UTF_8);
+        } finally {
+            connection.disconnect();
+        }
+    }
+
     private boolean fetchFile(AppUpdate update, ProgressBar bar) throws IOException {
         HttpURLConnection connection = open(update.url);
         try (InputStream in = connection.getInputStream()) {
@@ -224,7 +237,7 @@ final class AppUpdater {
         connection.setConnectTimeout(10_000);
         connection.setReadTimeout(20_000);
         connection.setRequestProperty("User-Agent",
-                RaHttp.userAgent(BuildConfig.VERSION_NAME, Build.VERSION.RELEASE));
+                AppUpdate.userAgent(BuildConfig.VERSION_NAME, Build.VERSION.RELEASE));
         if (connection.getResponseCode() != HttpURLConnection.HTTP_OK) {
             int code = connection.getResponseCode();
             connection.disconnect();

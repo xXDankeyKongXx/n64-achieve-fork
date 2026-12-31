@@ -281,8 +281,8 @@ public class GalleryItem
                 
                 TextView tv1 = view.findViewById( R.id.text1 );
                 tv1.setText( item.toString() );
-                TextView progressView = view.findViewById( R.id.raProgress );
-                progressView.setVisibility( View.GONE );
+                TextView countView = view.findViewById( R.id.itemCount );
+                countView.setVisibility( View.GONE );
 
                 Activity tempActivity = mActivity.get();
 
@@ -297,7 +297,7 @@ public class GalleryItem
                         view.setClickable( item.folderId != null );
                         view.setLongClickable( false );
                         view.setBackground( null );
-                        tv1.setTextColor( activity.getColor( R.color.ra_blue ) );
+                        tv1.setTextColor( activity.getColor( R.color.app_blue ) );
                         linearLayout.setPadding( 0, 0, 0, 0 );
                         tv1.setPadding( 25, 10, 0, 0 );
                         tv1.setTextSize( TypedValue.COMPLEX_UNIT_DIP, 14.5f );
@@ -309,7 +309,7 @@ public class GalleryItem
                         view.setClickable( true );
                         view.setLongClickable( true );
                         view.setBackgroundResource( R.drawable.bg_card );
-                        tv1.setTextColor( activity.getColor( R.color.ra_gold ) );
+                        tv1.setTextColor( activity.getColor( R.color.app_gold ) );
                         linearLayout.setPadding( activity.galleryHalfSpacing,
                                 activity.galleryHalfSpacing, activity.galleryHalfSpacing,
                                 activity.galleryHalfSpacing );
@@ -317,17 +317,15 @@ public class GalleryItem
                         tv1.setTextSize( TypedValue.COMPLEX_UNIT_DIP, 13.0f*item.scale );
                         artView.setVisibility( View.VISIBLE );
 
-                        String progress = item.folderId != null ? activity.getResources().getQuantityString(
-                                R.plurals.folder_games, item.folderGames, item.folderGames )
-                                : activity.getProgressLabel( item.md5 );
+                        String count = item.folderId == null ? null : activity.getResources().getQuantityString(
+                                R.plurals.folder_games, item.folderGames, item.folderGames );
                         // The text area has a fixed height, so long names must leave room for the count
-                        tv1.setMaxLines( progress != null ? 2 : Integer.MAX_VALUE );
-                        if( progress != null )
+                        tv1.setMaxLines( count != null ? 2 : Integer.MAX_VALUE );
+                        if( count != null )
                         {
-                            progressView.setText( item.folderId != null ? progress
-                                    : activity.getString( R.string.galleryAchievements, progress ) );
-                            progressView.setTextSize( TypedValue.COMPLEX_UNIT_DIP, 11.0f*item.scale );
-                            progressView.setVisibility( View.VISIBLE );
+                            countView.setText( count );
+                            countView.setTextSize( TypedValue.COMPLEX_UNIT_DIP, 11.0f*item.scale );
+                            countView.setVisibility( View.VISIBLE );
                         }
 
                         artView.setImageResource( item.folderId != null ? R.drawable.ic_folder_gold

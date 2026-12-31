@@ -1,11 +1,12 @@
 package paulscode.android.mupen64plusae;
 
 import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
 
 import android.app.Activity;
 import android.app.Application;
 import android.content.Context;
+import android.content.Intent;
 import android.widget.TextView;
 
 import androidx.recyclerview.widget.RecyclerView;
@@ -16,10 +17,9 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.Robolectric;
 import org.robolectric.RobolectricTestRunner;
+import org.robolectric.Shadows;
 import org.robolectric.annotation.Config;
 import org.robolectric.annotation.GraphicsMode;
-
-import paulscode.android.mupen64plusae.persistent.RetroAchievementsPrefsActivity;
 
 /** Opens the main screens with made-up games and saves screenshots */
 @RunWith(RobolectricTestRunner.class)
@@ -30,24 +30,32 @@ public class AppScreensTest {
     private final Context context = RuntimeEnvironment.getApplication();
 
     @Before
-    public void addGamesAndProgress() throws Exception {
+    public void addGames() throws Exception {
         TestLibrary.create(context);
     }
 
     @Test
-    public void libraryShowsAchievementProgress() throws Exception {
+    public void libraryListsTheGames() throws Exception {
         Activity library = Robolectric.buildActivity(GalleryActivity.class).setup().get();
         TestLibrary.settle();
         Screenshots.save(library, "library");
         RecyclerView grid = library.findViewById(R.id.gridview);
-        assertNotNull(grid.getAdapter());
         // Heading, two recent games, heading, then all games in order
-        TextView progress = grid.findViewHolderForAdapterPosition(5).itemView.findViewById(R.id.raProgress);
-        assertEquals("🏆 12 / 80", progress.getText().toString());
+        TextView name = grid.findViewHolderForAdapterPosition(5).itemView.findViewById(R.id.text1);
+        assertEquals(TestLibrary.GAMES[1], name.getText().toString());
     }
 
     @Test
-    public void sideMenuHasFriendsAndLeaderboards() throws Exception {
+    public void appOpensStraightToTheLibrary() {
+        Activity start = Robolectric.buildActivity(Activity.class).setup().get();
+        ActivityHelper.startGalleryActivity(start, new Intent());
+        assertEquals(GalleryActivity.class.getName(),
+                Shadows.shadowOf(start).getNextStartedActivity().getComponent().getClassName());
+        assertNull(Shadows.shadowOf(start).getNextStartedActivity());
+    }
+
+    @Test
+    public void sideMenu() throws Exception {
         Activity library = Robolectric.buildActivity(GalleryActivity.class).setup().get();
         TestLibrary.settle();
         library.<androidx.drawerlayout.widget.DrawerLayout>findViewById(R.id.drawerLayout)
@@ -55,14 +63,6 @@ public class AppScreensTest {
         TestLibrary.settle();
         Screenshots.save(library, "side-menu");
         MenuListView menu = library.findViewById(R.id.drawerNavigation);
-        assertNotNull(menu.getMenu().findItem(R.id.menuItem_friends));
-        assertNotNull(menu.getMenu().findItem(R.id.menuItem_leaderboards));
-    }
-
-    @Test
-    public void retroAchievementsSettingsOpen() throws Exception {
-        Activity settings = Robolectric.buildActivity(RetroAchievementsPrefsActivity.class).setup().get();
-        TestLibrary.settle();
-        Screenshots.save(settings, "settings-retroachievements");
+        assertEquals(R.id.menuItem_refreshRoms, menu.getMenu().getItem(0).getItemId());
     }
 }

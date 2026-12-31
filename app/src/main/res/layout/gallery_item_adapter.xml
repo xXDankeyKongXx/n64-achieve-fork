@@ -31,15 +31,15 @@
             android:ellipsize="end"
             android:text="@string/galleryItemAdapter_dummyText"
             android:textAppearance="?android:attr/textAppearanceSmall"
-            android:textColor="@color/ra_gold" />
+            android:textColor="@color/app_gold" />
 
         <TextView
-            android:id="@+id/raProgress"
+            android:id="@+id/itemCount"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:maxLines="1"
             android:textAppearance="?android:attr/textAppearanceSmall"
-            android:textColor="@color/ra_blue"
+            android:textColor="@color/app_blue"
             android:visibility="gone" />
     </LinearLayout>
 </LinearLayout>

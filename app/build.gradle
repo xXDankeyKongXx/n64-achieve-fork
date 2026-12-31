@@ -9,7 +9,7 @@ android {
     buildFeatures.buildConfig = true
 
     defaultConfig {
-        applicationId = "org.n64achieve.app"
+        applicationId = "org.n64achieve.fork"
         ndk {
             abiFilters "armeabi-v7a", "arm64-v8a", "x86", "x86_64"
         }

@@ -1,7 +1,8 @@
-# N64 Achieve
+# N64 Achieve Fork
 
 - After changing how a screen looks, send the owner screenshots of it. Run
-  `./gradlew :app:testDebugUnitTest`; `NewsActivityTest` and `AppScreensTest` open the real screens
+  `./gradlew :app:testDebugUnitTest`; `AppScreensTest` and the other screen tests open the real screens
   and save pictures to `app/build/screenshots`. Add a test for any new screen. The emulator engine
   can't run there, so gameplay and the pause menu need a phone.
-- Colours follow retroachievements.org: use the `ra_*` colours in `values/colors.xml`.
+- Use the `app_*` colours in `values/colors.xml`.
+- The owner is building their own achievement system. Don't bring RetroAchievements back.

@@ -311,9 +311,6 @@ class CoreInterface
         Pointer parameter = new Memory(romLength);
         parameter.write(0, romBuffer, 0, romBuffer.length);
         mMupen64PlusLibrary.CoreDoCommand(CoreTypes.m64p_command.M64CMD_ROM_OPEN.ordinal(), romLength, parameter);
-
-        // Let rcheevos hash the ROM and load its achievement set
-        RetroAchievementsManager.loadGameData(romBuffer);
     }
 
     private byte[] extractZip(Context context, String romFileName, String zipPathUri) {
@@ -895,13 +892,6 @@ class CoreInterface
         IntByReference slot = new IntByReference(1);
         mMupen64PlusLibrary.CoreDoCommand(CoreTypes.m64p_command.M64CMD_CORE_STATE_QUERY.ordinal(), CoreTypes.m64p_core_param.M64CORE_SAVESTATE_SLOT.ordinal(), slot.getPointer());
         return slot.getValue();
-    }
-
-    /** Restarts at once with cleared memory. emuReset, like the console's button, takes a moment. */
-    void emuHardReset()
-    {
-        Pointer parameter = null;
-        mMupen64PlusLibrary.CoreDoCommand(CoreTypes.m64p_command.M64CMD_RESET.ordinal(), 1, parameter);
     }
 
     void emuReset()

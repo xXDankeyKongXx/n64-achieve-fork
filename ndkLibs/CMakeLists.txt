@@ -94,59 +94,7 @@ target_compile_options(EGLLoader PRIVATE
 target_link_libraries(EGLLoader PUBLIC EGL)
 
 # ==============================================================================
-# 4. rcheevos (static)
-# ==============================================================================
-set(RCHEEVOS_SOURCES
-    rcheevos/src/rc_client.c
-    rcheevos/src/rc_compat.c
-    rcheevos/src/rc_util.c
-    rcheevos/src/rc_version.c
-    rcheevos/src/rapi/rc_api_common.c
-    rcheevos/src/rapi/rc_api_info.c
-    rcheevos/src/rapi/rc_api_runtime.c
-    rcheevos/src/rapi/rc_api_user.c
-    rcheevos/src/rcheevos/alloc.c
-    rcheevos/src/rcheevos/condition.c
-    rcheevos/src/rcheevos/condset.c
-    rcheevos/src/rcheevos/consoleinfo.c
-    rcheevos/src/rcheevos/format.c
-    rcheevos/src/rcheevos/lboard.c
-    rcheevos/src/rcheevos/memref.c
-    rcheevos/src/rcheevos/operand.c
-    rcheevos/src/rcheevos/richpresence.c
-    rcheevos/src/rcheevos/runtime.c
-    rcheevos/src/rcheevos/runtime_progress.c
-    rcheevos/src/rcheevos/trigger.c
-    rcheevos/src/rcheevos/value.c
-    rcheevos/src/rhash/hash.c
-    rcheevos/src/rhash/hash_disc.c
-    rcheevos/src/rhash/hash_encrypted.c
-    rcheevos/src/rhash/hash_rom.c
-    rcheevos/src/rhash/hash_zip.c
-    rcheevos/src/rhash/cdreader.c
-    rcheevos/src/rhash/md5.c
-    rcheevos/src/rhash/aes.c
-)
-
-add_library(rcheevos STATIC ${RCHEEVOS_SOURCES})
-target_include_directories(rcheevos
-    PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/rcheevos/include
-    PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/rcheevos/src
-)
-target_compile_definitions(rcheevos PRIVATE
-    RC_DISABLE_LUA
-    RC_CLIENT_SUPPORTS_HASH
-    NDEBUG
-)
-target_compile_options(rcheevos PRIVATE
-    ${NDKLIBS_COMMON_FLAGS}
-    -fcommon
-    -fvisibility=hidden
-    -Wno-error=implicit-function-declaration
-)
-
-# ==============================================================================
-# 5. SDL2_net (static, standalone WITHOUT_SDL)
+# 4. SDL2_net (static, standalone WITHOUT_SDL)
 # ==============================================================================
 add_library(SDL2_net STATIC
     SDL_net/src/SDLnet.c
@@ -171,7 +119,7 @@ target_compile_definitions(SDL2_net PRIVATE
 target_compile_options(SDL2_net PRIVATE ${NDKLIBS_COMMON_FLAGS})
 
 # ==============================================================================
-# 6. soundtouch (integer samples) & soundtouch_fp (float samples) (static)
+# 5. soundtouch (integer samples) & soundtouch_fp (float samples) (static)
 # ==============================================================================
 set(SOUNDTOUCH_SOURCES
     soundtouch/source/SoundTouch/AAFilter.cpp
@@ -218,7 +166,7 @@ target_compile_options(soundtouch_fp PRIVATE ${SOUNDTOUCH_COMMON_FLAGS})
 target_link_libraries(soundtouch_fp PUBLIC log)
 
 # ==============================================================================
-# 7. miniupnp (static)
+# 6. miniupnp (static)
 # ==============================================================================
 set(MINIUPNP_SOURCES
     miniupnp/miniupnpc/src/addr_is_reserved.c
@@ -253,7 +201,7 @@ endif()
 target_compile_options(miniupnp PRIVATE -O3 -fsigned-char -fno-strict-aliasing -Wall -Wno-multichar)
 
 # ==============================================================================
-# 8. libnatpmp (static)
+# 7. libnatpmp (static)
 # ==============================================================================
 add_library(natpmp STATIC
     libnatpmp/natpmp.c
@@ -264,7 +212,7 @@ target_compile_definitions(natpmp PRIVATE ENABLE_STRNATPMPERR)
 target_compile_options(natpmp PRIVATE ${NDKLIBS_COMMON_FLAGS})
 
 # ==============================================================================
-# 9. zstd (static)
+# 8. zstd (static)
 # ==============================================================================
 file(GLOB ZSTD_SOURCES
     zstd/lib/common/*.c
