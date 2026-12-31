@@ -76,7 +76,7 @@
     "bluey": {"model": "4ec967c5a2ed917c82a4988d46a9425f1f7c7b3b", "turn": 215, "tilt": 4},
     "smokey": {"model": "46c80db2ef4c118f86c138225e02733b243724a9", "turn": 205, "tilt": 4, "zoom": 1.2, "x": 0.52, "y": 0.6},
     "wizpig": {"model": "55f8dd256fd45086bee4ec8ad26d57dd56bfd5ad", "turn": 205, "tilt": 4, "zoom": 2, "x": 0.5, "y": 0.77},
-    "wizpig-rocket": {"model": "3a9b9bc07e04d3cc25dca99156786849d9279b0e", "turn": 205, "tilt": 4},
+    "wizpig-rocket": {"model": "3a9b9bc07e04d3cc25dca99156786849d9279b0e", "turn": 220, "tilt": 6, "pose": "e8f1f9f5760924a1fd524bce021f74e0c11b5a9e", "frame": 3},
     "wizpig-amulet": {"pictures": ["21ba0553e7cd59e9e351aa4aa6fe9d65c4e7b42e", "bd4f2a86d27ba3cb8f714b8d1b4d712cb7006eb1"]},
     "tt-amulet": {"pictures": ["ce4c3e620fe3b6cf05aae7d7d69b8b97f6491150", "57a39d333000aaff3e77c5ffd19f035d4b76f540"]},
     "key": {"model": "a53198ffe5f665267e98590a6416540082b5b52d", "turn": 200, "tilt": 0},
@@ -397,7 +397,7 @@
         "back": ["#000000", "#000000"],
         "picture": "future-fun-land",
         "layers": [
-          ["wizpig-rocket", 3, 3, 58, 58]
+          ["wizpig-rocket", 2, 2, 60, 60]
         ]
       }
     },

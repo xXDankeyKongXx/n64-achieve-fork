@@ -22,10 +22,12 @@ import java.util.zip.Inflater;
  * their compressed data, so the same art is found in every version. Art is one of:
  * "pictures": SHA-1s of pictures that belong together, joined into one, or
  * "model": the SHA-1 of a model, seen from "turn" and "tilt" degrees. "zoom" enlarges the part around "x" and "y".
+ * Models stand with their arms out, unless "pose" has the SHA-1 of one of their animations and "frame" a moment in it.
  */
 final class DiddyKongRacingRom implements GameArt {
     // Parts of the game's data, each with the part that lists where its files are
-    private static final int TEXTURES = 2, TEXTURES_LIST = 3, PICTURES = 4, PICTURES_LIST = 5, MODELS_LIST = 28, MODELS = 29;
+    private static final int TEXTURES = 2, TEXTURES_LIST = 3, PICTURES = 4, PICTURES_LIST = 5, MODELS_LIST = 28, MODELS = 29,
+            ANIMATIONS_LIST = 31, ANIMATIONS = 32;
     private static final int TEXTURE_HEADER = 32;
     private static final int INTERLACED = 0x400, CLAMP_X = 0x40, CLAMP_Y = 0x80;
     private static final String[] FORMATS = {"rgba32", "rgba16", "i8", "i4", null, "ia8"};
@@ -56,6 +58,7 @@ final class DiddyKongRacingRom implements GameArt {
         List<byte[]> all = new ArrayList<>(mTextures);
         all.addAll(files(PICTURES, PICTURES_LIST));
         all.addAll(files(MODELS, MODELS_LIST));
+        all.addAll(files(ANIMATIONS, ANIMATIONS_LIST));
         try {
             MessageDigest sha1 = MessageDigest.getInstance("SHA-1");
             for (byte[] file : all) {
@@ -145,7 +148,9 @@ final class DiddyKongRacingRom implements GameArt {
     @Override
     public Bitmap get(JSONObject place) throws JSONException {
         if (place.has("model")) {
-            return model(unpack(file(place.getString("model")), 0), Math.toRadians(place.getDouble("turn")),
+            byte[] model = unpack(file(place.getString("model")), 0);
+            if (place.has("pose")) pose(model, unpack(file(place.getString("pose")), 0), place.getInt("frame"));
+            return model(model, Math.toRadians(place.getDouble("turn")),
                     Math.toRadians(place.optDouble("tilt", 0)), place.optDouble("zoom", 1),
                     place.optDouble("x", 0.5), place.optDouble("y", 0.5));
         }
@@ -172,6 +177,32 @@ final class DiddyKongRacingRom implements GameArt {
             result.setPixels(piece.pixels, 0, piece.width, piece.left - left, piece.top - top, piece.width, piece.height);
         }
         return result;
+    }
+
+    /**
+     * Moves a model's points. An animation has a count of frames, then for each frame 12 bytes about the whole model and
+     * how far each moving point is from its place in the model (first frame) or in the frame before.
+     */
+    private static void pose(byte[] file, byte[] animation, int frame) {
+        ByteBuffer model = ByteBuffer.wrap(file);
+        ByteBuffer moves = ByteBuffer.wrap(animation);
+        if (frame >= moves.getInt(0)) throw new IllegalArgumentException("No frame " + frame);
+        int moving = model.getShort(0x4A), numbersAt = model.getInt(0x4C);
+        int[] moved = new int[moving * 3];
+        int next = 16;
+        for (int i = 0; i < moved.length; i++, next += 2) moved[i] = moves.getShort(next);
+        for (int f = 1; f <= frame; f++) {
+            next += 12;
+            for (int i = 0; i < moved.length; i++) moved[i] += moves.get(next++);
+        }
+        for (int point = 0; point < model.getShort(0x24); point++) {
+            int number = model.getShort(numbersAt + point * 2); // -1 if it doesn't move
+            if (number < 0) continue;
+            for (int i = 0; i < 3; i++) {
+                int at = model.getInt(4) + point * 10 + i * 2;
+                model.putShort(at, (short) (model.getShort(at) + moved[number * 3 + i]));
+            }
+        }
     }
 
     private Bitmap model(byte[] file, double turn, double tilt, double zoom, double centerX, double centerY) {
