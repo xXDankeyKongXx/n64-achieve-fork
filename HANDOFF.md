@@ -17,8 +17,9 @@ fork of M64Plus FZ. Work goes straight to `main`. The [README](README.md) says w
 - The whole app uses the Chakra Petch font (`res/font`), set in the themes.
 - The owner plays on a phone. Ocarina of Time's first achievement was detected there and its icons work.
   Diddy Kong Racing's icons and addresses were checked with the real USA 1.0 game on a computer; no achievement
-  has been earned in it yet. Majora's Mask's addresses and icons come from its decompilation only; nobody has tried them
-  with the real game. In an Android emulator,
+  has been earned in it yet. Majora's Mask's icons and 31 of its
+  rules were checked with the real game on a computer (a filled save file, compared with the game's pause menu). Not checked
+  there: the great spin, ranch, frogs, full notebook, first return, Goht unhurt and the three Majora ones. In an Android emulator,
   the core's test ROM ran with test achievements, upright, sideways and turned in between. The GitHub build has never run.
 
 ## Next
