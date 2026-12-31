@@ -26,10 +26,12 @@ import android.content.ComponentName;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.ServiceConnection;
+import android.graphics.Bitmap;
 import android.net.Uri;
 import android.os.IBinder;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.documentfile.provider.DocumentFile;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentActivity;
@@ -121,7 +123,7 @@ public class CoreFragment extends Fragment implements CoreServiceListener, CoreS
         /**
          * Called when there is something to say about achievements
          */
-        void onAchievementMessage( String title, String text );
+        void onAchievementMessage( String title, String text, @Nullable Bitmap icon );
     }
     
     private static final String TAG = "CoreFragment";
@@ -346,11 +348,11 @@ public class CoreFragment extends Fragment implements CoreServiceListener, CoreS
     }
 
     @Override
-    public void onAchievementMessage(String title, String text) {
+    public void onAchievementMessage(String title, String text, @Nullable Bitmap icon) {
         final Activity activity = getActivity();
         if (activity == null) return;
         activity.runOnUiThread(() -> {
-            if (mCoreEventListener != null) mCoreEventListener.onAchievementMessage(title, text);
+            if (mCoreEventListener != null) mCoreEventListener.onAchievementMessage(title, text, icon);
         });
     }
 

@@ -13,8 +13,9 @@
     android:visibility="gone">
 
     <ImageView
-        android:layout_width="32dp"
-        android:layout_height="32dp"
+        android:id="@+id/popupIcon"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
         android:importantForAccessibility="no"
         android:src="@drawable/ic_trophy_pink" />
 

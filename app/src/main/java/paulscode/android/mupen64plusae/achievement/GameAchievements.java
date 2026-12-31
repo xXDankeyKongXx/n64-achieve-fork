@@ -27,6 +27,9 @@ public final class GameAchievements {
         public final String title;
         public final String text;
         public final int points;
+        /** How to draw it, or null. See {@link AchievementIcons}. */
+        @Nullable
+        final JSONObject icon;
         /** What to look for in the console's memory, for this version of the game */
         public final String rule;
 
@@ -35,6 +38,7 @@ public final class GameAchievements {
             title = json.getString("title");
             text = json.getString("text");
             points = json.getInt("points");
+            icon = json.optJSONObject("icon");
             this.rule = rule;
         }
     }
@@ -45,10 +49,17 @@ public final class GameAchievements {
     public final String id;
     public final String title;
     public final List<Achievement> achievements;
+    /** Where the game keeps its pictures, or null */
+    @Nullable
+    final JSONObject art;
+    /** Where this version keeps its list of files */
+    final int filesAt;
 
     private GameAchievements(JSONObject json, JSONObject version) throws JSONException {
         id = json.getString("id");
         title = json.getString("title");
+        art = json.optJSONObject("art");
+        filesAt = Integer.parseInt(version.optString("files", "0"), 16);
         List<Achievement> list = new ArrayList<>();
         JSONArray all = json.getJSONArray("achievements");
         for (int i = 0; i < all.length(); i++) {

@@ -26,6 +26,7 @@ import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.res.Configuration;
+import android.graphics.Bitmap;
 import android.graphics.drawable.BitmapDrawable;
 import android.hardware.SensorManager;
 import android.media.AudioManager;
@@ -37,6 +38,7 @@ import android.os.Vibrator;
 
 import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.fragment.app.FragmentManager;
 import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
@@ -525,10 +527,10 @@ public class GameActivity extends AppCompatActivity implements PromptConfirmList
     }
 
     @Override
-    public void onAchievementMessage(String title, String text)
+    public void onAchievementMessage(String title, String text, @Nullable Bitmap icon)
     {
         if (mAchievementPopup == null) mAchievementPopup = new AchievementPopup(this);
-        mAchievementPopup.show(title, text);
+        mAchievementPopup.show(title, text, icon);
     }
 
     @Override
@@ -822,7 +824,7 @@ public class GameActivity extends AppCompatActivity implements PromptConfirmList
         } else if (menuItem.getItemId() ==  R.id.menuItem_set_speed ) {
             mCoreFragment.setCustomSpeedFromPrompt();
         } else if (menuItem.getItemId() ==  R.id.menuItem_achievements) {
-            AchievementsDialog.show(this, mRomMd5);
+            AchievementsDialog.show(this, mRomMd5, mRomPath, mZipPath);
         } else if (menuItem.getItemId() ==  R.id.menuItem_screenshot) {
             mGameSurface.takeScreenshot(mGlobalPrefs.screenshotsDir, mRomGoodName);
         } else if (menuItem.getItemId() ==  R.id.menuItem_set_slot) {

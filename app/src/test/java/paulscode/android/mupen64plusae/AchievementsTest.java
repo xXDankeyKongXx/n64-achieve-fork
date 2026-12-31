@@ -73,7 +73,7 @@ public class AchievementsTest {
         store.unlock(game, game.achievements.get(1), 1_798_700_000_000L);
         store.unlock(game, game.achievements.get(0), 1_798_700_000_000L);
         AppCompatActivity screen = screen();
-        AlertDialog dialog = AchievementsDialog.show(screen, OCARINA[0]); // Versions share unlocks
+        AlertDialog dialog = AchievementsDialog.show(screen, OCARINA[0], null, null); // Versions share unlocks
         TestLibrary.settle();
         Screenshots.save(dialog.getWindow(), "achievements");
         assertEquals(21, dialog.getListView().getCount());
@@ -116,8 +116,8 @@ public class AchievementsTest {
         screen.setContentView(R.layout.game_activity);
         AchievementPopup popup = new AchievementPopup(screen);
         View view = screen.findViewById(R.id.achievementPopup);
-        popup.show("Achievement unlocked!", "Boy With a Blade · 5 points");
-        popup.show("Achievement unlocked!", "Out of the Woods · 10 points");
+        popup.show("Achievement unlocked!", "Boy With a Blade · 5 points", null);
+        popup.show("Achievement unlocked!", "Out of the Woods · 10 points", null);
         Shadows.shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(2));
         Screenshots.save(screen, screenshot);
         assertEquals("Boy With a Blade · 5 points", view.<TextView>findViewById(R.id.popupText).getText().toString());

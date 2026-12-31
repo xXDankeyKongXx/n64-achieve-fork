@@ -10,7 +10,8 @@ fork of M64Plus FZ. Work goes straight to `main`. The [README](README.md) says w
   (`N64AchieveFork`) and repository keep the old name, so test installs keep their data. Decide on the ID
   before the first release: it can't change later without losing players' data.
 - Achievements work offline: 21 for Ocarina of Time (USA 1.0, 1.1, 1.2), a list in the game menu and pause
-  menu, and pop-ups. See [docs/achievements.md](docs/achievements.md).
+  menu, and pop-ups. Icons are made on the device from the player's own game; only tested with a made-up ROM
+  so far. See [docs/achievements.md](docs/achievements.md).
 - The owner plays on a phone, and Ocarina of Time's first achievement was detected there. In an Android emulator,
   the core's test ROM ran with test achievements, upright, sideways and turned in between. The GitHub build has never run.
 

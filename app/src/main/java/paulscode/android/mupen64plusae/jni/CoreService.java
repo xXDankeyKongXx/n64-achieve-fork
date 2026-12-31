@@ -30,6 +30,7 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.graphics.Bitmap;
 import android.graphics.drawable.BitmapDrawable;
 import android.net.Uri;
 import android.os.Binder;
@@ -48,6 +49,7 @@ import android.util.SparseArray;
 import android.view.Surface;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.core.app.NotificationCompat;
 import androidx.core.content.ContextCompat;
 import androidx.documentfile.provider.DocumentFile;
@@ -114,7 +116,7 @@ public class CoreService extends Service implements CoreInterface.OnFpsChangedLi
         /**
          * Called when there is something to say about achievements
          */
-        void onAchievementMessage( String title, String text );
+        void onAchievementMessage( String title, String text, @Nullable Bitmap icon );
     }
 
     interface LoadingDataListener
@@ -763,9 +765,9 @@ public class CoreService extends Service implements CoreInterface.OnFpsChangedLi
                         }
 
                         final AchievementTracker achievements = AchievementTracker.start(getApplicationContext(),
-                                mCoreInterface.getAeBridgeLibrary(), mRomMd5, usingCheats, mUsingNetplay, (title, text) -> {
+                                mCoreInterface.getAeBridgeLibrary(), mRomMd5, mRomPath, mZipPath, usingCheats, mUsingNetplay, (title, text, icon) -> {
                                     final CoreServiceListener listener = mListener;
-                                    if (listener != null) listener.onAchievementMessage(title, text);
+                                    if (listener != null) listener.onAchievementMessage(title, text, icon);
                                 });
                         try {
                             // This call blocks until emulation is stopped

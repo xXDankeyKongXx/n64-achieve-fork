@@ -1064,7 +1064,7 @@ public class GalleryActivity extends AppCompatActivity implements GameSidebarAct
         } else if (menuItem.getItemId() == R.id.menuItem_rename) {
             renameGame(item);
         } else if (menuItem.getItemId() == R.id.menuItem_gameAchievements) {
-            AchievementsDialog.show(this, item.md5);
+            AchievementsDialog.show(this, item.md5, item.romUri, item.zipUri);
         } else if (menuItem.getItemId() == R.id.menuItem_boxArt) {
             changeBoxArt(item);
         } else if (menuItem.getItemId() == R.id.menuItem_moveToFolder) {

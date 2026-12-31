@@ -40,11 +40,8 @@ import com.sun.jna.ptr.PointerByReference;
 
 import java.io.File;
 
-import org.apache.commons.compress.archivers.sevenz.SevenZArchiveEntry;
-import org.apache.commons.compress.archivers.sevenz.SevenZFile;
 import org.apache.commons.io.FileUtils;
 import org.apache.commons.io.IOUtils;
-import org.apache.commons.io.output.ByteArrayOutputStream;
 
 import java.io.FileInputStream;
 import java.io.IOException;
@@ -54,13 +51,11 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
-import java.util.zip.ZipEntry;
-import java.util.zip.ZipInputStream;
 
 import paulscode.android.mupen64plusae.persistent.AppData;
 import paulscode.android.mupen64plusae.util.FileUtil;
 import paulscode.android.mupen64plusae.util.RomHeader;
-import paulscode.android.mupen64plusae.util.SevenZInputStream;
+import paulscode.android.mupen64plusae.util.RomReader;
 
 /**
  * Call-outs made from Java to the native core library. Any function names changed here should
@@ -316,103 +311,15 @@ class CoreInterface
         mMupen64PlusLibrary.CoreDoCommand(CoreTypes.m64p_command.M64CMD_ROM_OPEN.ordinal(), romLength, parameter);
     }
 
-    private byte[] extractZip(Context context, String romFileName, String zipPathUri) {
-
-        byte[] returnData = null;
-
-        boolean lbFound = false;
-
-        try (ParcelFileDescriptor parcelFileDescriptor = context.getContentResolver().openFileDescriptor(Uri.parse(zipPathUri), "r");
-             ZipInputStream zipfile = new ZipInputStream(new FileInputStream(parcelFileDescriptor.getFileDescriptor()))) {
-
-            ZipEntry zipEntry = zipfile.getNextEntry();
-            while (zipEntry != null && !lbFound) {
-
-                final String entryName = new File(zipEntry.getName()).getName();
-                lbFound = (entryName.equals(romFileName) || romFileName == null) && !zipEntry.isDirectory();
-
-                if (lbFound) {
-
-                    ByteArrayOutputStream streamBuilder = new ByteArrayOutputStream();
-                    int numBytesRead;
-                    byte[] tempBuffer = new byte[1024*1024];
-
-                    while ( (numBytesRead = zipfile.read(tempBuffer)) != -1 ){
-                        streamBuilder.write(tempBuffer, 0, numBytesRead);
-                    }
-
-                    returnData = streamBuilder.toByteArray();
-                }
-
-                zipEntry = zipfile.getNextEntry();
-            }
-        } catch (Exception|OutOfMemoryError e) {
-            Log.w(TAG, e);
-            returnData = null;
-        }
-
-        if (returnData != null && returnData.length == 0) {
-            returnData = null;
-        }
-
-        return returnData;
-    }
-
-    private byte[] extractSevenZ(Context context, String romFileName, String zipPath)
-    {
-        byte[] returnData = null;
-
-        boolean lbFound = false;
-
-        try (ParcelFileDescriptor parcelFileDescriptor = context.getContentResolver().openFileDescriptor(Uri.parse(zipPath), "r")) {
-            if (parcelFileDescriptor != null) {
-                try (FileInputStream fileInputStream = new FileInputStream(parcelFileDescriptor.getFileDescriptor());
-                     SevenZFile zipFile = SevenZFile.builder()
-                             .setSeekableByteChannel(fileInputStream.getChannel())
-                             .get())
-                {
-                    SevenZArchiveEntry zipEntry;
-
-                    while( (zipEntry = zipFile.getNextEntry()) != null && !lbFound)
-                    {
-                        InputStream zipStream = new SevenZInputStream(zipFile);
-                        final String entryName = new File(zipEntry.getName()).getName();
-
-                        lbFound = (entryName.equals(romFileName) || romFileName == null) && zipEntry.getSize() > 0;
-
-                        if (lbFound) {
-                            returnData = new byte[(int) zipEntry.getSize()];
-
-                            int numBytesRead = 0;
-
-                            while (numBytesRead < returnData.length) {
-                                numBytesRead += zipStream.read(returnData, numBytesRead, returnData.length - numBytesRead);
-                            }
-
-                            if (numBytesRead != returnData.length) {
-                                returnData = null;
-                            }
-                        }
-                    }
-                }
-            }
-        } catch (Exception|OutOfMemoryError e) {
-            Log.w(TAG, e);
-            returnData = null;
-        }
-
-        return returnData;
-    }
-
     boolean openZip(Context context, String zipPathUri, String romName)
     {
         byte[] romBuffer = null;
         final RomHeader romHeader = new RomHeader(context, Uri.parse(zipPathUri));
 
         if (romHeader.isZip) {
-            romBuffer = extractZip(context, romName, zipPathUri);
+            romBuffer = RomReader.extractZip(context, romName, zipPathUri);
         } else if (romHeader.is7Zip) {
-            romBuffer = extractSevenZ(context, romName, zipPathUri);
+            romBuffer = RomReader.extractSevenZ(context, romName, zipPathUri);
         }
 
         boolean success = romBuffer != null;
@@ -436,9 +343,9 @@ class CoreInterface
                 if (romHeader.isZip || romHeader.is7Zip) {
 
                     if (romHeader.isZip) {
-                        romBuffer = extractZip(context, null, romUris.get(player));
+                        romBuffer = RomReader.extractZip(context, null, romUris.get(player));
                     } else {
-                        romBuffer = extractSevenZ(context, null, romUris.get(player));
+                        romBuffer = RomReader.extractSevenZ(context, null, romUris.get(player));
                     }
 
                     if (romBuffer != null) {
@@ -476,9 +383,9 @@ class CoreInterface
         if (romHeader.isZip || romHeader.is7Zip) {
 
             if (romHeader.isZip) {
-                romBuffer = extractZip(context, null, ddRomUri);
+                romBuffer = RomReader.extractZip(context, null, ddRomUri);
             } else {
-                romBuffer = extractSevenZ(context, null, ddRomUri);
+                romBuffer = RomReader.extractSevenZ(context, null, ddRomUri);
             }
 
             if (romBuffer != null) {
@@ -509,9 +416,9 @@ class CoreInterface
         if (romHeader.isZip || romHeader.is7Zip) {
 
             if (romHeader.isZip) {
-                romBuffer = extractZip(context, null, ddDiskUri);
+                romBuffer = RomReader.extractZip(context, null, ddDiskUri);
             } else {
-                romBuffer = extractSevenZ(context, null, ddDiskUri);
+                romBuffer = RomReader.extractSevenZ(context, null, ddDiskUri);
             }
 
             if (romBuffer != null) {

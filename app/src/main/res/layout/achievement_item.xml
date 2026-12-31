@@ -4,13 +4,13 @@
     android:layout_height="wrap_content"
     android:gravity="center_vertical"
     android:orientation="horizontal"
-    android:paddingHorizontal="24dp"
+    android:paddingHorizontal="20dp"
     android:paddingVertical="10dp">
 
     <ImageView
         android:id="@+id/achievementIcon"
-        android:layout_width="36dp"
-        android:layout_height="36dp"
+        android:layout_width="56dp"
+        android:layout_height="56dp"
         android:importantForAccessibility="no"
         android:src="@drawable/ic_trophy_pink" />
 

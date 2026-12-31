@@ -13,6 +13,25 @@ version, so any version not listed gets no achievements.
 - Memory is stored as 32-bit words in reverse byte order. The byte at `X` in a Nintendo 64 address is at `X ^ 3`,
   a 16-bit value at `X ^ 2`; 32-bit values stay where they are.
 
+## Icons
+
+Every achievement has an icon made from the game's own art, and it shows what the achievement is about:
+usually the reward, with a smaller clue such as the item used to get it. Locked ones are grey.
+
+The app and this repository contain no artwork from games. The first time a game or its list is opened,
+`achievement/AchievementIcons` makes the icons from the player's own copy and keeps them on the device.
+If that fails, trophies show instead.
+
+- `files` (in each version): where the ROM's list of files (`dmadata`) starts.
+- `art`: pictures in the ROM: the number of the `file`, where it is `at` in that file (hexadecimal), and its
+  `format` and size.
+- `icon`: `back` has the top and bottom background colours. `layers` are drawn in order: art name, left, top,
+  width and height on a 64 × 64 square, then an optional colour for white art.
+
+`ZeldaRom` reads Ocarina of Time. Majora's Mask uses the same kind of file list; other games store pictures
+differently and need their own reader. Ocarina's positions come from the decompilation's `assets/xml` and
+`baseroms/*/segments.csv` (a file's number is its line there, counting `makerom` as 0).
+
 Write original titles, descriptions and rules. Don't copy RetroAchievements' sets.
 
 Run `ae-bridge/test/run.sh` after any change. It plays made-up moments through the real rules; add the

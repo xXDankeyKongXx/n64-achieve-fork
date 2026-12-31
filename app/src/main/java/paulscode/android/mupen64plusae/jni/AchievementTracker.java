@@ -1,11 +1,13 @@
 package paulscode.android.mupen64plusae.jni;
 
 import android.content.Context;
+import android.graphics.Bitmap;
 import android.util.Log;
 
 import androidx.annotation.Nullable;
 
 import paulscode.android.mupen64plusae.R;
+import paulscode.android.mupen64plusae.achievement.AchievementIcons;
 import paulscode.android.mupen64plusae.achievement.GameAchievements;
 import paulscode.android.mupen64plusae.achievement.UnlockStore;
 
@@ -13,7 +15,7 @@ import paulscode.android.mupen64plusae.achievement.UnlockStore;
 final class AchievementTracker {
     interface Listener {
         /** Called on any thread */
-        void onAchievementMessage(String title, String text);
+        void onAchievementMessage(String title, String text, @Nullable Bitmap icon);
     }
 
     private final Context mContext;
@@ -34,20 +36,21 @@ final class AchievementTracker {
 
     /** @return null if this game has no achievements, or they don't count this time */
     @Nullable
-    static AchievementTracker start(Context context, AeBridgeLibrary library, String md5, boolean cheats,
-            boolean netplay, Listener listener) {
+    static AchievementTracker start(Context context, AeBridgeLibrary library, String md5, String romUri,
+            String zipUri, boolean cheats, boolean netplay, Listener listener) {
         GameAchievements game = GameAchievements.find(context, md5);
         if (game == null) return null;
         String title = context.getString(R.string.achievements_title);
         if (cheats || netplay) {
             listener.onAchievementMessage(title, context.getString(
-                    cheats ? R.string.achievements_offCheats : R.string.achievements_offNetplay));
+                    cheats ? R.string.achievements_offCheats : R.string.achievements_offNetplay), null);
             return null;
         }
         AchievementTracker tracker = new AchievementTracker(context, library, game, listener);
         tracker.begin();
+        AchievementIcons.prepare(context, game, romUri, zipUri, null);
         listener.onAchievementMessage(title, context.getString(R.string.achievements_progress,
-                tracker.mStore.count(game), game.achievements.size()));
+                tracker.mStore.count(game), game.achievements.size()), null);
         return tracker;
     }
 
@@ -65,7 +68,8 @@ final class AchievementTracker {
         GameAchievements.Achievement achievement = mGame.achievements.get(id - 1);
         mStore.unlock(mGame, achievement, System.currentTimeMillis());
         mListener.onAchievementMessage(mContext.getString(R.string.achievements_unlocked),
-                mContext.getString(R.string.achievements_unlockedText, achievement.title, achievement.points));
+                mContext.getString(R.string.achievements_unlockedText, achievement.title, achievement.points),
+                AchievementIcons.load(mContext, mGame, achievement));
     }
 
     void stop() {

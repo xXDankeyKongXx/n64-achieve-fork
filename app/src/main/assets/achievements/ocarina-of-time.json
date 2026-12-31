@@ -6,169 +6,364 @@
       "name": "USA 1.0",
       "md5": "5BD1FE107BF8106B2AB6650ABECD54D6",
       "save": "11A5D0",
-      "play": "1C84A0"
+      "play": "1C84A0",
+      "files": "7430"
     },
     {
       "name": "USA 1.1",
       "md5": "721FDCC6F5F34BE55C43A807F2A16AF4",
       "save": "11A790",
-      "play": "1C8660"
+      "play": "1C8660",
+      "files": "7430"
     },
     {
       "name": "USA 1.2",
       "md5": "57A9719AD547C516342E1A15D5C28C3D",
       "save": "11AC80",
-      "play": "1C8D60"
+      "play": "1C8D60",
+      "files": "7960"
     }
   ],
   "playing": "0xX{save+1354}<3_d0xX{save+135C}=0_0xX{save+135C}=0",
+  "art": {
+    "bomb": {"file": 8, "at": "2000", "format": "rgba32", "width": 32, "height": 32},
+    "slingshot": {"file": 8, "at": "6000", "format": "rgba32", "width": 32, "height": 32},
+    "ocarina": {"file": 8, "at": "8000", "format": "rgba32", "width": 32, "height": 32},
+    "boomerang": {"file": 8, "at": "E000", "format": "rgba32", "width": 32, "height": 32},
+    "lens": {"file": 8, "at": "F000", "format": "rgba32", "width": 32, "height": 32},
+    "hammer": {"file": 8, "at": "11000", "format": "rgba32", "width": 32, "height": 32},
+    "bow": {"file": 8, "at": "3000", "format": "rgba32", "width": 32, "height": 32},
+    "claim-check": {"file": 8, "at": "37000", "format": "rgba32", "width": 32, "height": 32},
+    "light-bow": {"file": 8, "at": "3A000", "format": "rgba32", "width": 32, "height": 32},
+    "kokiri-sword": {"file": 8, "at": "3B000", "format": "rgba32", "width": 32, "height": 32},
+    "master-sword": {"file": 8, "at": "3C000", "format": "rgba32", "width": 32, "height": 32},
+    "biggoron-sword": {"file": 8, "at": "3D000", "format": "rgba32", "width": 32, "height": 32},
+    "deku-shield": {"file": 8, "at": "3E000", "format": "rgba32", "width": 32, "height": 32},
+    "mirror-shield": {"file": 8, "at": "40000", "format": "rgba32", "width": 32, "height": 32},
+    "iron-boots": {"file": 8, "at": "45000", "format": "rgba32", "width": 32, "height": 32},
+    "silver-gauntlets": {"file": 8, "at": "51000", "format": "rgba32", "width": 32, "height": 32},
+    "note": {"file": 8, "at": "88040", "format": "ia8", "width": 16, "height": 24},
+    "forest-medallion": {"file": 9, "at": "0", "format": "rgba32", "width": 24, "height": 24},
+    "fire-medallion": {"file": 9, "at": "900", "format": "rgba32", "width": 24, "height": 24},
+    "water-medallion": {"file": 9, "at": "1200", "format": "rgba32", "width": 24, "height": 24},
+    "spirit-medallion": {"file": 9, "at": "1B00", "format": "rgba32", "width": 24, "height": 24},
+    "shadow-medallion": {"file": 9, "at": "2400", "format": "rgba32", "width": 24, "height": 24},
+    "light-medallion": {"file": 9, "at": "2D00", "format": "rgba32", "width": 24, "height": 24},
+    "emerald": {"file": 9, "at": "3600", "format": "rgba32", "width": 24, "height": 24},
+    "ruby": {"file": 9, "at": "3F00", "format": "rgba32", "width": 24, "height": 24},
+    "sapphire": {"file": 9, "at": "4800", "format": "rgba32", "width": 24, "height": 24},
+    "token": {"file": 9, "at": "6300", "format": "rgba32", "width": 24, "height": 24},
+    "heart": {"file": 9, "at": "6C00", "format": "rgba32", "width": 24, "height": 24},
+    "gohma-eye": {"file": 520, "at": "193A8", "format": "rgba16", "width": 32, "height": 32},
+    "carrot": {"file": 940, "at": "2100", "format": "rgba32", "width": 16, "height": 16},
+    "clef": {"file": 940, "at": "2E40", "format": "i4", "width": 16, "height": 32},
+    "digit-0": {"file": 940, "at": "3040", "format": "i8", "width": 8, "height": 16},
+    "digit-1": {"file": 940, "at": "30C0", "format": "i8", "width": 8, "height": 16},
+    "digit-2": {"file": 940, "at": "3140", "format": "i8", "width": 8, "height": 16},
+    "digit-5": {"file": 940, "at": "32C0", "format": "i8", "width": 8, "height": 16}
+  },
   "achievements": [
     {
       "id": "kokiri-sword",
       "title": "Boy With a Blade",
       "text": "Find the Kokiri Sword.",
       "points": 5,
-      "rule": "{playing}_d0xM{save+9E}=0_0xM{save+9E}=1"
+      "rule": "{playing}_d0xM{save+9E}=0_0xM{save+9E}=1",
+      "icon": {
+        "back": ["#2E9E5B", "#0E3B2E"],
+        "layers": [
+          ["kokiri-sword", 7, 7, 50, 50]
+        ]
+      }
     },
     {
       "id": "kokiri-emerald",
       "title": "Out of the Woods",
       "text": "Clear the Great Deku Tree and receive the Kokiri's Emerald.",
       "points": 10,
-      "rule": "{playing}_d0xO{save+A6}=0_0xO{save+A6}=1"
+      "rule": "{playing}_d0xO{save+A6}=0_0xO{save+A6}=1",
+      "icon": {
+        "back": ["#3FBF6B", "#123F2B"],
+        "layers": [
+          ["emerald", 3, 3, 46, 46],
+          ["deku-shield", 32, 32, 30, 30]
+        ]
+      }
     },
     {
       "id": "gohma-untouched",
       "title": "Eye to Eye",
       "text": "Beat Queen Gohma without taking damage in the fight.",
       "points": 15,
-      "rule": "{playing}_N:d0x {play+A6}!=17_0x {play+A6}=17.1._N:0x {play+A6}=17_0xX{play+1D3C}=0.30._0x {play+A6}=17_0xX{play+1D3C}!=0_R:0x {play+A6}!=17_R:0x {save+32}<d0x {save+32}"
+      "rule": "{playing}_N:d0x {play+A6}!=17_0x {play+A6}=17.1._N:0x {play+A6}=17_0xX{play+1D3C}=0.30._0x {play+A6}=17_0xX{play+1D3C}!=0_R:0x {play+A6}!=17_R:0x {save+32}<d0x {save+32}",
+      "icon": {
+        "back": ["#7A2A6E", "#1A0F33"],
+        "layers": [
+          ["gohma-eye", 4, 4, 44, 44],
+          ["slingshot", 32, 32, 30, 30]
+        ]
+      }
     },
     {
       "id": "goron-ruby",
       "title": "Solid as a Rock",
       "text": "Clear Dodongo's Cavern and receive the Goron's Ruby.",
       "points": 10,
-      "rule": "{playing}_d0xP{save+A6}=0_0xP{save+A6}=1"
+      "rule": "{playing}_d0xP{save+A6}=0_0xP{save+A6}=1",
+      "icon": {
+        "back": ["#C7502F", "#4A1420"],
+        "layers": [
+          ["ruby", 3, 3, 46, 46],
+          ["bomb", 32, 32, 30, 30]
+        ]
+      }
     },
     {
       "id": "zora-sapphire",
       "title": "Something Blue",
       "text": "Clear Inside Jabu-Jabu's Belly and receive the Zora's Sapphire.",
       "points": 10,
-      "rule": "{playing}_d0xQ{save+A6}=0_0xQ{save+A6}=1"
+      "rule": "{playing}_d0xQ{save+A6}=0_0xQ{save+A6}=1",
+      "icon": {
+        "back": ["#2F8FD6", "#132A66"],
+        "layers": [
+          ["sapphire", 3, 3, 46, 46],
+          ["boomerang", 32, 32, 30, 30]
+        ]
+      }
     },
     {
       "id": "light-medallion",
       "title": "Seven Years Later",
       "text": "Wake up as an adult and receive the Light Medallion.",
       "points": 10,
-      "rule": "{playing}_d0xR{save+A4}=0_0xR{save+A4}=1"
+      "rule": "{playing}_d0xR{save+A4}=0_0xR{save+A4}=1",
+      "icon": {
+        "back": ["#E8C24A", "#6E3F1E"],
+        "layers": [
+          ["light-medallion", 3, 3, 46, 46],
+          ["master-sword", 32, 32, 30, 30]
+        ]
+      }
     },
     {
       "id": "forest-medallion",
       "title": "Ghost in the Gallery",
       "text": "Clear the Forest Temple.",
       "points": 20,
-      "rule": "{playing}_d0xM{save+A4}=0_0xM{save+A4}=1"
+      "rule": "{playing}_d0xM{save+A4}=0_0xM{save+A4}=1",
+      "icon": {
+        "back": ["#2F8F4E", "#0F2E2A"],
+        "layers": [
+          ["forest-medallion", 3, 3, 46, 46],
+          ["bow", 32, 32, 30, 30]
+        ]
+      }
     },
     {
       "id": "fire-medallion",
       "title": "Hammer Time",
       "text": "Clear the Fire Temple.",
       "points": 20,
-      "rule": "{playing}_d0xN{save+A4}=0_0xN{save+A4}=1"
+      "rule": "{playing}_d0xN{save+A4}=0_0xN{save+A4}=1",
+      "icon": {
+        "back": ["#E0562B", "#4D0F1E"],
+        "layers": [
+          ["fire-medallion", 3, 3, 46, 46],
+          ["hammer", 32, 32, 30, 30]
+        ]
+      }
     },
     {
       "id": "water-medallion",
       "title": "Down the Drain",
       "text": "Clear the Water Temple.",
       "points": 25,
-      "rule": "{playing}_d0xO{save+A4}=0_0xO{save+A4}=1"
+      "rule": "{playing}_d0xO{save+A4}=0_0xO{save+A4}=1",
+      "icon": {
+        "back": ["#2E7FE0", "#0F1F5C"],
+        "layers": [
+          ["water-medallion", 3, 3, 46, 46],
+          ["iron-boots", 32, 32, 30, 30]
+        ]
+      }
     },
     {
       "id": "shadow-medallion",
       "title": "Afraid of the Dark",
       "text": "Clear the Shadow Temple.",
       "points": 20,
-      "rule": "{playing}_d0xQ{save+A4}=0_0xQ{save+A4}=1"
+      "rule": "{playing}_d0xQ{save+A4}=0_0xQ{save+A4}=1",
+      "icon": {
+        "back": ["#6B3FA0", "#160B2B"],
+        "layers": [
+          ["shadow-medallion", 3, 3, 46, 46],
+          ["lens", 32, 32, 30, 30]
+        ]
+      }
     },
     {
       "id": "spirit-medallion",
       "title": "Twice in a Lifetime",
       "text": "Clear the Spirit Temple.",
       "points": 20,
-      "rule": "{playing}_d0xP{save+A4}=0_0xP{save+A4}=1"
+      "rule": "{playing}_d0xP{save+A4}=0_0xP{save+A4}=1",
+      "icon": {
+        "back": ["#E08A3A", "#5A2338"],
+        "layers": [
+          ["spirit-medallion", 3, 3, 46, 46],
+          ["silver-gauntlets", 32, 32, 30, 30]
+        ]
+      }
     },
     {
       "id": "hero-of-time",
       "title": "Hero of Time",
       "text": "Defeat Ganon and reach the ending.",
       "points": 50,
-      "rule": "0xX{save+1354}<3_d0xX{save+135C}=0_0xX{save+135C}=3"
+      "rule": "0xX{save+1354}<3_d0xX{save+135C}=0_0xX{save+135C}=3",
+      "icon": {
+        "back": ["#FFD76A", "#B0347A"],
+        "layers": [
+          ["light-bow", 18, 3, 43, 43],
+          ["master-sword", 3, 11, 50, 50]
+        ]
+      }
     },
     {
       "id": "eponas-song",
       "title": "Horse Whisperer",
       "text": "Learn Epona's Song.",
       "points": 5,
-      "rule": "{playing}_d0xR{save+A5}=0_0xR{save+A5}=1"
+      "rule": "{playing}_d0xR{save+A5}=0_0xR{save+A5}=1",
+      "icon": {
+        "back": ["#D98C4A", "#5A2A4A"],
+        "layers": [
+          ["carrot", 5, 18, 38, 38],
+          ["note", 35, 8, 22, 33]
+        ]
+      }
     },
     {
       "id": "song-of-storms",
       "title": "Stuck in Your Head",
       "text": "Learn the Song of Storms.",
       "points": 5,
-      "rule": "{playing}_d0xN{save+A6}=0_0xN{save+A6}=1"
+      "rule": "{playing}_d0xN{save+A6}=0_0xN{save+A6}=1",
+      "icon": {
+        "back": ["#4A5A8C", "#141833"],
+        "layers": [
+          ["ocarina", 4, 17, 43, 43],
+          ["note", 37, 5, 22, 33]
+        ]
+      }
     },
     {
       "id": "all-songs",
       "title": "Full Repertoire",
       "text": "Learn all 12 ocarina songs.",
       "points": 25,
-      "rule": "{playing}_A:d0xX{save+A4}&262080_0<262080_A:0xX{save+A4}&262080_0=262080"
+      "rule": "{playing}_A:d0xX{save+A4}&262080_0<262080_A:0xX{save+A4}&262080_0=262080",
+      "icon": {
+        "back": ["#5A1F6E", "#1A0F33"],
+        "layers": [
+          ["clef", 23, 9, 23, 46],
+          ["note", 4, 6, 14, 21, "#96FF64"],
+          ["note", 4, 36, 14, 21, "#FF5028"],
+          ["note", 14, 22, 14, 21, "#6496FF"],
+          ["note", 38, 22, 14, 21, "#FFA000"],
+          ["note", 48, 6, 14, 21, "#FF64FF"],
+          ["note", 48, 36, 14, 21, "#FFF064"]
+        ]
+      }
     },
     {
       "id": "skulltulas-10",
       "title": "Pest Control",
       "text": "Collect 10 Gold Skulltula tokens.",
       "points": 10,
-      "rule": "{playing}_d0x {save+D2}<10_0x {save+D2}>=10"
+      "rule": "{playing}_d0x {save+D2}<10_0x {save+D2}>=10",
+      "icon": {
+        "back": ["#B8862B", "#3B2A12"],
+        "layers": [
+          ["token", 3, 2, 46, 46],
+          ["digit-1", 36, 38, 11, 22],
+          ["digit-0", 47, 38, 11, 22]
+        ]
+      }
     },
     {
       "id": "skulltulas-50",
       "title": "Web Browser",
       "text": "Collect 50 Gold Skulltula tokens.",
       "points": 25,
-      "rule": "{playing}_d0x {save+D2}<50_0x {save+D2}>=50"
+      "rule": "{playing}_d0x {save+D2}<50_0x {save+D2}>=50",
+      "icon": {
+        "back": ["#D9A52E", "#5A2A3E"],
+        "layers": [
+          ["token", 3, 2, 46, 46],
+          ["digit-5", 36, 38, 11, 22],
+          ["digit-0", 47, 38, 11, 22]
+        ]
+      }
     },
     {
       "id": "skulltulas-100",
       "title": "Curse Breaker",
       "text": "Collect 100 Gold Skulltula tokens.",
       "points": 50,
-      "rule": "{playing}_d0x {save+D2}<100_0x {save+D2}>=100"
+      "rule": "{playing}_d0x {save+D2}<100_0x {save+D2}>=100",
+      "icon": {
+        "back": ["#FFD24A", "#7A1F6E"],
+        "layers": [
+          ["token", 3, 2, 46, 46],
+          ["digit-1", 25, 38, 11, 22],
+          ["digit-0", 36, 38, 11, 22],
+          ["digit-0", 47, 38, 11, 22]
+        ]
+      }
     },
     {
       "id": "mirror-shield",
       "title": "On Reflection",
       "text": "Get the Mirror Shield.",
       "points": 10,
-      "rule": "{playing}_d0xS{save+9E}=0_0xS{save+9E}=1"
+      "rule": "{playing}_d0xS{save+9E}=0_0xS{save+9E}=1",
+      "icon": {
+        "back": ["#FF71CE", "#5A1F6E"],
+        "layers": [
+          ["mirror-shield", 7, 7, 50, 50]
+        ]
+      }
     },
     {
       "id": "biggoron-sword",
       "title": "Worth the Wait",
       "text": "Get Biggoron's Sword.",
       "points": 25,
-      "rule": "{playing}_d0xH{save+3D}=0_0xH{save+3D}=1"
+      "rule": "{playing}_d0xH{save+3D}=0_0xH{save+3D}=1",
+      "icon": {
+        "back": ["#8A6BD1", "#2A1850"],
+        "layers": [
+          ["biggoron-sword", 2, 2, 52, 52],
+          ["claim-check", 32, 32, 30, 30]
+        ]
+      }
     },
     {
       "id": "all-hearts",
       "title": "All Heart",
       "text": "Have 20 full heart containers.",
       "points": 30,
-      "rule": "{playing}_d0x {save+2C}<320_0x {save+2C}>=320"
+      "rule": "{playing}_d0x {save+2C}<320_0x {save+2C}>=320",
+      "icon": {
+        "back": ["#FF5A8A", "#5A0F33"],
+        "layers": [
+          ["heart", 4, 2, 48, 48],
+          ["digit-2", 36, 38, 11, 22],
+          ["digit-0", 47, 38, 11, 22]
+        ]
+      }
     }
   ]
 }

@@ -45,7 +45,7 @@ public class AchievementTrackerTest {
 
     private AchievementTracker start(String md5, boolean cheats, boolean netplay) {
         messages.clear();
-        return AchievementTracker.start(context, library, md5, cheats, netplay, (title, text) -> messages.add(title + ": " + text));
+        return AchievementTracker.start(context, library, md5, null, null, cheats, netplay, (title, text, icon) -> messages.add(title + ": " + text));
     }
 
     @Test

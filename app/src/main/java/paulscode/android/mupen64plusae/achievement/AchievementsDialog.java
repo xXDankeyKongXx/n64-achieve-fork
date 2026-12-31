@@ -1,6 +1,10 @@
 package paulscode.android.mupen64plusae.achievement;
 
 import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.ColorFilter;
+import android.graphics.ColorMatrix;
+import android.graphics.ColorMatrixColorFilter;
 import android.text.format.DateFormat;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -22,7 +26,7 @@ import paulscode.android.mupen64plusae.R;
 public final class AchievementsDialog {
     private AchievementsDialog() {}
 
-    public static AlertDialog show(Context context, @Nullable String md5) {
+    public static AlertDialog show(Context context, @Nullable String md5, String romUri, @Nullable String zipUri) {
         AlertDialog.Builder dialog = new AlertDialog.Builder(context).setPositiveButton(android.R.string.ok, null);
         GameAchievements game = GameAchievements.find(context, md5);
         if (game == null) {
@@ -38,13 +42,17 @@ public final class AchievementsDialog {
         }
         int unlocked = rows.size();
         for (GameAchievements.Achievement each : game.achievements) if (!store.isUnlocked(game, each)) rows.add(each);
+        Rows adapter = new Rows(context, game, store, rows);
+        AchievementIcons.prepare(context.getApplicationContext(), game, romUri, zipUri, adapter::notifyDataSetChanged);
         return dialog
                 .setTitle(context.getString(R.string.achievements_count, unlocked, rows.size(), points))
-                .setAdapter(new Rows(context, game, store, rows), null)
+                .setAdapter(adapter, null)
                 .show();
     }
 
     private static final class Rows extends BaseAdapter {
+        private static final ColorFilter LOCKED = grey();
+
         private final Context mContext;
         private final GameAchievements mGame;
         private final UnlockStore mStore;
@@ -55,6 +63,12 @@ public final class AchievementsDialog {
             mGame = game;
             mStore = store;
             mRows = rows;
+        }
+
+        private static ColorFilter grey() {
+            ColorMatrix matrix = new ColorMatrix();
+            matrix.setSaturation(0);
+            return new ColorMatrixColorFilter(matrix);
         }
 
         @Override
@@ -90,7 +104,12 @@ public final class AchievementsDialog {
             String points = mContext.getString(R.string.achievements_points, achievement.points);
             view.<TextView>findViewById(R.id.achievementPoints).setText(time == 0 ? points : mContext.getString(
                     R.string.achievements_unlockedOn, points, DateFormat.getMediumDateFormat(mContext).format(new Date(time))));
-            view.<ImageView>findViewById(R.id.achievementIcon).setAlpha(time != 0 ? 1f : 0.3f);
+            ImageView icon = view.findViewById(R.id.achievementIcon);
+            Bitmap picture = AchievementIcons.load(mContext, mGame, achievement);
+            if (picture != null) icon.setImageBitmap(picture);
+            else icon.setImageResource(R.drawable.ic_trophy_pink);
+            icon.setColorFilter(time != 0 ? null : LOCKED);
+            icon.setAlpha(time != 0 ? 1f : 0.45f);
             return view;
         }
     }
