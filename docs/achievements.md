@@ -44,6 +44,9 @@ versions share the same art.
 `Bomberman64Rom` reads pictures by the number of their file in the list at 0x300000 of the ROM, and their part of that file. Portraits
 and items are cut out of the pictures with the game's messages.
 
+`SmashBrosRom` reads the numbered files that `tools/relocFileDescriptions.us.txt` in the [decompilation](https://github.com/VetriTheRetri/ssb-decomp-re)
+describes, with the places of their sprites. The end pictures are two files, the lower half first.
+
 To see the icons, put your own games in a folder and run `TEST_ROMS=<folder> ./gradlew :app:testDebugUnitTest
 --tests '*RealRomsTest*'`. They are saved in `app/build/real-icons`; don't commit them.
 
@@ -75,6 +78,18 @@ Bomberman 64's was found by running the USA version and reading its code, as its
   before since a file was opened (`{opening}`), so a finished file unlocks nothing.
 - The game's own rewards: a set of Custom parts for all 120 cards, one for beating Sirius within 3 hours of play, and a gold one for all
   120 cards within 3 hours in Hard mode. The last has no achievement.
+
+Super Smash Bros.' comes from its decompilation (`src/sc/sctypes.h`, `src/lb/lbtypes.h`; addresses in `symbols/symbols_us.txt`):
+
+- `scene+0` is the scene, `scene+17` the stage of 1P Game, counted from 0 with the bonus stages. A 1P Game fight has the title's number, 1. Winning
+  one goes to 51 (`{won}`), and beating Master Hand then goes to 48 (`{finished}`), after the record is saved.
+- `scene+2C` has a bit for each of the game's own bonuses for the fight just won. The names are in `SC1PGAME_BONUS_MASK` there. The game's
+  Yoshi Rainbow bonus looks broken, so nothing uses it.
+- There are no files to choose: the save is loaded when the game starts. Rules for records therefore also look at the scene, so a finished save
+  unlocks nothing.
+- `targets` and `platforms` count down from 10. `tasks` is the battle of a bonus stage and `vs` that of a VS battle.
+- `race` also needs time and stocks to be left, as running out of either goes to the results as well.
+- The Item Switch (100 VS battles) and the Sound Test have no achievement of their own.
 
 How it runs: `jni/AchievementTracker` starts with a game, `ae-bridge/src/achievements.cpp` checks the rules for
 each picture shown, and `achievement/UnlockStore` saves unlocks on the device. Achievements are off with cheats or
