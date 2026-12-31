@@ -149,7 +149,7 @@
     {
       "id": "forest-medallion",
       "title": "Ghost in the Gallery",
-      "text": "Clear the Forest Temple.",
+      "text": "Clear the Forest Temple and acquire the Forest Medallion.",
       "points": 20,
       "rule": "{playing}_d0xM{save+A4}=0_0xM{save+A4}=1",
       "icon": {
@@ -163,7 +163,7 @@
     {
       "id": "fire-medallion",
       "title": "Hammer Time",
-      "text": "Clear the Fire Temple.",
+      "text": "Clear the Fire Temple and acquire the Fire Medallion.",
       "points": 20,
       "rule": "{playing}_d0xN{save+A4}=0_0xN{save+A4}=1",
       "icon": {
@@ -177,7 +177,7 @@
     {
       "id": "water-medallion",
       "title": "Down the Drain",
-      "text": "Clear the Water Temple.",
+      "text": "Clear the Water Temple and acquire the Water Medallion.",
       "points": 25,
       "rule": "{playing}_d0xO{save+A4}=0_0xO{save+A4}=1",
       "icon": {
@@ -191,7 +191,7 @@
     {
       "id": "shadow-medallion",
       "title": "Afraid of the Dark",
-      "text": "Clear the Shadow Temple.",
+      "text": "Clear the Shadow Temple and acquire the Shadow Medallion.",
       "points": 20,
       "rule": "{playing}_d0xQ{save+A4}=0_0xQ{save+A4}=1",
       "icon": {
@@ -205,7 +205,7 @@
     {
       "id": "spirit-medallion",
       "title": "Twice in a Lifetime",
-      "text": "Clear the Spirit Temple.",
+      "text": "Clear the Spirit Temple and acquire the Spirit Medallion.",
       "points": 20,
       "rule": "{playing}_d0xP{save+A4}=0_0xP{save+A4}=1",
       "icon": {
