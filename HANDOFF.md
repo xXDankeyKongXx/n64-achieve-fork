@@ -1,34 +1,28 @@
 # Handoff
 
-An Android N64 emulator, forked from N64 Achieve, which is itself a fork of M64Plus FZ. Work goes
-straight to `main`. The [README](README.md) says what the app does. [CLAUDE.md](CLAUDE.md) has the
-owner's rules.
+Mupen64 Afterscore Edition: an Android N64 emulator with its own achievements, forked from N64 Achieve, which is itself a
+fork of M64Plus FZ. Work goes straight to `main`. The [README](README.md) says what the app does.
+[CLAUDE.md](CLAUDE.md) has the owner's rules.
 
 ## State
 
-- It is a separate app: ID `org.n64achieve.fork`, its own name, icon background and save folder
-  (`N64AchieveFork`), so it installs next to N64 Achieve. The name is a working name; the owner
-  hasn't chosen one. The ID can't change after a release without losing players' data.
-- Everything for RetroAchievements is gone, including what M64Plus FZ had: sign-in, news, friends,
-  leaderboards, hardcore mode, pop-ups in games, and the `rcheevos` library. Git history has it.
-- **The app has never run on a phone or emulator.** Tests open the real screens on a computer, but
-  can't run games. The GitHub build has never run.
+- The owner named this app **Mupen64 Afterscore Edition**. Afterscore is the achievement service. The app ID (`org.n64achieve.fork`), save folder
+  (`N64AchieveFork`) and repository keep the old name, so test installs keep their data. Decide on the ID
+  before the first release: it can't change later without losing players' data.
+- Achievements work offline: 21 for Ocarina of Time (USA 1.0, 1.1, 1.2), a list in the game menu and pause
+  menu, and pop-ups. See [docs/achievements.md](docs/achievements.md).
+- **The app has never run on a phone or emulator, so no achievement has been earned in the real game.** Tests
+  open the real screens and check the rules against made-up memory. The GitHub build has never run.
 
-## Next: the owner's own achievement system
+## Next
 
-It hasn't been designed. Ask the owner what it should do first. Useful places in the code:
+The owner's plan, in this order:
 
-- **Reading the game's memory:** the emulator core exports `DebugMemGetPointer`
-  (`mupen64plus-core/upstream/src/api/m64p_debugger.h`); `M64P_DBG_PTR_RDRAM` gives the console's
-  memory. `overrideAeVidExtFuncs` in `ae-bridge/src/ae_bridge.cpp` already opens the core.
-- **Checking once per frame:** `VidExtFuncGLSwapBuf` in the same file runs for each picture shown,
-  on the emulation thread. `isPaused` says if the game is paused.
-- **Telling games apart:** each game has an MD5 (`mRomMd5` in `jni/CoreService`, `md5` in `GalleryItem`).
-- **Save states:** `CoreService` saves and loads them in `saveSlot`, `loadSlot`, `saveState`,
-  `loadState`, and the auto-save when a game starts. Anything counted during play may need saving with them.
-- **Showing things:** `game/GameActivity` for the game screen, `menu/game_drawer.xml` for the pause
-  menu, `menu/gallery_game_drawer.xml` for a tapped game, and `itemCount` in `gallery_item_adapter.xml`
-  for text under a game. Only folders use that text now.
+1. More N64 games' achievements, once Ocarina of Time works on a phone.
+2. Online accounts, so unlocks are saved to a profile, then friends. The owner writes the achievements; the
+   service is free. Supabase was suggested for hosting; nothing is set up.
+3. Afterscore as a hub: one library for all consoles that opens a game in the right emulator app, or shows
+   where to download it.
 
 ## How the library and controls work
 

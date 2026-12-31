@@ -1,0 +1,96 @@
+package paulscode.android.mupen64plusae.achievement;
+
+import android.content.Context;
+import android.content.res.AssetManager;
+import android.util.Log;
+
+import androidx.annotation.Nullable;
+
+import org.apache.commons.io.IOUtils;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
+/** The achievements of one game, from assets/achievements. docs/achievements.md explains the files. */
+public final class GameAchievements {
+    public static final class Achievement {
+        public final String id;
+        public final String title;
+        public final String text;
+        public final int points;
+        /** What to look for in the console's memory, for this version of the game */
+        public final String rule;
+
+        Achievement(JSONObject json, String rule) throws JSONException {
+            id = json.getString("id");
+            title = json.getString("title");
+            text = json.getString("text");
+            points = json.getInt("points");
+            this.rule = rule;
+        }
+    }
+
+    private static final String FOLDER = "achievements";
+    private static final Pattern ADDRESS = Pattern.compile("\\{(save|play)\\+([0-9A-F]+)\\}");
+
+    public final String id;
+    public final String title;
+    public final List<Achievement> achievements;
+
+    private GameAchievements(JSONObject json, JSONObject version) throws JSONException {
+        id = json.getString("id");
+        title = json.getString("title");
+        List<Achievement> list = new ArrayList<>();
+        JSONArray all = json.getJSONArray("achievements");
+        for (int i = 0; i < all.length(); i++) {
+            JSONObject each = all.getJSONObject(i);
+            String rule = each.getString("rule").replace("{playing}", json.getString("playing"));
+            list.add(new Achievement(each, withAddresses(rule, version)));
+        }
+        achievements = Collections.unmodifiableList(list);
+    }
+
+    private static String withAddresses(String rule, JSONObject version) throws JSONException {
+        Matcher matcher = ADDRESS.matcher(rule);
+        StringBuffer result = new StringBuffer();
+        while (matcher.find()) {
+            int address = Integer.parseInt(version.getString(matcher.group(1)), 16) + Integer.parseInt(matcher.group(2), 16);
+            matcher.appendReplacement(result, Integer.toHexString(address));
+        }
+        return matcher.appendTail(result).toString();
+    }
+
+    /** @return The achievements for this exact version of a game, or null if it has none */
+    @Nullable
+    public static GameAchievements find(Context context, @Nullable String md5) {
+        if (md5 == null) return null;
+        try {
+            AssetManager assets = context.getAssets();
+            String[] files = assets.list(FOLDER);
+            if (files == null) return null;
+            for (String file : files) {
+                JSONObject json;
+                try (InputStream in = assets.open(FOLDER + "/" + file)) {
+                    json = new JSONObject(IOUtils.toString(in, StandardCharsets.UTF_8));
+                }
+                JSONArray versions = json.getJSONArray("versions");
+                for (int i = 0; i < versions.length(); i++) {
+                    JSONObject version = versions.getJSONObject(i);
+                    if (version.getString("md5").equalsIgnoreCase(md5)) return new GameAchievements(json, version);
+                }
+            }
+        } catch (IOException | JSONException e) {
+            Log.e("GameAchievements", "Can't read the achievements", e);
+        }
+        return null;
+    }
+}

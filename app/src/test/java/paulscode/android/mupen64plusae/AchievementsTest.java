@@ -1,0 +1,122 @@
+package paulscode.android.mupen64plusae;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertTrue;
+
+import android.app.Application;
+import android.content.Context;
+import android.graphics.Color;
+import android.os.Looper;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+
+import androidx.appcompat.app.AlertDialog;
+import androidx.appcompat.app.AppCompatActivity;
+
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.robolectric.Robolectric;
+import org.robolectric.RobolectricTestRunner;
+import org.robolectric.RuntimeEnvironment;
+import org.robolectric.Shadows;
+import org.robolectric.annotation.Config;
+import org.robolectric.annotation.GraphicsMode;
+import org.robolectric.shadows.ShadowDialog;
+
+import java.time.Duration;
+import java.util.HashSet;
+import java.util.Set;
+
+import paulscode.android.mupen64plusae.achievement.AchievementPopup;
+import paulscode.android.mupen64plusae.achievement.AchievementsDialog;
+import paulscode.android.mupen64plusae.achievement.GameAchievements;
+import paulscode.android.mupen64plusae.achievement.UnlockStore;
+
+@RunWith(RobolectricTestRunner.class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = 35, application = Application.class, qualifiers = "w411dp-h891dp-night-xxhdpi",
+        shadows = ShadowCoreInterface.class, instrumentedPackages = "paulscode.android.mupen64plusae.jni")
+public class AchievementsTest {
+    private static final String[] OCARINA = {"5BD1FE107BF8106B2AB6650ABECD54D6",
+            "721FDCC6F5F34BE55C43A807F2A16AF4", "57A9719AD547C516342E1A15D5C28C3D"};
+
+    private final Context context = RuntimeEnvironment.getApplication();
+
+    public static class EmptyActivity extends AppCompatActivity {}
+
+    private static AppCompatActivity screen() {
+        org.robolectric.android.controller.ActivityController<EmptyActivity> screen = Robolectric.buildActivity(EmptyActivity.class);
+        screen.get().setTheme(R.style.Theme_Mupen64plusaeTheme_NoActionBar);
+        return screen.setup().get();
+    }
+
+    @Test
+    public void everyVersionGetsItsOwnAddresses() {
+        String[] swords = {"0xM11a66e", "0xM11a82e", "0xM11ad1e"};
+        for (int i = 0; i < OCARINA.length; i++) {
+            GameAchievements game = GameAchievements.find(context, OCARINA[i]);
+            Set<String> ids = new HashSet<>();
+            for (GameAchievements.Achievement each : game.achievements) {
+                assertTrue(each.id, ids.add(each.id));
+                assertFalse(each.rule, each.rule.contains("{"));
+            }
+            assertTrue(game.achievements.get(0).rule, game.achievements.get(0).rule.endsWith(swords[i] + "=1"));
+        }
+        assertNull(GameAchievements.find(context, "0"));
+    }
+
+    @Test
+    public void listShowsUnlockedOnesFirst() throws Exception {
+        GameAchievements game = GameAchievements.find(context, OCARINA[2]);
+        UnlockStore store = new UnlockStore(context);
+        store.unlock(game, game.achievements.get(1), 1_798_700_000_000L);
+        store.unlock(game, game.achievements.get(0), 1_798_700_000_000L);
+        AppCompatActivity screen = screen();
+        AlertDialog dialog = AchievementsDialog.show(screen, OCARINA[0]); // Versions share unlocks
+        TestLibrary.settle();
+        Screenshots.save(dialog.getWindow(), "achievements");
+        assertEquals(21, dialog.getListView().getCount());
+        assertEquals("Boy With a Blade", ((GameAchievements.Achievement) dialog.getListView().getItemAtPosition(0)).title);
+        assertEquals("eponas-song", ((GameAchievements.Achievement) dialog.getListView().getItemAtPosition(12)).id);
+    }
+
+    @Test
+    public void gameMenuOpensTheList() throws Exception {
+        TestLibrary.create(context);
+        GalleryActivity library = Robolectric.buildActivity(GalleryActivity.class).setup().get();
+        TestLibrary.settle();
+        for (GalleryItem item : ((GalleryItem.Adapter) library.<androidx.recyclerview.widget.RecyclerView>findViewById(R.id.gridview).getAdapter()).getItems()) {
+            if (!item.isHeading) {
+                library.onGalleryItemClick(item);
+                break;
+            }
+        }
+        TestLibrary.settle();
+        library.onGameSidebarAction(library.<GameSidebar>findViewById(R.id.gameSidebar).getMenu().findItem(R.id.menuItem_gameAchievements));
+        TestLibrary.settle();
+        assertEquals(context.getString(R.string.achievements_none),
+                ShadowDialog.getLatestDialog().<TextView>findViewById(android.R.id.message).getText().toString());
+    }
+
+    @Test
+    public void popupsWaitForEachOther() throws Exception {
+        AppCompatActivity screen = screen();
+        FrameLayout game = new FrameLayout(screen);
+        game.setBackgroundColor(Color.BLACK);
+        screen.setContentView(game);
+        View view = screen.getLayoutInflater().inflate(R.layout.achievement_popup, game).findViewById(R.id.achievementPopup);
+        AchievementPopup popup = new AchievementPopup(view);
+        popup.show("Achievement unlocked!", "Boy With a Blade · 5 points");
+        popup.show("Achievement unlocked!", "Out of the Woods · 10 points");
+        Shadows.shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(2));
+        Screenshots.save(screen, "achievement-popup");
+        assertEquals("Boy With a Blade · 5 points", view.<TextView>findViewById(R.id.popupText).getText().toString());
+        Shadows.shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(5));
+        assertEquals("Out of the Woods · 10 points", view.<TextView>findViewById(R.id.popupText).getText().toString());
+        Shadows.shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(10));
+        assertEquals(View.GONE, view.getVisibility());
+    }
+}

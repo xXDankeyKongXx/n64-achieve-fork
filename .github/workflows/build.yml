@@ -203,7 +203,7 @@ jobs:
         GH_TOKEN: ${{ github.token }}
       run: |
         VERSION="${GITHUB_REF_NAME#v}"
-        APK="N64AchieveFork-$VERSION.apk"
+        APK="Mupen64AfterscoreEdition-$VERSION.apk"
         cp "$(find dist -type f -name 'Mupen64PlusAE-release.apk' | head -n 1)" "$APK"
         gh release create "$GITHUB_REF_NAME" "$APK" --verify-tag --latest \
-          --title "N64 Achieve Fork $VERSION" --notes-file "release-notes/$VERSION.txt"
+          --title "Mupen64 Afterscore Edition $VERSION" --notes-file "release-notes/$VERSION.txt"

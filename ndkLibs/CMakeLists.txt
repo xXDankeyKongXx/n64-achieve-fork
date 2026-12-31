@@ -227,3 +227,15 @@ target_include_directories(zstd
 )
 target_compile_definitions(zstd PRIVATE ZSTD_DISABLE_ASM=1)
 target_compile_options(zstd PRIVATE -O3 -fno-omit-frame-pointer)
+
+# ==============================================================================
+# 9. rcheevos (static): only the part that checks achievements
+# ==============================================================================
+file(GLOB RCHEEVOS_SOURCES rcheevos/src/*.c rcheevos/src/rcheevos/*.c rcheevos/src/rhash/md5.c)
+add_library(rcheevos STATIC ${RCHEEVOS_SOURCES})
+target_include_directories(rcheevos
+    PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/rcheevos/include
+    PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/rcheevos/src
+)
+target_compile_definitions(rcheevos PRIVATE RC_DISABLE_LUA NDEBUG)
+target_compile_options(rcheevos PRIVATE ${NDKLIBS_COMMON_FLAGS} -fvisibility=hidden)

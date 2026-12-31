@@ -38,6 +38,7 @@
                 android:focusableInTouchMode="true"
                 android:background="@drawable/overlay_color"/>
         </LinearLayout>
+        <include layout="@layout/achievement_popup" />
     </FrameLayout>
 
     <!-- navigation drawer -->

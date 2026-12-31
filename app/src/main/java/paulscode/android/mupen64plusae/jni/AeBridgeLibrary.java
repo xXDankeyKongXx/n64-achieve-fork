@@ -38,6 +38,21 @@ public interface AeBridgeLibrary extends Library {
 
     void overrideAeVidExtFuncs();
 
+    interface AchievementCallback extends Callback {
+        void invoke(int id);
+    }
+
+    // Start checking achievements; the callback runs on the emulation thread
+    void achievementsStart(AchievementCallback unlocked);
+
+    // Returns 0, or an error code if the rule can't be read
+    int achievementsAdd(int id, String rule);
+
+    // Notify that a save state has replaced the console's memory
+    void achievementsStateLoaded();
+
+    void achievementsStop();
+
     void registerFpsCounterCallback(FpsCounterCallback fpsCounterCallback);
 
     // Load a library using dlopen

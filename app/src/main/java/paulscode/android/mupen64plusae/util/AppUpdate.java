@@ -60,7 +60,7 @@ public final class AppUpdate {
 
     /** How this app names itself to GitHub */
     public static String userAgent(String versionName, String androidRelease) {
-        return "N64AchieveFork/" + versionName.split(" ")[0] + " (Android " + androidRelease + ")";
+        return "Mupen64AfterscoreEdition/" + versionName.split(" ")[0] + " (Android " + androidRelease + ")";
     }
 
     /** Compares versions such as "v3.0.401" and "3.0.400 (beta)" */

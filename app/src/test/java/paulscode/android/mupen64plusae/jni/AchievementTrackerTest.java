@@ -1,0 +1,75 @@
+package paulscode.android.mupen64plusae.jni;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
+
+import android.app.Application;
+import android.content.Context;
+
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.robolectric.RobolectricTestRunner;
+import org.robolectric.RuntimeEnvironment;
+import org.robolectric.annotation.Config;
+
+import java.lang.reflect.Proxy;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
+/** Starting a game with achievements, getting one, and playing again */
+@RunWith(RobolectricTestRunner.class)
+@Config(sdk = 35, application = Application.class)
+public class AchievementTrackerTest {
+    private static final String OCARINA = "5BD1FE107BF8106B2AB6650ABECD54D6";
+
+    private final Context context = RuntimeEnvironment.getApplication();
+    private final List<String> messages = new ArrayList<>();
+    private final List<Integer> watched = new ArrayList<>();
+    private AeBridgeLibrary.AchievementCallback unlocked;
+
+    // Stands in for the native library, which only runs on Android
+    private final AeBridgeLibrary library = (AeBridgeLibrary) Proxy.newProxyInstance(getClass().getClassLoader(),
+            new Class<?>[] {AeBridgeLibrary.class}, (proxy, method, args) -> {
+                if (method.getName().equals("achievementsStart")) {
+                    unlocked = (AeBridgeLibrary.AchievementCallback) args[0];
+                    watched.clear();
+                }
+                if (method.getName().equals("achievementsAdd")) {
+                    watched.add((Integer) args[0]);
+                    return 0;
+                }
+                return null;
+            });
+
+    private AchievementTracker start(String md5, boolean cheats, boolean netplay) {
+        messages.clear();
+        return AchievementTracker.start(context, library, md5, cheats, netplay, (title, text) -> messages.add(title + ": " + text));
+    }
+
+    @Test
+    public void unlocksAreSavedAndNotWatchedAgain() {
+        assertNotNull(start(OCARINA, false, false));
+        assertEquals(21, watched.size());
+        unlocked.invoke(1);
+        assertEquals(Arrays.asList("Achievements: 0 of 21 unlocked",
+                "Achievement unlocked!: Boy With a Blade · 5 points"), messages);
+
+        assertNotNull(start(OCARINA.toLowerCase(), false, false));
+        assertEquals(20, watched.size());
+        assertEquals(Integer.valueOf(2), watched.get(0));
+        assertEquals("Achievements: 1 of 21 unlocked", messages.get(0));
+    }
+
+    @Test
+    public void cheatsNetplayAndOtherGamesDoNotCount() {
+        assertNull(start(OCARINA, true, false));
+        assertEquals(Arrays.asList("Achievements: Off while cheats are on"), messages);
+        assertNull(start(OCARINA, false, true));
+        assertEquals(Arrays.asList("Achievements: Off during netplay"), messages);
+        assertNull(start("00000000000000000000000000000001", false, false));
+        assertEquals(0, messages.size());
+        assertNull(unlocked);
+    }
+}

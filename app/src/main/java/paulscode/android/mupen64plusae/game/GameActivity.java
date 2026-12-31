@@ -79,6 +79,8 @@ import paulscode.android.mupen64plusae.input.provider.AxisProvider;
 import paulscode.android.mupen64plusae.input.provider.KeyProvider;
 import paulscode.android.mupen64plusae.input.provider.KeyProvider.ImeFormula;
 import paulscode.android.mupen64plusae.jni.CoreFragment;
+import paulscode.android.mupen64plusae.achievement.AchievementPopup;
+import paulscode.android.mupen64plusae.achievement.AchievementsDialog;
 import paulscode.android.mupen64plusae.jni.CoreFragment.CoreEventListener;
 import paulscode.android.mupen64plusae.netplay.NetplayFragment;
 import paulscode.android.mupen64plusae.netplay.room.NetplayClientSetupDialog;
@@ -187,6 +189,7 @@ public class GameActivity extends AppCompatActivity implements PromptConfirmList
     private boolean mDrawerOpenState = false;
 
     private static final String STATE_CORE_FRAGMENT = "STATE_CORE_FRAGMENT";
+    private AchievementPopup mAchievementPopup;
     private CoreFragment mCoreFragment = null;
 
     private static final String STATE_NETPLAY_FRAGMENT = "STATE_NETPLAY_FRAGMENT";
@@ -522,6 +525,13 @@ public class GameActivity extends AppCompatActivity implements PromptConfirmList
     }
 
     @Override
+    public void onAchievementMessage(String title, String text)
+    {
+        if (mAchievementPopup == null) mAchievementPopup = new AchievementPopup(findViewById(R.id.achievementPopup));
+        mAchievementPopup.show(title, text);
+    }
+
+    @Override
     public void onFpsChanged(int newValue)
     {
         if(mGlobalPrefs.isFpsEnabled && mFpsOverlay != null && mCoreFragment != null)
@@ -811,6 +821,8 @@ public class GameActivity extends AppCompatActivity implements PromptConfirmList
             mGameSidebar.reload();
         } else if (menuItem.getItemId() ==  R.id.menuItem_set_speed ) {
             mCoreFragment.setCustomSpeedFromPrompt();
+        } else if (menuItem.getItemId() ==  R.id.menuItem_achievements) {
+            AchievementsDialog.show(this, mRomMd5);
         } else if (menuItem.getItemId() ==  R.id.menuItem_screenshot) {
             mGameSurface.takeScreenshot(mGlobalPrefs.screenshotsDir, mRomGoodName);
         } else if (menuItem.getItemId() ==  R.id.menuItem_set_slot) {

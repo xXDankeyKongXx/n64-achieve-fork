@@ -110,6 +110,11 @@ public class CoreService extends Service implements CoreInterface.OnFpsChangedLi
          * @param newValue The new FPS value.
          */
         void onFpsChanged( int newValue );
+
+        /**
+         * Called when there is something to say about achievements
+         */
+        void onAchievementMessage( String title, String text );
     }
 
     interface LoadingDataListener
@@ -726,6 +731,7 @@ public class CoreService extends Service implements CoreInterface.OnFpsChangedLi
 
                 if (loadingSuccess) {
 
+                    boolean usingCheats = false;
                     if (mUsingNetplay) {
                         mCoreInterface.emuSetFramelimiter(true);
                         mCoreInterface.usingNetplay(true);
@@ -739,6 +745,7 @@ public class CoreService extends Service implements CoreInterface.OnFpsChangedLi
                                 ArrayList<CoreTypes.m64p_cheat_code> cheats = getCheat(cheatText, selection.getOption());
                                 if (!cheats.isEmpty()) {
                                     mCoreInterface.coreAddCheat(cheatText.name, cheats);
+                                    usingCheats = true;
                                 }
                             }
                         }
@@ -755,8 +762,17 @@ public class CoreService extends Service implements CoreInterface.OnFpsChangedLi
                             mCoreInterface.emuLoadFile(latestSave);
                         }
 
-                        // This call blocks until emulation is stopped
-                        mCoreInterface.emuStart();
+                        final AchievementTracker achievements = AchievementTracker.start(getApplicationContext(),
+                                mCoreInterface.getAeBridgeLibrary(), mRomMd5, usingCheats, mUsingNetplay, (title, text) -> {
+                                    final CoreServiceListener listener = mListener;
+                                    if (listener != null) listener.onAchievementMessage(title, text);
+                                });
+                        try {
+                            // This call blocks until emulation is stopped
+                            mCoreInterface.emuStart();
+                        } finally {
+                            if (achievements != null) achievements.stop();
+                        }
                     }
                 }
             } finally {

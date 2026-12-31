@@ -1,0 +1,174 @@
+{
+  "id": "ocarina-of-time",
+  "title": "The Legend of Zelda: Ocarina of Time",
+  "versions": [
+    {
+      "name": "USA 1.0",
+      "md5": "5BD1FE107BF8106B2AB6650ABECD54D6",
+      "save": "11A5D0",
+      "play": "1C84A0"
+    },
+    {
+      "name": "USA 1.1",
+      "md5": "721FDCC6F5F34BE55C43A807F2A16AF4",
+      "save": "11A790",
+      "play": "1C8660"
+    },
+    {
+      "name": "USA 1.2",
+      "md5": "57A9719AD547C516342E1A15D5C28C3D",
+      "save": "11AC80",
+      "play": "1C8D60"
+    }
+  ],
+  "playing": "0xX{save+1354}<3_d0xX{save+135C}=0_0xX{save+135C}=0",
+  "achievements": [
+    {
+      "id": "kokiri-sword",
+      "title": "Boy With a Blade",
+      "text": "Find the Kokiri Sword.",
+      "points": 5,
+      "rule": "{playing}_d0xM{save+9E}=0_0xM{save+9E}=1"
+    },
+    {
+      "id": "kokiri-emerald",
+      "title": "Out of the Woods",
+      "text": "Clear the Great Deku Tree and receive the Kokiri's Emerald.",
+      "points": 10,
+      "rule": "{playing}_d0xO{save+A6}=0_0xO{save+A6}=1"
+    },
+    {
+      "id": "gohma-untouched",
+      "title": "Eye to Eye",
+      "text": "Beat Queen Gohma without taking damage in the fight.",
+      "points": 15,
+      "rule": "{playing}_N:d0x {play+A6}!=17_0x {play+A6}=17.1._N:0x {play+A6}=17_0xX{play+1D3C}=0.30._0x {play+A6}=17_0xX{play+1D3C}!=0_R:0x {play+A6}!=17_R:0x {save+32}<d0x {save+32}"
+    },
+    {
+      "id": "goron-ruby",
+      "title": "Solid as a Rock",
+      "text": "Clear Dodongo's Cavern and receive the Goron's Ruby.",
+      "points": 10,
+      "rule": "{playing}_d0xP{save+A6}=0_0xP{save+A6}=1"
+    },
+    {
+      "id": "zora-sapphire",
+      "title": "Something Blue",
+      "text": "Clear Inside Jabu-Jabu's Belly and receive the Zora's Sapphire.",
+      "points": 10,
+      "rule": "{playing}_d0xQ{save+A6}=0_0xQ{save+A6}=1"
+    },
+    {
+      "id": "light-medallion",
+      "title": "Seven Years Later",
+      "text": "Wake up as an adult and receive the Light Medallion.",
+      "points": 10,
+      "rule": "{playing}_d0xR{save+A4}=0_0xR{save+A4}=1"
+    },
+    {
+      "id": "forest-medallion",
+      "title": "Ghost in the Gallery",
+      "text": "Clear the Forest Temple.",
+      "points": 20,
+      "rule": "{playing}_d0xM{save+A4}=0_0xM{save+A4}=1"
+    },
+    {
+      "id": "fire-medallion",
+      "title": "Hammer Time",
+      "text": "Clear the Fire Temple.",
+      "points": 20,
+      "rule": "{playing}_d0xN{save+A4}=0_0xN{save+A4}=1"
+    },
+    {
+      "id": "water-medallion",
+      "title": "Down the Drain",
+      "text": "Clear the Water Temple.",
+      "points": 25,
+      "rule": "{playing}_d0xO{save+A4}=0_0xO{save+A4}=1"
+    },
+    {
+      "id": "shadow-medallion",
+      "title": "Afraid of the Dark",
+      "text": "Clear the Shadow Temple.",
+      "points": 20,
+      "rule": "{playing}_d0xQ{save+A4}=0_0xQ{save+A4}=1"
+    },
+    {
+      "id": "spirit-medallion",
+      "title": "Twice in a Lifetime",
+      "text": "Clear the Spirit Temple.",
+      "points": 20,
+      "rule": "{playing}_d0xP{save+A4}=0_0xP{save+A4}=1"
+    },
+    {
+      "id": "hero-of-time",
+      "title": "Hero of Time",
+      "text": "Defeat Ganon and reach the ending.",
+      "points": 50,
+      "rule": "0xX{save+1354}<3_d0xX{save+135C}=0_0xX{save+135C}=3"
+    },
+    {
+      "id": "eponas-song",
+      "title": "Horse Whisperer",
+      "text": "Learn Epona's Song.",
+      "points": 5,
+      "rule": "{playing}_d0xR{save+A5}=0_0xR{save+A5}=1"
+    },
+    {
+      "id": "song-of-storms",
+      "title": "Stuck in Your Head",
+      "text": "Learn the Song of Storms.",
+      "points": 5,
+      "rule": "{playing}_d0xN{save+A6}=0_0xN{save+A6}=1"
+    },
+    {
+      "id": "all-songs",
+      "title": "Full Repertoire",
+      "text": "Learn all 12 ocarina songs.",
+      "points": 25,
+      "rule": "{playing}_A:d0xX{save+A4}&262080_0<262080_A:0xX{save+A4}&262080_0=262080"
+    },
+    {
+      "id": "skulltulas-10",
+      "title": "Pest Control",
+      "text": "Collect 10 Gold Skulltula tokens.",
+      "points": 10,
+      "rule": "{playing}_d0x {save+D2}<10_0x {save+D2}>=10"
+    },
+    {
+      "id": "skulltulas-50",
+      "title": "Web Browser",
+      "text": "Collect 50 Gold Skulltula tokens.",
+      "points": 25,
+      "rule": "{playing}_d0x {save+D2}<50_0x {save+D2}>=50"
+    },
+    {
+      "id": "skulltulas-100",
+      "title": "Curse Breaker",
+      "text": "Collect 100 Gold Skulltula tokens.",
+      "points": 50,
+      "rule": "{playing}_d0x {save+D2}<100_0x {save+D2}>=100"
+    },
+    {
+      "id": "mirror-shield",
+      "title": "On Reflection",
+      "text": "Get the Mirror Shield.",
+      "points": 10,
+      "rule": "{playing}_d0xS{save+9E}=0_0xS{save+9E}=1"
+    },
+    {
+      "id": "biggoron-sword",
+      "title": "Worth the Wait",
+      "text": "Get Biggoron's Sword.",
+      "points": 25,
+      "rule": "{playing}_d0xH{save+3D}=0_0xH{save+3D}=1"
+    },
+    {
+      "id": "all-hearts",
+      "title": "All Heart",
+      "text": "Have 20 full heart containers.",
+      "points": 30,
+      "rule": "{playing}_d0x {save+2C}<320_0x {save+2C}>=320"
+    }
+  ]
+}

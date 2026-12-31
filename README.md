@@ -1,18 +1,19 @@
-# N64 Achieve Fork
+# Mupen64 Afterscore Edition
 
-An N64 emulator for Android that will get its own achievement system. In development.
-The achievement system isn't there yet.
+An N64 emulator for Android with its own achievements. In development.
+The first game with achievements is The Legend of Zelda: Ocarina of Time.
 
 - Current state and next steps: [HANDOFF.md](HANDOFF.md)
 
 What it adds to M64Plus FZ:
 
+- Achievements, starting with Ocarina of Time. [How they work](docs/achievements.md).
 - Folders for your games. Hold a game to drag it into order or onto a folder.
 - Tap a game to rename it or give it your own box art.
 - Separate on-screen button layouts and controller mappings for portrait and landscape.
 - A new look, and updates from inside the app.
 
-It has no RetroAchievements support: that was taken out to make room for its own system.
+It has no RetroAchievements support; it has its own system.
 
 To publish a new version, follow
 [Publishing](docs/superpowers/specs/2026-12-30-in-app-updates-design.md).

@@ -12,6 +12,10 @@
         android:title="@string/actionStart_title"
         android:titleCondensed="@string/actionStart_summary"/>
     <item
+        android:id="@+id/menuItem_gameAchievements"
+        android:icon="@drawable/ic_trophy"
+        android:title="@string/achievements_title"/>
+    <item
         android:id="@+id/menuItem_rename"
         android:icon="@drawable/ic_rename"
         android:title="@string/look_rename"/>

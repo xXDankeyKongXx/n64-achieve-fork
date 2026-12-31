@@ -3,7 +3,7 @@
 These need a real phone and your own N64 games.
 
 ## Install
-- [ ] "N64 Achieve Fork" installs and opens. If you have N64 Achieve or M64Plus FZ, they are still there.
+- [ ] "Mupen64 Afterscore Edition" installs and opens. If you have N64 Achieve or M64Plus FZ, they are still there.
 - [ ] The app opens straight to the library.
 - [ ] Choose a games folder; games appear with box art.
 - [ ] A game runs at full speed and the touch controls feel right.
@@ -30,6 +30,14 @@ Set Display > Screen orientation to Auto, then copy a touchscreen profile and se
       Portrait. Landscape hasn't changed. Select the copy for player 1.
 - [ ] In a game, turning the phone switches the controller's buttons.
 - [ ] Hold a controller button, turn the phone, let go: it doesn't stay down.
+
+## Achievements (Ocarina of Time, USA 1.0, 1.1 or 1.2)
+- [ ] Starting the game shows "Achievements: 0 of 21 unlocked".
+- [ ] New file: getting the Kokiri Sword shows a pop-up. The list in the pause menu shows it as unlocked.
+- [ ] Exit and start again: it is still unlocked, and doesn't pop up twice.
+- [ ] Opening a file that is already further on unlocks nothing by itself.
+- [ ] Beat Queen Gohma without being hit: pop-up. After being hit: none.
+- [ ] With a cheat on, the game says achievements are off.
 
 ## Tapping a game
 - [ ] Rename: the new name shows in the library, and your saves still load.

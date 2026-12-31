@@ -7,6 +7,10 @@
         android:icon="@drawable/ic_undo"
         android:title="@string/menuItem_exit"/>
     <item
+        android:id="@+id/menuItem_achievements"
+        android:icon="@drawable/ic_trophy"
+        android:title="@string/achievements_title"/>
+    <item
         android:id="@+id/menuItem_toggle_speed"
         android:icon="@drawable/ic_clock"
         android:title="@string/menuItem_toggleSpeed"/>

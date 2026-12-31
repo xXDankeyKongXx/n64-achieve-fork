@@ -165,6 +165,9 @@ class CoreInterface
          * see mupen64plus-ae/app/src/main/jni/ae-bridge/ae_imports.cpp
          */
         public void invoke(Pointer Context, int param_type, int new_value) {
+            if (param_type == CoreTypes.m64p_core_param.M64CORE_STATE_LOADCOMPLETE.ordinal()) {
+                mAeBridgeLibrary.achievementsStateLoaded();
+            }
             synchronized(mStateCallbackLock)
             {
                 for(int i = mStateCallbackListeners.size(); i > 0; i-- )

@@ -1,5 +1,6 @@
 #include <GL/EGLLoader.h>
 #include "ae_bridge.h"
+#include "achievements.h"
 #include <EGL/egl.h>
 #include <EGL/eglext.h>
 #include <android/native_window.h>
@@ -15,6 +16,7 @@
 #include <unistd.h>
 #include <dlfcn.h>
 #include <m64p_frontend.h>
+#include <m64p_debugger.h>
 
 EGLDisplay display = EGL_NO_DISPLAY;
 EGLConfig config;
@@ -36,6 +38,7 @@ static pthread_t attachedFpsThread;
 
 m64p_dynlib_handle CoreHandle = NULL;
 ptr_CoreOverrideVidExt  CoreOverrideVidExt = NULL;
+ptr_DebugMemGetPointer  DebugMemGetPointer = NULL;
 
 void (*fpsCounterCallback)(int);
 
@@ -473,6 +476,9 @@ extern DECLSPEC m64p_error VidExtFuncGLSwapBuf()
 		}
 	}
 
+	if (!isPaused && DebugMemGetPointer != NULL)
+		achievementsFrame((const uint8_t*) DebugMemGetPointer(M64P_DBG_PTR_RDRAM));
+
 	if (FPSRecalcPeriod > 0) {
 		frameCount++;
 		if (frameCount >= FPSRecalcPeriod) {
@@ -641,6 +647,7 @@ extern "C" DECLSPEC void overrideAeVidExtFuncs(void)
 		CoreHandle = dlopen("libmupen64plus-core.so", RTLD_NOW);
 		if (CoreHandle != NULL) {
 			CoreOverrideVidExt = (ptr_CoreOverrideVidExt) dlsym(CoreHandle, "CoreOverrideVidExt");
+			DebugMemGetPointer = (ptr_DebugMemGetPointer) dlsym(CoreHandle, "DebugMemGetPointer");
 		}
 	}
 	if (CoreOverrideVidExt != NULL) {

@@ -117,6 +117,11 @@ public class CoreFragment extends Fragment implements CoreServiceListener, CoreS
          * @param newValue The new FPS value.
          */
         void onFpsChanged( int newValue );
+
+        /**
+         * Called when there is something to say about achievements
+         */
+        void onAchievementMessage( String title, String text );
     }
     
     private static final String TAG = "CoreFragment";
@@ -338,6 +343,15 @@ public class CoreFragment extends Fragment implements CoreServiceListener, CoreS
         } catch (java.lang.IllegalStateException e) {
             e.printStackTrace();
         }
+    }
+
+    @Override
+    public void onAchievementMessage(String title, String text) {
+        final Activity activity = getActivity();
+        if (activity == null) return;
+        activity.runOnUiThread(() -> {
+            if (mCoreEventListener != null) mCoreEventListener.onAchievementMessage(title, text);
+        });
     }
 
     @Override

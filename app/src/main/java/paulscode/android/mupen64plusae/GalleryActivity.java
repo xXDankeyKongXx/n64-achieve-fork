@@ -22,6 +22,7 @@ package paulscode.android.mupen64plusae;
 
 import androidx.annotation.VisibleForTesting;
 import java.io.IOException;
+import paulscode.android.mupen64plusae.achievement.AchievementsDialog;
 import paulscode.android.mupen64plusae.util.GameLooks;
 import paulscode.android.mupen64plusae.util.Pictures;
 import android.widget.FrameLayout;
@@ -1062,6 +1063,8 @@ public class GalleryActivity extends AppCompatActivity implements GameSidebarAct
             createGameShortcut(item);
         } else if (menuItem.getItemId() == R.id.menuItem_rename) {
             renameGame(item);
+        } else if (menuItem.getItemId() == R.id.menuItem_gameAchievements) {
+            AchievementsDialog.show(this, item.md5);
         } else if (menuItem.getItemId() == R.id.menuItem_boxArt) {
             changeBoxArt(item);
         } else if (menuItem.getItemId() == R.id.menuItem_moveToFolder) {
