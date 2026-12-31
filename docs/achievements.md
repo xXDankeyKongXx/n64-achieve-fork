@@ -71,6 +71,10 @@ painting of the scarecrow (16) is best left out.
 `NewTetrisRom` reads The New Tetris' numbered pictures, textures and 3D scenes. The scenes 186, 314, 374, 470, 557, 755 and 888 are the finished
 wonders, with much more around them, so choose `parts`. 1006 and 1046 have loose pieces, 1378, 1385 and 1392 the medals and 1425 the cup.
 
+`MarioKart64Rom` reads Mario Kart 64's pictures by where they are in the ROM. Some are packed (MIO0, unpacked by `GameArt.unzip`) and some of
+those hold many pictures. A racer's kart is a 64 x 64 picture with its own 192 colours and 64 more for the wheels. "cut" clears the black
+around the items and the neon signs, and halves like the piranha plant are drawn twice, once with "mirror".
+
 To see the icons, put your own games in a folder and run `TEST_ROMS=<folder> ./gradlew :app:testDebugUnitTest
 --tests '*RealRomsTest*'`. They are saved in `app/build/real-icons`; don't commit them.
 
@@ -167,6 +171,15 @@ The New Tetris' was found by comparing memory while a script played:
   computer. The last one blinks while the screen is drawn, so its rules also look at the frame before. `level` is the computer's (1 Easy to 4 Very Hard).
 - `results`+3C points to the player's name, or is 0 for a guest: +C8 are its rows and +CC its bonus lines from all games, saved when a game ends. The game
   builds wonders from all names together, and the achievements look at one name.
+
+Mario Kart 64's came from the public decompilation and were checked in the running game, with its rules running along:
+`state` is 4 in a race, 5 at the trophy ceremony and 255 in between, and `mode` is 0 for Grand Prix and 1 for Time Trials. `race` is 2 while
+Lakitu holds the lights, 3 during the race and 5 at the end. `demo` is set for the title screen's races and `replay` for replays.
+Each racer has 0xDD8 bytes from `players`: the place (from 0) at +4, laps done at +8 (-1 before the line), triggers at +C, the item at +10,
+the position at +14, effects (spins, boosts, star, Boo) at +BC and Lakitu's help at +CA. In a Time Trial the staff ghost is the third racer, there if `ghost` is 0.
+`points` has a byte for each character and `order` the characters by points, which only changes on the results screen, so during a race it is the order before it.
+`records` is the save: 0x18 bytes for each course, with 10 minutes (C0 27 09) for no record, then at +180 a byte for each class with 2 bits for each cup, 3 for gold.
+`chosen` is the first player's character, `menu` +1 the cup and +3 the race in it (0 to 3). `hud` has the time in hundredths at +8 and +70 turns 1 at the finish.
 
 How it runs: `jni/AchievementTracker` starts with a game, `ae-bridge/src/achievements.cpp` checks the rules for
 each picture shown, and `achievement/UnlockStore` saves unlocks on the device. Achievements are off with cheats or

@@ -96,6 +96,12 @@ For the rest, turn off Display > Ask before each game and set Screen orientation
 - [ ] Building a silver or gold square shows its achievement when the square forms.
 - [ ] Beating the Easy computer in Marathon shows Beginner's Block when it fills up.
 
+## Achievements (Mario Kart 64, USA)
+- [ ] The list shows 41 achievements with the game's art, and Grand Champion has a checkered frame.
+- [ ] Winning a Grand Prix race shows Checkered Start at the finish line. The title screen's races show none.
+- [ ] Winning a cup shows its achievement when the trophy ceremony starts.
+- [ ] A Time Trial on Luigi Raceway in 1'52"00 or less shows Lighter than Air.
+
 ## Library background
 - [ ] The grid rolls towards you and the stars drift. Scrolling through the games stays smooth.
 - [ ] Settings > Library > Moving background turns the movement off, and so does Android's "Remove animations".

@@ -21,7 +21,7 @@ import java.util.Map;
  */
 final class BeetleRom implements GameArt {
     private static final int MODELS = 0x55564D44, TEXTURES = 0x55565458, PICTURES = 0x55564254; // "UVMD", "UVTX" and "UVBT"
-    private static final int FORM = 0x464F524D, COMMON = 0x434F4D4D, ZIPPED = 0x475A4950, MIO0 = 0x4D494F30;
+    private static final int FORM = 0x464F524D, COMMON = 0x434F4D4D, ZIPPED = 0x475A4950;
     private static final int MODEL_SIZE = 372; // Twice as big as it's drawn, which smooths the edges
     private static final int COLOURS = 2, GREY_AND_CLEAR = 3, GREY = 4; // Formats; 0 has its colours in the pixels
     private static final int SET_TILE = 0xF5;
@@ -45,13 +45,7 @@ final class BeetleRom implements GameArt {
 
     /** @param filesAt Where the table is */
     BeetleRom(byte[] rom, int filesAt) {
-        int swap = GameArt.swap(rom);
-        byte[] ordered = rom;
-        if (swap != 0) {
-            ordered = new byte[rom.length & ~3];
-            for (int i = 0; i < ordered.length; i++) ordered[i] = rom[i ^ swap];
-        }
-        mRom = ByteBuffer.wrap(ordered);
+        mRom = GameArt.inOrder(rom);
         if (mRom.getInt(filesAt) != FORM) throw new IllegalArgumentException("No table");
         mFilesAt = filesAt + 8 + mRom.getInt(filesAt + 4) + 8;
         for (int at = filesAt + 12; at < mFilesAt - 8; at += 8 + mRom.getInt(at + 4)) mListsAt.put(mRom.getInt(at), at + 4);
@@ -64,7 +58,7 @@ final class BeetleRom implements GameArt {
         if (offset < 0 || mRom.getInt(at) != FORM) throw new IllegalArgumentException("Empty file " + number);
         int end = at + 8 + mRom.getInt(at + 4);
         for (at += 12; at < end; at += 8 + mRom.getInt(at + 4)) {
-            if (mRom.getInt(at) == ZIPPED && mRom.getInt(at + 8) == COMMON) return unzip(at + 16);
+            if (mRom.getInt(at) == ZIPPED && mRom.getInt(at + 8) == COMMON) return GameArt.unzip(mRom, at + 16);
             if (mRom.getInt(at) == COMMON) {
                 byte[] file = new byte[mRom.getInt(at + 4)];
                 ByteBuffer from = mRom.duplicate();
@@ -74,24 +68,6 @@ final class BeetleRom implements GameArt {
             }
         }
         throw new IllegalArgumentException("Nothing in file " + number);
-    }
-
-    private ByteBuffer unzip(int at) {
-        if (mRom.getInt(at) != MIO0) throw new IllegalArgumentException("Not zipped");
-        int size = mRom.getInt(at + 4), done = 0;
-        if (size <= 0 || size > 0x400000) throw new IllegalArgumentException("Bad size " + size);
-        byte[] result = new byte[size];
-        int flagsAt = at + 16, repeatsAt = at + mRom.getInt(at + 8), bytesAt = at + mRom.getInt(at + 12);
-        for (int i = 0; done < size; i++) {
-            if ((mRom.get(flagsAt + i / 8) >> 7 - i % 8 & 1) != 0) {
-                result[done++] = mRom.get(bytesAt++);
-            } else {
-                int repeat = mRom.getShort(repeatsAt) & 0xFFFF, back = (repeat & 0xFFF) + 1;
-                repeatsAt += 2;
-                for (int left = (repeat >> 12) + 3; left > 0 && done < size; left--, done++) result[done] = result[done - back];
-            }
-        }
-        return ByteBuffer.wrap(result);
     }
 
     /**

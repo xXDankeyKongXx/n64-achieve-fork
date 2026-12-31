@@ -5,6 +5,8 @@ import android.graphics.Bitmap;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import java.nio.ByteBuffer;
+
 /** Gets artwork out of the player's own copy of a game */
 interface GameArt {
     /**
@@ -25,6 +27,7 @@ interface GameArt {
             case "beetle": return new BeetleRom(rom, filesAt);
             case "magicalTetris": return new MagicalTetrisRom(rom, filesAt);
             case "newTetris": return new NewTetrisRom(rom, filesAt);
+            case "marioKart64": return new MarioKart64Rom(rom, filesAt);
             default: throw new IllegalArgumentException(reader);
         }
     }
@@ -32,6 +35,34 @@ interface GameArt {
     /** Which bytes trade places, as ROMs come in three byte orders (.z64, .v64 and .n64) */
     static int swap(byte[] rom) {
         return rom[0] == 0x37 ? 1 : rom[0] == 0x40 ? 3 : 0;
+    }
+
+    /** @param rom Of any byte order. The result has the order of the console. */
+    static ByteBuffer inOrder(byte[] rom) {
+        int swap = swap(rom);
+        if (swap == 0) return ByteBuffer.wrap(rom);
+        byte[] result = new byte[rom.length & ~3];
+        for (int i = 0; i < result.length; i++) result[i] = rom[i ^ swap];
+        return ByteBuffer.wrap(result);
+    }
+
+    /** Unpacks MIO0, which many games by Nintendo use: bytes and repeats of earlier ones */
+    static ByteBuffer unzip(ByteBuffer rom, int at) {
+        if (rom.getInt(at) != 0x4D494F30) throw new IllegalArgumentException("Not zipped");
+        int size = rom.getInt(at + 4), done = 0;
+        if (size <= 0 || size > 0x400000) throw new IllegalArgumentException("Bad size " + size);
+        byte[] result = new byte[size];
+        int flagsAt = at + 16, repeatsAt = at + rom.getInt(at + 8), bytesAt = at + rom.getInt(at + 12);
+        for (int i = 0; done < size; i++) {
+            if ((rom.get(flagsAt + i / 8) >> 7 - i % 8 & 1) != 0) {
+                result[done++] = rom.get(bytesAt++);
+            } else {
+                int repeat = rom.getShort(repeatsAt) & 0xFFFF, back = (repeat & 0xFFF) + 1;
+                repeatsAt += 2;
+                for (int left = (repeat >> 12) + 3; left > 0 && done < size; left--, done++) result[done] = result[done - back];
+            }
+        }
+        return ByteBuffer.wrap(result);
     }
 
     /** @return ARGB pixels */

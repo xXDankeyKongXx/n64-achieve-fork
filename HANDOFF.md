@@ -9,7 +9,7 @@ fork of M64Plus FZ. Work goes straight to `main`. The [README](README.md) says w
 - The owner named this app **Mupen64 Afterscore Edition**. Afterscore is the achievement service. The app ID (`org.n64achieve.fork`), save folder
   (`N64AchieveFork`) and repository keep the old name, so test installs keep their data. Decide on the ID
   before the first release: it can't change later without losing players' data.
-- Achievements work offline: 32 for Ocarina of Time (USA 1.0, 1.1, 1.2), 41 for Majora's Mask (USA), 27 for Diddy Kong Racing (all 5 versions), 34 for Bomberman 64 (USA), 43 for Super Smash Bros. (USA), 58 for Banjo-Kazooie (USA 1.0), 37 for Glover (USA), 28 for Beetle Adventure Racing! (USA), 32 for Magical Tetris Challenge (USA) and 33 for The New Tetris (USA), a list in the game menu and pause
+- Achievements work offline: 32 for Ocarina of Time (USA 1.0, 1.1, 1.2), 41 for Majora's Mask (USA), 27 for Diddy Kong Racing (all 5 versions), 34 for Bomberman 64 (USA), 43 for Super Smash Bros. (USA), 58 for Banjo-Kazooie (USA 1.0), 37 for Glover (USA), 28 for Beetle Adventure Racing! (USA), 32 for Magical Tetris Challenge (USA), 33 for The New Tetris (USA) and 41 for Mario Kart 64 (USA), a list in the game menu and pause
   menu, pop-ups, and a count on every game in the library. Icons are made on the device from the player's own game. See [docs/achievements.md](docs/achievements.md).
 - The Profile tab in the menu opens a small profile; "View full profile" opens the rest (package `player`). It is only on
   this device: name, round picture (GIFs move), 5 chosen achievements, last 5 games, full history, and a milestone badge
@@ -32,6 +32,10 @@ fork of M64Plus FZ. Work goes straight to `main`. The [README](README.md) says w
   Magical Tetris Challenge's icons and memory layout were checked in the real game: Mickey's whole story, Donald's on Expert, an Updown win, a lost
   battle, 4 lines at once, an all clear, lines and points in Endless Tetris and a win in Endless Magical Tetris. A script filled the boards. 5 lines at
   once, sent-back attacks, two players, a Continue, Minnie's and Goofy's stories and the higher totals only ran on made-up data.
+  Mario Kart 64's icons and memory layout were checked in the real game, with its rules running along: a whole cup won with 36 points, the
+  gold trophies of a class, a home win, a real rocket start, mini-turbos, coming back from 8th, the thunderbolt, the star, the ice, the castle,
+  Time Trials before and after the ghost, and the title screen's races. A script drove and held the rivals back, and some moments were set in memory.
+  Down to the Wire, Empty-Handed, 150cc and Extra trophies, and the other courses' ghosts were only checked with made-up memory.
   The New Tetris' icons and memory layout were checked in the real game, with its rules running along: silver and gold squares, 65 and 85 lines at
   once, an empty board, the ends of Sprint and Ultra, a win over the Easy computer, the Mayan wonder, quitting and the demo. A script played, chose the
   pieces and filled in line totals and times. 4 squares, the other computers and the later wonders only ran on made-up data.
