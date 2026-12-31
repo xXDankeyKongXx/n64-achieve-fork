@@ -132,7 +132,7 @@ int main()
 
 	// Newcomers and the rest
 	start();
-	const char* prizes[] = {"luigi", "ness", "captain-falcon", "jigglypuff", "mushroom-kingdom", nullptr, nullptr};
+	const char* prizes[] = {"luigi", "ness", "captain-falcon", "jigglypuff", "mushroom-kingdom", nullptr, "item-switch"};
 	for (int number = 0; number < 7; number++) { unlock(number); check("a prize", prizes[number] ? std::set<std::string>{prizes[number]} : std::set<std::string>{}); }
 
 	// Bonus stages

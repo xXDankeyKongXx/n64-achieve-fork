@@ -60,7 +60,7 @@ Set Display > Screen orientation to Auto, then copy a touchscreen profile and se
 - [ ] Opening a file that is already further on, and Battle mode, unlock nothing by themselves.
 
 ## Achievements (Super Smash Bros., USA)
-- [ ] The list shows 42 achievements with the game's art, and King of the Toy Box has a red frame with four fighters.
+- [ ] The list shows 43 achievements with the game's art, and King of the Toy Box has a red frame with Luigi, Ness, Captain Falcon and Jigglypuff.
 - [ ] Winning the first fight of 1P Game shows a pop-up on the results screen. Losing it shows none.
 - [ ] Break the Targets shows a pop-up at the tenth target, also in practice.
 - [ ] Starting with a save that is further on, Training Mode and the demos unlock nothing by themselves.

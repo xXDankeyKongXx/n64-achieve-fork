@@ -89,7 +89,7 @@ Super Smash Bros.' comes from its decompilation (`src/sc/sctypes.h`, `src/lb/lbt
   unlocks nothing.
 - `targets` and `platforms` count down from 10. `tasks` is the battle of a bonus stage and `vs` that of a VS battle.
 - `race` also needs time and stocks to be left, as running out of either goes to the results as well.
-- The Item Switch (100 VS battles) and the Sound Test have no achievement of their own.
+- The Sound Test has no achievement of its own.
 
 How it runs: `jni/AchievementTracker` starts with a game, `ae-bridge/src/achievements.cpp` checks the rules for
 each picture shown, and `achievement/UnlockStore` saves unlocks on the device. Achievements are off with cheats or
