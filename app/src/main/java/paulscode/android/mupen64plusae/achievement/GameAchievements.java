@@ -26,6 +26,9 @@ import java.util.regex.Pattern;
 /** The achievements of one game, from assets/achievements. docs/achievements.md explains the files. */
 public final class GameAchievements {
     public static final class Achievement {
+        /** The rule for unlocking every other achievement in the game */
+        static final String ALL = "all";
+
         public final String id;
         public final String title;
         public final String text;
@@ -33,7 +36,7 @@ public final class GameAchievements {
         /** How to draw it, or null. See {@link AchievementIcons}. */
         @Nullable
         final JSONObject icon;
-        /** What to look for in the console's memory, for this version of the game */
+        /** What to look for in the console's memory, for this version of the game, or {@link #ALL} */
         public final String rule;
 
         Achievement(JSONObject json, String rule) throws JSONException {
@@ -43,6 +46,11 @@ public final class GameAchievements {
             points = json.getInt("points");
             icon = json.optJSONObject("icon");
             this.rule = rule;
+        }
+
+        /** Needs every other achievement, including any added later */
+        public boolean needsAllOthers() {
+            return rule.equals(ALL);
         }
     }
 

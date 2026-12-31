@@ -14,6 +14,7 @@ import json,re,sys
 g=json.load(open('app/src/main/assets/achievements/ocarina-of-time.json')); v=g['versions'][int(sys.argv[1])]
 print(v['save'],v['play'])
 for a in g['achievements']:
+    if a['rule']=='all': continue # the app works this one out
     rule=a['rule'].replace('{playing}',g['playing'])
     print(a['id']+'\t'+re.sub(r'\{(\w+)\+(\w+)\}',lambda m:'%06x'%(int(v[m[1]],16)+int(m[2],16)),rule))
 P

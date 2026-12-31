@@ -53,13 +53,37 @@ public class AchievementTrackerTest {
         assertNotNull(start(OCARINA, false, false));
         assertEquals(31, watched.size());
         unlocked.invoke(1);
-        assertEquals(Arrays.asList("Achievements: 0 of 31 unlocked",
+        assertEquals(Arrays.asList("Achievements: 0 of 32 unlocked",
                 "Achievement unlocked!: Boy With a Blade · 5 points"), messages);
 
         assertNotNull(start(OCARINA.toLowerCase(), false, false));
         assertEquals(30, watched.size());
         assertEquals(Integer.valueOf(2), watched.get(0));
-        assertEquals("Achievements: 1 of 31 unlocked", messages.get(0));
+        assertEquals("Achievements: 1 of 32 unlocked", messages.get(0));
+    }
+
+    @Test
+    public void lastOneAlsoUnlocksTheOneForAll() {
+        start(OCARINA, false, false);
+        for (int id = 1; id <= 30; id++) unlocked.invoke(id);
+        assertEquals(31, messages.size()); // With the one at the start
+        unlocked.invoke(31);
+        assertEquals("Achievement unlocked!: All Heart · 30 points", messages.get(31));
+        assertEquals("Achievement unlocked!: Hero of Time · 100 points", messages.get(32));
+        assertEquals(33, messages.size());
+
+        start(OCARINA, false, false);
+        assertEquals(0, watched.size());
+        assertEquals(Arrays.asList("Achievements: 32 of 32 unlocked"), messages);
+
+        // As if one had been added to the game since
+        context.getSharedPreferences("achievement_unlocks", Context.MODE_PRIVATE).edit()
+                .remove("ocarina-of-time/all-bottles").commit();
+        start(OCARINA, false, false);
+        assertEquals("Achievements: 30 of 32 unlocked", messages.get(0));
+        assertEquals(1, watched.size());
+        unlocked.invoke(watched.get(0));
+        assertEquals("Achievement unlocked!: Hero of Time · 100 points", messages.get(2));
     }
 
     @Test

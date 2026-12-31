@@ -58,7 +58,7 @@ final class AchievementTracker {
         mLibrary.achievementsStart(mUnlocked);
         for (int i = 0; i < mGame.achievements.size(); i++) {
             GameAchievements.Achievement each = mGame.achievements.get(i);
-            if (mStore.isUnlocked(mGame, each)) continue;
+            if (each.needsAllOthers() || mStore.isUnlocked(mGame, each)) continue;
             int error = mLibrary.achievementsAdd(i + 1, each.rule);
             if (error != 0) Log.e("AchievementTracker", "Can't read the rule of " + each.id + ": " + error);
         }
@@ -67,6 +67,13 @@ final class AchievementTracker {
     private void onUnlocked(int id) {
         GameAchievements.Achievement achievement = mGame.achievements.get(id - 1);
         mStore.unlock(mGame, achievement, System.currentTimeMillis());
+        announce(achievement);
+        for (GameAchievements.Achievement each : mGame.achievements) {
+            if (each.needsAllOthers() && mStore.isUnlocked(mGame, each)) announce(each);
+        }
+    }
+
+    private void announce(GameAchievements.Achievement achievement) {
         mListener.onAchievementMessage(mContext.getString(R.string.achievements_unlocked),
                 mContext.getString(R.string.achievements_unlockedText, achievement.title, achievement.points),
                 AchievementIcons.load(mContext, mGame, achievement));

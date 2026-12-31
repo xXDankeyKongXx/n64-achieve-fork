@@ -254,7 +254,7 @@
     },
     {
       "id": "hero-of-time",
-      "title": "Hero of Time",
+      "title": "Hero",
       "text": "Defeat Ganon and reach the ending.",
       "points": 50,
       "rule": "0xX{save+1354}<3_d0xX{save+135C}=0_0xX{save+135C}=3",
@@ -511,6 +511,27 @@
           ["heart", 4, 2, 48, 48],
           ["digit-2", 36, 38, 11, 22],
           ["digit-0", 47, 38, 11, 22]
+        ]
+      }
+    },
+    {
+      "id": "all-achievements",
+      "title": "Hero of Time",
+      "text": "Unlock all the other achievements in this game.",
+      "points": 100,
+      "rule": "all",
+      "icon": {
+        "back": ["#FFE08A", "#7A1F6E"],
+        "layers": [
+          ["light-medallion", 22, 3, 20, 20],
+          ["forest-medallion", 40, 13, 20, 20],
+          ["fire-medallion", 40, 33, 20, 20],
+          ["water-medallion", 22, 42, 20, 20],
+          ["spirit-medallion", 4, 33, 20, 20],
+          ["shadow-medallion", 4, 13, 20, 20],
+          ["emerald", 25, 21, 14, 14],
+          ["ruby", 18, 31, 14, 14],
+          ["sapphire", 32, 31, 14, 14]
         ]
       }
     }

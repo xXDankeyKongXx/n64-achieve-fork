@@ -17,7 +17,16 @@ public final class UnlockStore {
 
     /** @return When it was unlocked, or 0 */
     public long unlockedAt(GameAchievements game, GameAchievements.Achievement achievement) {
-        return mUnlocks.getLong(key(game, achievement), 0);
+        if (!achievement.needsAllOthers()) return mUnlocks.getLong(key(game, achievement), 0);
+        // Not saved but worked out, so it follows the list when achievements are added
+        long last = 0;
+        for (GameAchievements.Achievement each : game.achievements) {
+            if (each.needsAllOthers()) continue;
+            long time = unlockedAt(game, each);
+            if (time == 0) return 0;
+            last = Math.max(last, time);
+        }
+        return last;
     }
 
     public boolean isUnlocked(GameAchievements game, GameAchievements.Achievement achievement) {
