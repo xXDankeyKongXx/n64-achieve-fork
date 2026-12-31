@@ -34,8 +34,13 @@ import java.io.FileOutputStream;
 import java.nio.ByteBuffer;
 import java.nio.file.Files;
 import java.time.Duration;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
 import java.util.Iterator;
+import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.TreeMap;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
@@ -54,6 +59,7 @@ import paulscode.android.mupen64plusae.Screenshots;
 public class AchievementIconsTest {
     private static final String[] OCARINA = {"5BD1FE107BF8106B2AB6650ABECD54D6",
             "721FDCC6F5F34BE55C43A807F2A16AF4", "57A9719AD547C516342E1A15D5C28C3D"};
+    private static final String MAJORA = "2A0A8ACB61538235BC1094D297FB6556";
 
     private final Context context = RuntimeEnvironment.getApplication();
 
@@ -124,11 +130,29 @@ public class AchievementIconsTest {
         return out.toByteArray();
     }
 
+    /** Majora's Mask's icons: parts of 4 KB compressed one by one, after a list of where each ends */
+    private static byte[] archive(byte[] in) {
+        int count = in.length / 0x1000;
+        ByteBuffer list = ByteBuffer.allocate((count + 1) * 4).putInt((count + 1) * 4);
+        ByteArrayOutputStream parts = new ByteArrayOutputStream();
+        for (int i = 0; i < count; i++) {
+            parts.writeBytes(yaz0(Arrays.copyOfRange(in, i * 0x1000, (i + 1) * 0x1000)));
+            while (parts.size() % 16 != 0) parts.write(0);
+            list.putInt(parts.size());
+        }
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        out.writeBytes(list.array());
+        out.writeBytes(parts.toByteArray());
+        return out.toByteArray();
+    }
+
     private static byte[] rom(GameAchievements game) throws Exception {
+        Set<Integer> archives = new HashSet<>();
         Map<Integer, byte[]> files = new TreeMap<>();
         for (Iterator<String> names = game.art.keys(); names.hasNext(); ) {
             String name = names.next();
             JSONObject place = game.art.getJSONObject(name);
+            if (place.optBoolean("archive")) archives.add(place.getInt("file"));
             byte[] file = files.computeIfAbsent(place.getInt("file"), number -> new byte[0x90000]);
             write(file, Integer.parseInt(place.getString("at"), 16), place.getString("format"),
                     standIn(name, place.getInt("width"), place.getInt("height")));
@@ -138,8 +162,9 @@ public class AchievementIconsTest {
         int inMemory = 0x1000000;
         int at = 0x20000;
         for (Map.Entry<Integer, byte[]> file : files.entrySet()) {
-            boolean compressed = file.getKey() > 9;
-            byte[] data = compressed ? yaz0(file.getValue()) : file.getValue();
+            boolean archive = archives.contains(file.getKey());
+            boolean compressed = file.getKey() > 9 && !archive;
+            byte[] data = archive ? archive(file.getValue()) : compressed ? yaz0(file.getValue()) : file.getValue();
             int entry = game.filesAt + file.getKey() * 16;
             rom.putInt(entry, inMemory).putInt(entry + 4, inMemory + file.getValue().length)
                     .putInt(entry + 8, at).putInt(entry + 12, compressed ? at + data.length : 0);
@@ -177,11 +202,14 @@ public class AchievementIconsTest {
     @Test
     public void everyPictureIsReadInEveryVersionAndByteOrder() throws Exception {
         int[] swaps = {0, 1, 3};
-        for (int i = 0; i < OCARINA.length; i++) {
-            GameAchievements game = GameAchievements.find(context, OCARINA[i]);
+        List<String> versions = new ArrayList<>(Arrays.asList(OCARINA));
+        versions.add(MAJORA);
+        for (String version : versions) {
+            GameAchievements game = GameAchievements.find(context, version);
             byte[] original = rom(game);
             for (int swap : swaps) {
                 ZeldaRom rom = new ZeldaRom(reorder(original, swap), game.filesAt);
+                Map<Integer, byte[]> files = new TreeMap<>();
                 for (Iterator<String> names = game.art.keys(); names.hasNext(); ) {
                     String name = names.next();
                     JSONObject place = game.art.getJSONObject(name);
@@ -189,7 +217,8 @@ public class AchievementIconsTest {
                     int width = place.getInt("width");
                     int height = place.getInt("height");
                     String format = place.getString("format");
-                    int[] pixels = GameArt.pixels(rom.file(place.getInt("file")), at, format, width, height);
+                    int[] pixels = GameArt.pixels(files.computeIfAbsent(place.getInt("file"),
+                            number -> place.optBoolean("archive") ? rom.archive(number) : rom.file(number)), at, format, width, height);
                     int[] expected = standIn(name, width, height);
                     if (format.equals("rgba32")) assertArrayEquals(name, expected, pixels);
                     else for (int p = 0; p < pixels.length; p++) assertEquals(name, expected[p] >>> 24, pixels[p] >>> 24, format.equals("rgba16") ? 128 : 17);
@@ -198,13 +227,8 @@ public class AchievementIconsTest {
         }
     }
 
-    @Test
-    public void listShowsIcons() throws Exception {
-        GameAchievements game = GameAchievements.find(context, OCARINA[0]);
-        String rom = save("game.v64", reorder(rom(game), 1));
-        assertNull(AchievementIcons.load(context, game, game.achievements.get(0)));
-        prepare(game, rom, null);
-
+    /** Every icon of a game, in one picture */
+    private void sheet(GameAchievements game, String name) throws Exception {
         Bitmap sheet = Bitmap.createBitmap(7 * 200, (game.achievements.size() + 6) / 7 * 200, Bitmap.Config.ARGB_8888);
         Canvas canvas = new Canvas(sheet);
         canvas.drawColor(0xFF1A1033);
@@ -214,9 +238,26 @@ public class AchievementIconsTest {
             canvas.drawBitmap(icon, i % 7 * 200 + 4, i / 7 * 200 + 4, null);
         }
         new File("build/screenshots").mkdirs();
-        try (FileOutputStream out = new FileOutputStream("build/screenshots/achievement-icons.png")) {
+        try (FileOutputStream out = new FileOutputStream("build/screenshots/" + name + ".png")) {
             sheet.compress(Bitmap.CompressFormat.PNG, 100, out);
         }
+    }
+
+    @Test
+    public void majorasMaskIconsAreMade() throws Exception {
+        GameAchievements game = GameAchievements.find(context, MAJORA);
+        prepare(game, save("majora.z64", rom(game)), null);
+        sheet(game, "achievement-icons-majoras-mask");
+    }
+
+    @Test
+    public void listShowsIcons() throws Exception {
+        GameAchievements game = GameAchievements.find(context, OCARINA[0]);
+        String rom = save("game.v64", reorder(rom(game), 1));
+        assertNull(AchievementIcons.load(context, game, game.achievements.get(0)));
+        prepare(game, rom, null);
+
+        sheet(game, "achievement-icons");
 
         new UnlockStore(context).unlock(game, game.achievements.get(0), 1_798_700_000_000L);
         org.robolectric.android.controller.ActivityController<AchievementsTest.EmptyActivity> controller =

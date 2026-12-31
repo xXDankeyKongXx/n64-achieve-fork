@@ -34,7 +34,7 @@ If that fails, trophies show instead.
   It is made of a `picture` from `art` that repeats every `repeat` units, or two `colours`, and has `edges` and its
   own `layers`, which may stick out.
 
-`ZeldaRom` reads Ocarina of Time. Majora's Mask uses the same kind of file list. Ocarina's positions come from the decompilation's `assets/xml` and
+`ZeldaRom` reads Ocarina of Time and Majora's Mask. Positions come from each decompilation's `assets/xml` and
 `baseroms/*/segments.csv` (a file's number is its line there, counting `makerom` as 0).
 
 `DiddyKongRacingRom` also draws 3D models, such as the bosses. It finds art by its SHA-1, listed in the
@@ -51,6 +51,11 @@ has its own file there; add new achievements to it. It can't prove the addresses
 
 Ocarina of Time's layout comes from the [decompilation](https://github.com/zeldaret/oot) (`include/save.h`,
 `play_state.h`) and the [CloudModding wiki](https://wiki.cloudmodding.com/oot/Save_Format).
+
+Majora's Mask's comes from its [decompilation](https://github.com/zeldaret/mm) too (`include/z64save.h`). Only the USA version is
+covered: the decompilation has no addresses for Europe. What the game takes back every three days (temples, spiders,
+fairies) still counts once it was reached. The Fierce Deity's Mask and the three transformation masks aren't needed for the 20
+masks. `majora` is going straight from Majora's room to Termina Field, which only the ending does.
 
 Diddy Kong Racing's comes from its decompilation too (`include/structs.h`, `Settings`; addresses in `ver/symbols`).
 The game gives trophies in a menu, so those rules use `{ranking}`. Its own "free balloon" cheat code counts towards

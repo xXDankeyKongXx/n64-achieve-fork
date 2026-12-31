@@ -40,6 +40,11 @@ Set Display > Screen orientation to Auto, then copy a touchscreen profile and se
 - [ ] Beat Queen Gohma without being hit: pop-up. After being hit: none.
 - [ ] With a cheat on, the game says achievements are off.
 
+## Achievements (Majora's Mask, USA)
+- [ ] The list shows 41 achievements with the game's art, and Hero of Termina has an orange and purple frame with the four remains.
+- [ ] Getting the Ocarina of Time back shows a pop-up, then the Song of Healing, then the first return to the First Day.
+- [ ] Opening a file that is already further on, and the Song of Time, unlock nothing else by themselves.
+
 ## Achievements (Diddy Kong Racing)
 - [ ] Hero of Time (gold with medallions) and Island Legend (racing flag with balloons) have special frames.
 - [ ] The list shows 27 achievements with icons, including the bosses.

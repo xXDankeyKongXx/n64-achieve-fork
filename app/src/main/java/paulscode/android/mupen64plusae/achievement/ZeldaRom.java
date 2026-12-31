@@ -5,12 +5,14 @@ import android.graphics.Bitmap;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import java.io.ByteArrayOutputStream;
 import java.util.HashMap;
 import java.util.Map;
 
 /**
  * Reads pictures from the player's own copy of a Nintendo 64 Zelda game. Art is the number of the "file", where the
- * picture is "at" in it (hexadecimal), and its "format", "width" and "height".
+ * picture is "at" in it (hexadecimal), and its "format", "width" and "height". Majora's Mask also has "archive" files,
+ * whose parts are compressed one by one: "at" counts as if the parts were unpacked and put after each other.
  */
 final class ZeldaRom implements GameArt {
     private static final int YAZ0 = 0x59617A30;
@@ -47,8 +49,33 @@ final class ZeldaRom implements GameArt {
             for (int i = 0; i < size; i++) file[i] = (byte) rom8(start + i);
             return file;
         }
-        if (rom32(start) != YAZ0) throw new IllegalArgumentException("File " + number + " is not Yaz0");
-        size = Math.min(size, rom32(start + 4));
+        byte[] unpacked = unpack(start);
+        System.arraycopy(unpacked, 0, file, 0, Math.min(size, unpacked.length));
+        return file;
+    }
+
+    /** @throws RuntimeException if this isn't the expected game */
+    byte[] archive(int number) {
+        int entry = mFilesAt + number * 16;
+        int start = rom32(entry + 8);
+        if (rom32(entry + 4) <= rom32(entry) || start < 0) throw new IllegalArgumentException("No file " + number);
+        // It starts with where the parts start, then where each part ends, counted from there
+        int parts = rom32(start);
+        if (rom32(entry + 12) != 0 || parts <= 0 || parts > 0x10000 || parts % 4 != 0)
+            throw new IllegalArgumentException("File " + number + " is not an archive");
+        ByteArrayOutputStream all = new ByteArrayOutputStream();
+        for (int i = 0; i < parts / 4 - 1; i++) {
+            byte[] part = unpack(start + parts + (i == 0 ? 0 : rom32(start + i * 4)));
+            all.write(part, 0, part.length);
+        }
+        return all.toByteArray();
+    }
+
+    /** Undoes Nintendo's compression */
+    private byte[] unpack(int start) {
+        int size = rom32(start + 4);
+        if (rom32(start) != YAZ0 || size <= 0 || size > 0x400000) throw new IllegalArgumentException("Not Yaz0");
+        byte[] file = new byte[size];
         int in = start + 16;
         int out = 0;
         while (out < size) {
@@ -72,7 +99,7 @@ final class ZeldaRom implements GameArt {
     @Override
     public Bitmap get(JSONObject place) throws JSONException {
         int file = place.getInt("file");
-        if (!mFiles.containsKey(file)) mFiles.put(file, file(file));
+        if (!mFiles.containsKey(file)) mFiles.put(file, place.optBoolean("archive") ? archive(file) : file(file));
         int width = place.getInt("width");
         int height = place.getInt("height");
         int[] pixels = GameArt.pixels(mFiles.get(file), Integer.parseInt(place.getString("at"), 16),
