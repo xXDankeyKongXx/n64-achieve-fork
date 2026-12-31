@@ -17,6 +17,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -55,7 +56,7 @@ public final class GameAchievements {
     }
 
     private static final String FOLDER = "achievements";
-    private static final Pattern ADDRESS = Pattern.compile("\\{(save|play)\\+([0-9A-F]+)\\}");
+    private static final Pattern ADDRESS = Pattern.compile("\\{(\\w+)(?:\\+([0-9A-F]+))?\\}");
 
     /** By MD5, once read */
     private static Map<String, GameAchievements> sGames;
@@ -66,6 +67,8 @@ public final class GameAchievements {
     /** Where the game keeps its pictures, or null */
     @Nullable
     final JSONObject art;
+    /** Which {@link GameArt} reads them */
+    final String reader;
     /** Where this version keeps its list of files */
     final int filesAt;
 
@@ -73,12 +76,18 @@ public final class GameAchievements {
         id = json.getString("id");
         title = json.getString("title");
         art = json.optJSONObject("art");
+        reader = json.optString("reader");
         filesAt = Integer.parseInt(version.optString("files", "0"), 16);
         List<Achievement> list = new ArrayList<>();
+        JSONObject shared = json.getJSONObject("shared");
         JSONArray all = json.getJSONArray("achievements");
         for (int i = 0; i < all.length(); i++) {
             JSONObject each = all.getJSONObject(i);
-            String rule = each.getString("rule").replace("{playing}", json.getString("playing"));
+            String rule = each.getString("rule");
+            for (Iterator<String> names = shared.keys(); names.hasNext(); ) {
+                String name = names.next();
+                rule = rule.replace("{" + name + "}", shared.getString(name));
+            }
             list.add(new Achievement(each, withAddresses(rule, version)));
         }
         achievements = Collections.unmodifiableList(list);
@@ -88,7 +97,8 @@ public final class GameAchievements {
         Matcher matcher = ADDRESS.matcher(rule);
         StringBuffer result = new StringBuffer();
         while (matcher.find()) {
-            int address = Integer.parseInt(version.getString(matcher.group(1)), 16) + Integer.parseInt(matcher.group(2), 16);
+            int address = Integer.parseInt(version.getString(matcher.group(1)), 16);
+            if (matcher.group(2) != null) address += Integer.parseInt(matcher.group(2), 16);
             matcher.appendReplacement(result, Integer.toHexString(address));
         }
         return matcher.appendTail(result).toString();

@@ -40,6 +40,13 @@ Set Display > Screen orientation to Auto, then copy a touchscreen profile and se
 - [ ] Beat Queen Gohma without being hit: pop-up. After being hit: none.
 - [ ] With a cheat on, the game says achievements are off.
 
+## Achievements (Diddy Kong Racing)
+- [ ] The list shows 27 achievements with icons, including the bosses.
+- [ ] Adventure: getting the first Golden Balloon shows a pop-up.
+- [ ] Beating Tricky shows a pop-up.
+- [ ] Winning a trophy race shows a pop-up for gold only.
+- [ ] Opening a file that is already further on, and Tracks mode, unlock nothing by themselves.
+
 ## Tapping a game
 - [ ] Rename: the new name shows in the library, and your saves still load.
 - [ ] Rename > "Original name" brings the old name back.

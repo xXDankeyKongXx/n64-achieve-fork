@@ -9,17 +9,19 @@ fork of M64Plus FZ. Work goes straight to `main`. The [README](README.md) says w
 - The owner named this app **Mupen64 Afterscore Edition**. Afterscore is the achievement service. The app ID (`org.n64achieve.fork`), save folder
   (`N64AchieveFork`) and repository keep the old name, so test installs keep their data. Decide on the ID
   before the first release: it can't change later without losing players' data.
-- Achievements work offline: 32 for Ocarina of Time (USA 1.0, 1.1, 1.2), a list in the game menu and pause
-  menu, pop-ups, and a count on every game in the library. Icons are made on the device from the player's own game; only tested with a made-up ROM
-  so far. See [docs/achievements.md](docs/achievements.md).
-- The owner plays on a phone, and Ocarina of Time's first achievement was detected there. In an Android emulator,
+- Achievements work offline: 32 for Ocarina of Time (USA 1.0, 1.1, 1.2) and 27 for Diddy Kong Racing (all 5 versions), a list in the game menu and pause
+  menu, pop-ups, and a count on every game in the library. Icons are made on the device from the player's own game. See [docs/achievements.md](docs/achievements.md).
+- The owner plays on a phone. Ocarina of Time's first achievement was detected there and its icons work.
+  Diddy Kong Racing's icons and addresses were checked with the real USA 1.0 game on a computer; no achievement
+  has been earned in it yet. In an Android emulator,
   the core's test ROM ran with test achievements, upright, sideways and turned in between. The GitHub build has never run.
 
 ## Next
 
 The owner's plan, in this order:
 
-1. More N64 games' achievements, once Ocarina of Time works on a phone.
+1. More N64 games' achievements. Smash Racers, the owner's Diddy Kong Racing mod (private repository
+   `dkr-smash-racers`), would need its own set, and a new version entry for every build.
 2. Online accounts, so unlocks are saved to a profile, then friends. The owner writes the achievements; the
    service is free. Supabase was suggested for hosting; nothing is set up.
 3. Afterscore as a hub: one library for all consoles that opens a game in the right emulator app, or shows

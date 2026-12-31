@@ -1,18 +1,30 @@
 package paulscode.android.mupen64plusae.achievement;
 
-/** Reads pictures from the player's own copy of a Nintendo 64 Zelda game */
-final class ZeldaRom {
+import android.graphics.Bitmap;
+
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.util.HashMap;
+import java.util.Map;
+
+/**
+ * Reads pictures from the player's own copy of a Nintendo 64 Zelda game. Art is the number of the "file", where the
+ * picture is "at" in it (hexadecimal), and its "format", "width" and "height".
+ */
+final class ZeldaRom implements GameArt {
     private static final int YAZ0 = 0x59617A30;
 
     private final byte[] mRom;
     private final int mFilesAt;
     private final int mSwap; // Which bytes trade places, as ROMs come in three byte orders
+    private final Map<Integer, byte[]> mFiles = new HashMap<>();
 
     /** @param filesAt Where the list of files is: 16 bytes each, with its place in memory and in the ROM */
     ZeldaRom(byte[] rom, int filesAt) {
         mRom = rom;
         mFilesAt = filesAt;
-        mSwap = rom[0] == 0x37 ? 1 : rom[0] == 0x40 ? 3 : 0;
+        mSwap = GameArt.swap(rom);
     }
 
     private int rom8(int at) {
@@ -57,36 +69,14 @@ final class ZeldaRom {
         return file;
     }
 
-    /** @return ARGB pixels */
-    static int[] picture(byte[] file, int at, String format, int width, int height) {
-        int[] pixels = new int[width * height];
-        for (int i = 0; i < pixels.length; i++) {
-            int grey;
-            switch (format) {
-                case "rgba32":
-                    int p = at + i * 4;
-                    pixels[i] = (file[p + 3] & 0xFF) << 24 | (file[p] & 0xFF) << 16 | (file[p + 1] & 0xFF) << 8 | file[p + 2] & 0xFF;
-                    break;
-                case "rgba16":
-                    int c = (file[at + i * 2] & 0xFF) << 8 | file[at + i * 2 + 1] & 0xFF;
-                    pixels[i] = ((c & 1) != 0 ? 0xFF000000 : 0) | (c >> 11) * 255 / 31 << 16
-                            | (c >> 6 & 31) * 255 / 31 << 8 | (c >> 1 & 31) * 255 / 31;
-                    break;
-                case "ia8": // 4 bits of brightness, 4 bits of opacity
-                    grey = (file[at + i] >> 4 & 15) * 17;
-                    pixels[i] = (file[at + i] & 15) * 17 << 24 | grey * 0x010101;
-                    break;
-                case "i8": // Brightness is also opacity
-                    pixels[i] = (file[at + i] & 0xFF) << 24 | 0xFFFFFF;
-                    break;
-                case "i4":
-                    grey = (file[at + i / 2] >> (i % 2 == 0 ? 4 : 0) & 15) * 17;
-                    pixels[i] = grey << 24 | 0xFFFFFF;
-                    break;
-                default:
-                    throw new IllegalArgumentException(format);
-            }
-        }
-        return pixels;
+    @Override
+    public Bitmap get(JSONObject place) throws JSONException {
+        int file = place.getInt("file");
+        if (!mFiles.containsKey(file)) mFiles.put(file, file(file));
+        int width = place.getInt("width");
+        int height = place.getInt("height");
+        int[] pixels = GameArt.pixels(mFiles.get(file), Integer.parseInt(place.getString("at"), 16),
+                place.getString("format"), width, height);
+        return Bitmap.createBitmap(pixels, width, height, Bitmap.Config.ARGB_8888);
     }
 }

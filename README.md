@@ -1,13 +1,13 @@
 # Mupen64 Afterscore Edition
 
 An N64 emulator for Android with its own achievements. In development.
-The first game with achievements is The Legend of Zelda: Ocarina of Time.
+Games with achievements: The Legend of Zelda: Ocarina of Time and Diddy Kong Racing.
 
 - Current state and next steps: [HANDOFF.md](HANDOFF.md)
 
 What it adds to M64Plus FZ:
 
-- Achievements, starting with Ocarina of Time. [How they work](docs/achievements.md).
+- Achievements. [How they work](docs/achievements.md).
 - Folders for your games. Hold a game to drag it into order or onto a folder.
 - Tap a game to rename it or give it your own box art.
 - Separate on-screen button layouts and controller mappings for portrait and landscape.

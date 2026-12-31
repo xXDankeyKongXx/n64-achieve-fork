@@ -109,7 +109,7 @@ public final class AchievementsDialog {
             if (picture != null) icon.setImageBitmap(picture);
             else icon.setImageResource(R.drawable.ic_trophy_pink);
             icon.setColorFilter(time != 0 ? null : LOCKED);
-            icon.setAlpha(time != 0 ? 1f : 0.45f);
+            icon.setAlpha(time != 0 ? 1f : 0.7f);
             return view;
         }
     }

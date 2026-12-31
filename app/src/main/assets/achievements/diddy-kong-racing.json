@@ -1,0 +1,474 @@
+{
+  "id": "diddy-kong-racing",
+  "title": "Diddy Kong Racing",
+  "versions": [
+    {
+      "name": "USA 1.0",
+      "md5": "4F0E07F0EEAC7E5D7CE3A75461888D03",
+      "mode": "1234EC",
+      "menu": "DF470",
+      "tracks": "DF4B8",
+      "codes": "DFD98",
+      "settings": "123510",
+      "files": "ECB60"
+    },
+    {
+      "name": "USA 1.1",
+      "md5": "B31F8CCA50F31ACC9B999ED5B779D6ED",
+      "mode": "123A6C",
+      "menu": "DF9F0",
+      "tracks": "DFA38",
+      "codes": "E0318",
+      "settings": "123A90",
+      "files": "ED0E0"
+    },
+    {
+      "name": "Europe 1.0",
+      "md5": "0F0B7B78B345FBF2581D834CB4A81245",
+      "mode": "12357C",
+      "menu": "DF500",
+      "tracks": "DF548",
+      "codes": "DFE28",
+      "settings": "1235A0",
+      "files": "ECBF0"
+    },
+    {
+      "name": "Europe 1.1",
+      "md5": "6B2BAFE540E0AF052A78E85B992BE999",
+      "mode": "123AFC",
+      "menu": "DFA80",
+      "tracks": "DFAC8",
+      "codes": "E03A8",
+      "settings": "123B20",
+      "files": "ED170"
+    },
+    {
+      "name": "Japan",
+      "md5": "10747662A55241B9234CD114C940504F",
+      "mode": "124F5C",
+      "menu": "E0E20",
+      "tracks": "E0E68",
+      "codes": "E17F8",
+      "settings": "124F80",
+      "files": "EE5D0"
+    }
+  ],
+  "shared": {
+    "playing": "0xX{mode}=0_d0xX{mode}=0_0xX{tracks}=0",
+    "ranking": "0xX{mode}=1_d0xX{menu}=21_0xX{tracks}=0",
+    "file": "I:0xX{settings}&536870911"
+  },
+  "reader": "diddy-kong-racing",
+  "art": {
+    "dino-domain": {"pictures": ["e03def82dcb789350da6570c444b540630ba46b5", "67b683da99f4443f1b6a35fc8b5695257a4ec97f"]},
+    "sherbet-island": {"pictures": ["0270d7e11137bf62d6f24736ffd7a5bb0429b81b", "78bf134e71f3a5070e5ae6de892428dc15558ade"]},
+    "snowflake-mountain": {"pictures": ["6bdd88ca950559136d716eea10cb1cd3d13df327", "a6526aaf53ad1f12108edec56aeab14aabfadeca"]},
+    "dragon-forest": {"pictures": ["8d57f13ab3e3f99ef6f8e9d5f1d03d2eba2bc754", "c070601ed46a3347a22ac752dafb6a640abdb332"]},
+    "future-fun-land": {"pictures": ["d9e2fb14562ba9e7b32d3e2d410e560f3f641bed", "9add2f3c56545721099171c5c0d68236be98087d"]},
+    "balloon": {"pictures": ["92fcaaf601b047a32d6b247ca398c60a7bae4045", "ad732c2995195f6f2716fa1d5dd68f09752b6d7c", "432fcf61edc8de07c04f06503ec19580c225f9da"]},
+    "coin": {"pictures": ["bf9df0ba694777c240e0802bbe141e5f2f59befd"]},
+    "taj": {"model": "bc308a5852f9b5ee0525dd7f50115e98170cf499", "turn": 210, "tilt": 6, "zoom": 1.6, "x": 0.5, "y": 0.7},
+    "car": {"model": "633c8db2ef62d9ea124e8eb61b764819cff5bcb2", "turn": 215, "tilt": 14},
+    "hovercraft": {"model": "d61b2a3792849003827ef1308e1e80f9d8dcab68", "turn": 215, "tilt": 14},
+    "plane": {"model": "8a660f61bc0170c6856202ff2d4b6f3e944ab069", "turn": 215, "tilt": 14},
+    "tricky": {"model": "614f30707105e972e351352b1501617f6580fa0c", "turn": 215, "tilt": 8},
+    "bubbler": {"model": "fdc20532bece0700925aa331f364578bf6753fb9", "turn": 205, "tilt": 4},
+    "bluey": {"model": "4ec967c5a2ed917c82a4988d46a9425f1f7c7b3b", "turn": 215, "tilt": 4},
+    "smokey": {"model": "46c80db2ef4c118f86c138225e02733b243724a9", "turn": 205, "tilt": 4, "zoom": 1.2, "x": 0.52, "y": 0.6},
+    "wizpig": {"model": "55f8dd256fd45086bee4ec8ad26d57dd56bfd5ad", "turn": 205, "tilt": 4, "zoom": 2, "x": 0.5, "y": 0.77},
+    "wizpig-rocket": {"model": "3a9b9bc07e04d3cc25dca99156786849d9279b0e", "turn": 205, "tilt": 4},
+    "wizpig-amulet": {"pictures": ["21ba0553e7cd59e9e351aa4aa6fe9d65c4e7b42e", "bd4f2a86d27ba3cb8f714b8d1b4d712cb7006eb1"]},
+    "tt-amulet": {"pictures": ["ce4c3e620fe3b6cf05aae7d7d69b8b97f6491150", "57a39d333000aaff3e77c5ffd19f035d4b76f540"]},
+    "key": {"model": "a53198ffe5f665267e98590a6416540082b5b52d", "turn": 200, "tilt": 0},
+    "trophy": {"model": "dbbc456209366af22c1abddb04f74abe505ec80e", "turn": 205, "tilt": 4},
+    "drumstick": {"pictures": ["2b7580244c6a58a7649cbdf7520bb1af70fbab84"]},
+    "tt": {"model": "bb189df8bff8e23a9d6df0e5995f73b964fef07f", "turn": 195, "tilt": 2, "zoom": 1.35, "x": 0.5, "y": 0.6},
+    "frog": {"model": "9ab02af0a15d9e3258df128f65fd477aa6c7f9c8", "turn": 215, "tilt": 6},
+    "first": {"pictures": ["2dc7312d3c52cb95bbdb909915d7c8dbee94c3ff", "847df1c1251cdeb302f437ae0f6851a37a78950f"]},
+    "number-4": {"pictures": ["5dee80804f87d89adf4c93520e935ea6da3488f1"]},
+    "number-7": {"pictures": ["5ec0312e0293defbc1682b60b97de8694e4a9ea0"]},
+    "diddy": {"model": "ca590dcd56f459d6fee72d6fbedbba5429b4b095", "turn": 205, "tilt": 4, "zoom": 1.7, "x": 0.5, "y": 0.73}
+  },
+  "achievements": [
+    {
+      "id": "golden-balloon",
+      "title": "Up and Away",
+      "text": "Get your first Golden Balloon.",
+      "points": 5,
+      "rule": "{playing}_{file}_I:0xX0000&536870911_d0x 0002=0_{file}_I:0xX0000&536870911_0x 0002>0",
+      "icon": {
+        "back": ["#6FC3FF", "#2356B8"],
+        "layers": [
+          ["balloon", 10, 5, 44, 54]
+        ]
+      }
+    },
+    {
+      "id": "taj-car",
+      "title": "Your Wish, My Car",
+      "text": "Win Taj's car challenge.",
+      "points": 5,
+      "rule": "{playing}_{file}_d0xP0016=0_{file}_0xP0016=1",
+      "icon": {
+        "back": ["#FF9ACB", "#7A2C8C"],
+        "layers": [
+          ["taj", -6, 2, 62, 62],
+          ["car", 20, 24, 42, 42]
+        ]
+      }
+    },
+    {
+      "id": "taj-hovercraft",
+      "title": "Riding on Air",
+      "text": "Win Taj's hovercraft challenge.",
+      "points": 5,
+      "rule": "{playing}_{file}_d0xQ0016=0_{file}_0xQ0016=1",
+      "icon": {
+        "back": ["#7FE0D8", "#1F5C8C"],
+        "layers": [
+          ["taj", -6, 2, 62, 62],
+          ["hovercraft", 20, 24, 42, 42]
+        ]
+      }
+    },
+    {
+      "id": "taj-plane",
+      "title": "Magic Carpet Not Included",
+      "text": "Win Taj's plane challenge.",
+      "points": 10,
+      "rule": "{playing}_{file}_d0xR0016=0_{file}_0xR0016=1",
+      "icon": {
+        "back": ["#FFC46B", "#A3392F"],
+        "layers": [
+          ["taj", -6, 2, 62, 62],
+          ["plane", 20, 24, 42, 42]
+        ]
+      }
+    },
+    {
+      "id": "silver-coins",
+      "title": "Loose Change",
+      "text": "Win your first Silver Coin Challenge.",
+      "points": 10,
+      "rule": "{playing}_{file}_I:0xX0004&536870911_O:d0xO000c<0xO000c_{file}_I:0xX0004&536870911_O:d0xO0010<0xO0010_{file}_I:0xX0004&536870911_O:d0xO0014<0xO0014_{file}_I:0xX0004&536870911_O:d0xO0018<0xO0018_{file}_I:0xX0004&536870911_O:d0xO001c<0xO001c_{file}_I:0xX0004&536870911_O:d0xO0020<0xO0020_{file}_I:0xX0004&536870911_O:d0xO0024<0xO0024_{file}_I:0xX0004&536870911_O:d0xO0028<0xO0028_{file}_I:0xX0004&536870911_O:d0xO002c<0xO002c_{file}_I:0xX0004&536870911_O:d0xO0034<0xO0034_{file}_I:0xX0004&536870911_O:d0xO003c<0xO003c_{file}_I:0xX0004&536870911_O:d0xO0044<0xO0044_{file}_I:0xX0004&536870911_O:d0xO0048<0xO0048_{file}_I:0xX0004&536870911_O:d0xO004c<0xO004c_{file}_I:0xX0004&536870911_O:d0xO0050<0xO0050_{file}_I:0xX0004&536870911_O:d0xO0070<0xO0070_{file}_I:0xX0004&536870911_O:d0xO0074<0xO0074_{file}_I:0xX0004&536870911_O:d0xO007c<0xO007c_{file}_I:0xX0004&536870911_O:d0xO0080<0xO0080_{file}_I:0xX0004&536870911_d0xO0084<0xO0084",
+      "icon": {
+        "back": ["#7D8FB3", "#232B4A"],
+        "layers": [
+          ["coin", 5, 8, 35, 33],
+          ["coin", 26, 24, 35, 33]
+        ]
+      }
+    },
+    {
+      "id": "tricky",
+      "title": "Extinct Again",
+      "text": "Beat Tricky in Dino Domain.",
+      "points": 10,
+      "rule": "{playing}_{file}_d0xN000e=0_{file}_0xN000e=1",
+      "icon": {
+        "back": ["#000000", "#000000"],
+        "picture": "dino-domain",
+        "layers": [
+          ["tricky", 5, 5, 54, 54]
+        ]
+      }
+    },
+    {
+      "id": "bubbler",
+      "title": "Eight Arms, No Trophy",
+      "text": "Beat Bubbler in Sherbet Island.",
+      "points": 10,
+      "rule": "{playing}_{file}_d0xO000e=0_{file}_0xO000e=1",
+      "icon": {
+        "back": ["#000000", "#000000"],
+        "picture": "sherbet-island",
+        "layers": [
+          ["bubbler", 5, 5, 54, 54]
+        ]
+      }
+    },
+    {
+      "id": "bluey",
+      "title": "Breaking the Ice",
+      "text": "Beat Bluey in Snowflake Mountain.",
+      "points": 10,
+      "rule": "{playing}_{file}_d0xP000e=0_{file}_0xP000e=1",
+      "icon": {
+        "back": ["#000000", "#000000"],
+        "picture": "snowflake-mountain",
+        "layers": [
+          ["bluey", 5, 5, 54, 54]
+        ]
+      }
+    },
+    {
+      "id": "smokey",
+      "title": "Up in Smoke",
+      "text": "Beat Smokey in Dragon Forest.",
+      "points": 10,
+      "rule": "{playing}_{file}_d0xQ000e=0_{file}_0xQ000e=1",
+      "icon": {
+        "back": ["#000000", "#000000"],
+        "picture": "dragon-forest",
+        "layers": [
+          ["smokey", 1, 1, 62, 62]
+        ]
+      }
+    },
+    {
+      "id": "tricky-rematch",
+      "title": "Horns Down",
+      "text": "Beat Tricky again in the rematch.",
+      "points": 20,
+      "rule": "{playing}_{file}_d0xT000e=0_{file}_0xT000e=1",
+      "icon": {
+        "back": ["#000000", "#000000"],
+        "picture": "dino-domain",
+        "layers": [
+          ["tricky", 2, 2, 50, 50],
+          ["coin", 36, 36, 25, 23]
+        ]
+      }
+    },
+    {
+      "id": "bubbler-rematch",
+      "title": "Out of Ink",
+      "text": "Beat Bubbler again in the rematch.",
+      "points": 20,
+      "rule": "{playing}_{file}_d0xM000f=0_{file}_0xM000f=1",
+      "icon": {
+        "back": ["#000000", "#000000"],
+        "picture": "sherbet-island",
+        "layers": [
+          ["bubbler", 2, 2, 50, 50],
+          ["coin", 36, 36, 25, 23]
+        ]
+      }
+    },
+    {
+      "id": "bluey-rematch",
+      "title": "Cold Shoulder",
+      "text": "Beat Bluey again in the rematch.",
+      "points": 20,
+      "rule": "{playing}_{file}_d0xN000f=0_{file}_0xN000f=1",
+      "icon": {
+        "back": ["#000000", "#000000"],
+        "picture": "snowflake-mountain",
+        "layers": [
+          ["bluey", 2, 2, 50, 50],
+          ["coin", 36, 36, 25, 23]
+        ]
+      }
+    },
+    {
+      "id": "smokey-rematch",
+      "title": "Burned Out",
+      "text": "Beat Smokey again in the rematch.",
+      "points": 20,
+      "rule": "{playing}_{file}_d0xO000f=0_{file}_0xO000f=1",
+      "icon": {
+        "back": ["#000000", "#000000"],
+        "picture": "dragon-forest",
+        "layers": [
+          ["smokey", 1, 1, 62, 62],
+          ["coin", 36, 36, 25, 23]
+        ]
+      }
+    },
+    {
+      "id": "all-keys",
+      "title": "Key Collector",
+      "text": "Find all four World Keys.",
+      "points": 15,
+      "rule": "{playing}_{file}_0xN000a=1_{file}_0xO000a=1_{file}_0xP000a=1_{file}_0xQ000a=1_{file}_O:d0xN000a=0_{file}_O:d0xO000a=0_{file}_O:d0xP000a=0_{file}_d0xQ000a=0",
+      "icon": {
+        "back": ["#8A5BD1", "#22124A"],
+        "layers": [
+          ["key", -9, 6, 44, 44],
+          ["key", 3, 14, 44, 44],
+          ["key", 15, 6, 44, 44],
+          ["key", 27, 14, 44, 44]
+        ]
+      }
+    },
+    {
+      "id": "tt-amulet",
+      "title": "Watch Your Step",
+      "text": "Complete the T.T. Amulet by winning all four battle challenges.",
+      "points": 25,
+      "rule": "{playing}_{file}_d0xH0015=3_{file}_0xH0015=4",
+      "icon": {
+        "back": ["#E0562B", "#4D0F1E"],
+        "layers": [
+          ["tt-amulet", 7, 5, 50, 55]
+        ]
+      }
+    },
+    {
+      "id": "wizpig",
+      "title": "Bringing Home the Bacon",
+      "text": "Beat Wizpig.",
+      "points": 25,
+      "rule": "{playing}_{file}_d0xM000e=0_{file}_0xM000e=1",
+      "icon": {
+        "back": ["#8E5AC8", "#2A1048"],
+        "layers": [
+          ["wizpig", 1, 1, 62, 62]
+        ]
+      }
+    },
+    {
+      "id": "trophy-dino-domain",
+      "title": "Dino Champion",
+      "text": "Win the gold trophy in Dino Domain.",
+      "points": 15,
+      "rule": "{ranking}_{file}_0xM000c=1_{file}_0xN000c=1_{file}_O:d0xM000c=0_{file}_d0xN000c=0",
+      "icon": {
+        "back": ["#000000", "#000000"],
+        "picture": "dino-domain",
+        "layers": [
+          ["trophy", 4, 3, 56, 56]
+        ]
+      }
+    },
+    {
+      "id": "trophy-sherbet-island",
+      "title": "Island Champion",
+      "text": "Win the gold trophy in Sherbet Island.",
+      "points": 15,
+      "rule": "{ranking}_{file}_0xO000c=1_{file}_0xP000c=1_{file}_O:d0xO000c=0_{file}_d0xP000c=0",
+      "icon": {
+        "back": ["#000000", "#000000"],
+        "picture": "sherbet-island",
+        "layers": [
+          ["trophy", 4, 3, 56, 56]
+        ]
+      }
+    },
+    {
+      "id": "trophy-snowflake-mountain",
+      "title": "Snow Champion",
+      "text": "Win the gold trophy in Snowflake Mountain.",
+      "points": 15,
+      "rule": "{ranking}_{file}_0xQ000c=1_{file}_0xR000c=1_{file}_O:d0xQ000c=0_{file}_d0xR000c=0",
+      "icon": {
+        "back": ["#000000", "#000000"],
+        "picture": "snowflake-mountain",
+        "layers": [
+          ["trophy", 4, 3, 56, 56]
+        ]
+      }
+    },
+    {
+      "id": "trophy-dragon-forest",
+      "title": "Forest Champion",
+      "text": "Win the gold trophy in Dragon Forest.",
+      "points": 15,
+      "rule": "{ranking}_{file}_0xS000c=1_{file}_0xT000c=1_{file}_O:d0xS000c=0_{file}_d0xT000c=0",
+      "icon": {
+        "back": ["#000000", "#000000"],
+        "picture": "dragon-forest",
+        "layers": [
+          ["trophy", 4, 3, 56, 56]
+        ]
+      }
+    },
+    {
+      "id": "trophy-future-fun-land",
+      "title": "Star Champion",
+      "text": "Win the gold trophy in Future Fun Land.",
+      "points": 25,
+      "rule": "{ranking}_{file}_0xM000d=1_{file}_0xN000d=1_{file}_O:d0xM000d=0_{file}_d0xN000d=0",
+      "icon": {
+        "back": ["#000000", "#000000"],
+        "picture": "future-fun-land",
+        "layers": [
+          ["trophy", 4, 3, 56, 56]
+        ]
+      }
+    },
+    {
+      "id": "wizpig-rematch",
+      "title": "Pigs Might Fly",
+      "text": "Beat Wizpig again in Future Fun Land.",
+      "points": 50,
+      "rule": "{playing}_{file}_d0xR000e=0_{file}_0xR000e=1",
+      "icon": {
+        "back": ["#000000", "#000000"],
+        "picture": "future-fun-land",
+        "layers": [
+          ["wizpig-rocket", 3, 3, 58, 58]
+        ]
+      }
+    },
+    {
+      "id": "drumstick",
+      "title": "Kiss the Frog",
+      "text": "Set Drumstick free.",
+      "points": 10,
+      "rule": "0xX{mode}=0_d0xX{mode}=0_d0xN{codes}=0_0xN{codes}=1",
+      "icon": {
+        "back": ["#7FD96B", "#1F5C3A"],
+        "layers": [
+          ["drumstick", 4, 3, 40, 40],
+          ["frog", 28, 29, 33, 33]
+        ]
+      }
+    },
+    {
+      "id": "tt",
+      "title": "Beat the Clock",
+      "text": "Beat T.T.'s time on every track to unlock him.",
+      "points": 50,
+      "rule": "0xX{mode}=0_d0xX{mode}=0_d0xM{codes}=0_0xM{codes}=1",
+      "icon": {
+        "back": ["#FFB347", "#8C3A5A"],
+        "layers": [
+          ["tt", 1, 1, 62, 62]
+        ]
+      }
+    },
+    {
+      "id": "all-balloons",
+      "title": "Lighter Than Air",
+      "text": "Get all 47 Golden Balloons.",
+      "points": 50,
+      "rule": "{playing}_{file}_I:0xX0000&536870911_d0x 0002<47_{file}_I:0xX0000&536870911_0x 0002>=47",
+      "icon": {
+        "back": ["#6FC3FF", "#2356B8"],
+        "layers": [
+          ["balloon", 3, 4, 36, 45],
+          ["number-4", 30, 32, 17, 20],
+          ["number-7", 44, 32, 17, 20]
+        ]
+      }
+    },
+    {
+      "id": "adventure-two",
+      "title": "Back to Front",
+      "text": "Beat Wizpig in Future Fun Land in Adventure Two.",
+      "points": 50,
+      "rule": "{playing}_{file}_d0xR000e=0_{file}_0xR000e=1_{file}_0xO0010=1",
+      "icon": {
+        "back": ["#FFE36B", "#C2457A"],
+        "layers": [
+          ["wizpig-amulet", 7, 6, 50, 46]
+        ]
+      }
+    },
+    {
+      "id": "all-achievements",
+      "title": "Island Legend",
+      "text": "Unlock every other achievement in Diddy Kong Racing.",
+      "points": 100,
+      "rule": "all",
+      "icon": {
+        "back": ["#FFD84D", "#B3541E"],
+        "layers": [
+          ["diddy", -5, 2, 61, 61],
+          ["first", 39, 29, 22, 32]
+        ]
+      }
+    }
+  ]
+}

@@ -24,7 +24,10 @@
       "files": "7960"
     }
   ],
-  "playing": "0xX{save+1354}<3_d0xX{save+135C}=0_0xX{save+135C}=0",
+  "shared": {
+    "playing": "0xX{save+1354}<3_d0xX{save+135C}=0_0xX{save+135C}=0"
+  },
+  "reader": "zelda",
   "art": {
     "bomb": {"file": 8, "at": "2000", "format": "rgba32", "width": 32, "height": 32},
     "slingshot": {"file": 8, "at": "6000", "format": "rgba32", "width": 32, "height": 32},

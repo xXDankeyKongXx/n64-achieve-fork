@@ -69,6 +69,30 @@ public class AchievementsTest {
     }
 
     @Test
+    public void everyGameIsComplete() throws Exception {
+        String[] files = context.getAssets().list("achievements");
+        for (String file : files) {
+            org.json.JSONObject json;
+            try (java.io.InputStream in = context.getAssets().open("achievements/" + file)) {
+                json = new org.json.JSONObject(org.apache.commons.io.IOUtils.toString(in, "UTF-8"));
+            }
+            org.json.JSONArray versions = json.getJSONArray("versions");
+            for (int i = 0; i < versions.length(); i++) {
+                GameAchievements game = GameAchievements.find(context, versions.getJSONObject(i).getString("md5"));
+                assertEquals(file, game.id + ".json");
+                Set<String> ids = new HashSet<>();
+                Set<String> titles = new HashSet<>();
+                for (GameAchievements.Achievement each : game.achievements) {
+                    assertTrue(each.id, ids.add(each.id));
+                    assertTrue(each.title, titles.add(each.title));
+                    assertFalse(each.rule, each.rule.contains("{"));
+                }
+                assertTrue(game.achievements.get(game.achievements.size() - 1).needsAllOthers());
+            }
+        }
+    }
+
+    @Test
     public void listShowsUnlockedOnesFirst() throws Exception {
         GameAchievements game = GameAchievements.find(context, OCARINA[2]);
         UnlockStore store = new UnlockStore(context);

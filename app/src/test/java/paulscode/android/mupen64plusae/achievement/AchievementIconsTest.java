@@ -189,7 +189,7 @@ public class AchievementIconsTest {
                     int width = place.getInt("width");
                     int height = place.getInt("height");
                     String format = place.getString("format");
-                    int[] pixels = ZeldaRom.picture(rom.file(place.getInt("file")), at, format, width, height);
+                    int[] pixels = GameArt.pixels(rom.file(place.getInt("file")), at, format, width, height);
                     int[] expected = standIn(name, width, height);
                     if (format.equals("rgba32")) assertArrayEquals(name, expected, pixels);
                     else for (int p = 0; p < pixels.length; p++) assertEquals(name, expected[p] >>> 24, pixels[p] >>> 24, format.equals("rgba16") ? 128 : 17);

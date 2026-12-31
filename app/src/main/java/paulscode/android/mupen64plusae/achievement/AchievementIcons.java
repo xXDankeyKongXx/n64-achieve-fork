@@ -3,10 +3,13 @@ package paulscode.android.mupen64plusae.achievement;
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
+import android.graphics.BitmapShader;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.LinearGradient;
+import android.graphics.Matrix;
 import android.graphics.Paint;
+import android.graphics.Path;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
 import android.graphics.RectF;
@@ -79,7 +82,7 @@ public final class AchievementIcons {
         FileUtil.deleteFolder(gameFolder(context, game)); // Older designs
         unfinished.mkdirs();
         try {
-            Map<String, Bitmap> art = art(new ZeldaRom(rom, game.filesAt), game.art);
+            Map<String, Bitmap> art = art(GameArt.open(game.reader, rom, game.filesAt), game.art);
             for (GameAchievements.Achievement each : game.achievements) {
                 if (each.icon == null) continue;
                 try (FileOutputStream out = new FileOutputStream(new File(unfinished, each.id + ".png"))) {
@@ -94,19 +97,11 @@ public final class AchievementIcons {
         }
     }
 
-    private static Map<String, Bitmap> art(ZeldaRom rom, JSONObject places) throws JSONException {
-        Map<Integer, byte[]> files = new HashMap<>();
+    private static Map<String, Bitmap> art(GameArt rom, JSONObject places) throws JSONException {
         Map<String, Bitmap> art = new HashMap<>();
         for (Iterator<String> names = places.keys(); names.hasNext(); ) {
             String name = names.next();
-            JSONObject place = places.getJSONObject(name);
-            int file = place.getInt("file");
-            if (!files.containsKey(file)) files.put(file, rom.file(file));
-            int width = place.getInt("width");
-            int height = place.getInt("height");
-            int[] pixels = ZeldaRom.picture(files.get(file), Integer.parseInt(place.getString("at"), 16),
-                    place.getString("format"), width, height);
-            art.put(name, Bitmap.createBitmap(pixels, width, height, Bitmap.Config.ARGB_8888));
+            art.put(name, rom.get(places.getJSONObject(name)));
         }
         return art;
     }
@@ -122,7 +117,22 @@ public final class AchievementIcons {
         paint.setShader(new LinearGradient(0, 0, 0, UNITS, Color.parseColor(back.getString(0)),
                 Color.parseColor(back.getString(1)), Shader.TileMode.CLAMP));
         canvas.drawRoundRect(tile, 10, 10, paint);
+        if (icon.has("picture")) { // Covers the background, except its corners
+            Bitmap picture = art.get(icon.getString("picture"));
+            if (picture == null) throw new JSONException("No art called " + icon.getString("picture"));
+            BitmapShader shader = new BitmapShader(picture, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP);
+            Matrix size = new Matrix();
+            size.setScale((float) UNITS / picture.getWidth(), (float) UNITS / picture.getHeight());
+            shader.setLocalMatrix(size);
+            paint.setShader(shader);
+            paint.setFilterBitmap(true);
+            canvas.drawRoundRect(tile, 10, 10, paint);
+        }
 
+        canvas.save();
+        Path inside = new Path();
+        inside.addRoundRect(tile, 10, 10, Path.Direction.CW);
+        canvas.clipPath(inside);
         JSONArray layers = icon.getJSONArray("layers");
         for (int i = 0; i < layers.length(); i++) {
             JSONArray layer = layers.getJSONArray(i);
@@ -138,6 +148,7 @@ public final class AchievementIcons {
                     ? new PorterDuffColorFilter(Color.parseColor(layer.getString(5)), PorterDuff.Mode.MULTIPLY) : null);
             canvas.drawBitmap(picture, null, place, layerPaint);
         }
+        canvas.restore();
 
         paint.setShader(null);
         paint.setStyle(Paint.Style.STROKE);
