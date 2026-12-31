@@ -236,6 +236,9 @@ public class GlobalPrefs
     /** True if the full ROM rip info should be shown. */
     public final boolean isFullNameShown;
 
+    /** True if the library's background moves */
+    public final boolean isBackgroundMoving;
+
     /** Factor applied to the cover art scale */
     public final float coverArtScale;
 
@@ -491,6 +494,7 @@ public class GlobalPrefs
         isRecentShown = mPreferences.getBoolean( "showRecentlyPlayed", true );
         sortByRomName = mPreferences.getString( "sortingMethod", "romName" ).equals("romName");
         isFullNameShown = mPreferences.getBoolean( "showFullNames", true );
+        isBackgroundMoving = mPreferences.getBoolean( "movingBackground", true );
         coverArtScale = ( mPreferences.getInt( "libraryArtScale", 100 ) ) / 100.0f;
         fillAllowedCountryCodes();
 

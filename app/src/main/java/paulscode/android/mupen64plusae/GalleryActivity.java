@@ -405,6 +405,7 @@ public class GalleryActivity extends AppCompatActivity implements GameSidebarAct
         // Lay out the content
         setContentView( R.layout.gallery_activity );
         mGridView = findViewById( R.id.gridview );
+        updateBackground();
         mFolders = GameFolders.load( GameFolders.file( getFilesDir() ) );
         mDragHelper.attachToRecyclerView( mGridView );
 
@@ -1358,6 +1359,11 @@ public class GalleryActivity extends AppCompatActivity implements GameSidebarAct
         return result;
     }
 
+    private void updateBackground()
+    {
+        this.<VaporwaveBackground>findViewById( R.id.libraryBackground ).setMoving( mGlobalPrefs.isBackgroundMoving );
+    }
+
     void refreshGrid()
     {
         Log.i("GalleryActivity", "refreshGrid");
@@ -1365,6 +1371,7 @@ public class GalleryActivity extends AppCompatActivity implements GameSidebarAct
         //Reload global prefs
         mAppData = new AppData( this );
         mGlobalPrefs = new GlobalPrefs( this, mAppData );
+        updateBackground();
 
         GalleryRefreshTask galleryRefreshTask = new GalleryRefreshTask(this, this, mGlobalPrefs, mSearchQuery, mConfig);
         
@@ -1381,6 +1388,7 @@ public class GalleryActivity extends AppCompatActivity implements GameSidebarAct
         //Reload global prefs
         mAppData = new AppData( this );
         mGlobalPrefs = new GlobalPrefs( this, mAppData );
+        updateBackground();
 
         GalleryRefreshTask galleryRefreshTask = new GalleryRefreshTask(this, this, mGlobalPrefs, mSearchQuery, mConfig);
         galleryRefreshTask.doInBackground();

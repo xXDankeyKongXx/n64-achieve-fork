@@ -16,6 +16,11 @@
         android:layout_height="match_parent"
         android:orientation="vertical" >
 
+        <paulscode.android.mupen64plusae.VaporwaveBackground
+            android:id="@+id/libraryBackground"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/gridview"
             android:layout_width="match_parent"

@@ -48,6 +48,10 @@ Set Display > Screen orientation to Auto, then copy a touchscreen profile and se
 - [ ] Winning a trophy race shows a pop-up for gold only.
 - [ ] Opening a file that is already further on, and Tracks mode, unlock nothing by themselves.
 
+## Library background
+- [ ] The grid rolls towards you and the stars drift. Scrolling through the games stays smooth.
+- [ ] Settings > Library > Moving background turns the movement off, and so does Android's "Remove animations".
+
 ## Tapping a game
 - [ ] Rename: the new name shows in the library, and your saves still load.
 - [ ] Rename > "Original name" brings the old name back.
