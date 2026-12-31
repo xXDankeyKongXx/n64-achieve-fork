@@ -80,6 +80,12 @@ Set Display > Screen orientation to Auto, then copy a touchscreen profile and se
 - [ ] Smashing the first point crate of a championship shows Handle With Crash at once. In a single race it shows none.
 - [ ] Winning a race shows a pop-up at the finish line. Running out of time, the demos and the menus show none.
 
+## Achievements (Magical Tetris Challenge, USA)
+- [ ] The list shows 32 achievements with the game's art, and Magic Touch has a purple and pink frame.
+- [ ] Winning the first story battle on Normal shows Block Party when the other side fills up. Practice and the demos show none.
+- [ ] Clearing 4 lines with one piece shows Four on the Floor at once, in every mode.
+- [ ] Sending back 5 attacks, and finishing a two-player battle, show theirs.
+
 ## Library background
 - [ ] The grid rolls towards you and the stars drift. Scrolling through the games stays smooth.
 - [ ] Settings > Library > Moving background turns the movement off, and so does Android's "Remove animations".

@@ -57,6 +57,10 @@ the hand's poses before using one: some look rude when still.
 `BeetleRom` reads the numbered pictures (`UVBT`), textures (`UVTX`) and models (`UVMD`) of Beetle Adventure Racing!. Cars have no colour of their
 own, so they need `paint`; `light` brightens models that are dark in the game.
 
+`MagicalTetrisRom` reads Magical Tetris Challenge's paintings, poses, machines, signs and blocks. Characters 0-4 of a `pose` are Mickey in his five
+costumes, 5-9 Minnie, 10-14 Donald, 15-19 Goofy, 20 the weasel, 21 the wolf and 22 Pete. Only machines 0, 2 and 3 have the right colours. The
+painting of the scarecrow (16) is best left out.
+
 To see the icons, put your own games in a folder and run `TEST_ROMS=<folder> ./gradlew :app:testDebugUnitTest
 --tests '*RealRomsTest*'`. They are saved in `app/build/real-icons`; don't commit them.
 
@@ -131,6 +135,16 @@ Beetle Adventure Racing!'s was found by comparing memory, with names from its [d
 - The winner's stage only follows a circuit for whoever is first overall. Second place goes back to the menu.
 - `save` has 5 names and best times for each track (Coventry and Mayhem first; the order of the others isn't known), then what's open.
 - `player` points to code that moves for each track, which has where the car is at +6B58.
+
+Magical Tetris Challenge's was found by comparing memory and reading the game's code:
+
+- `main` is what's running (1 a cutscene, 2 a battle, 3 after one, 7 "Continue?", 9 the ending, 10 choosing a character, 11 menus, 17 results) and
+  +1 its part. +11 and +12 are a battle's seconds and minutes, +15 the battle of a story (4 the weasel, 5 the wolf, 6 Pete), +1B the first
+  player's character times 16 (Mickey, Minnie, Donald, Goofy), +28 is 1 in both Endless modes and +44 points to whoever won the battle.
+- `p1` and `p2` are the players: +0 is 1 for a person who joined, +5 has bit 7 for the computer (both have it in demos), +56 is 3 for Practice, 0
+  for Normal and -3 for Expert, +5A 0 for Magical, 1 for Updown and 2 for Endless Tetris, and +74 the difficulty with the option in it (lower is harder).
+- One battle's sent-back attacks, all clears and combo are at +70, +71 and +72. +96 to +9E count how often 1 to 5 lines were cleared at once, +A0
+  is opponents beaten in Endless Magical Tetris, +A4 lines and +104 points. These keep counting through a story.
 
 How it runs: `jni/AchievementTracker` starts with a game, `ae-bridge/src/achievements.cpp` checks the rules for
 each picture shown, and `achievement/UnlockStore` saves unlocks on the device. Achievements are off with cheats or

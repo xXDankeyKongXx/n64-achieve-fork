@@ -9,7 +9,7 @@ fork of M64Plus FZ. Work goes straight to `main`. The [README](README.md) says w
 - The owner named this app **Mupen64 Afterscore Edition**. Afterscore is the achievement service. The app ID (`org.n64achieve.fork`), save folder
   (`N64AchieveFork`) and repository keep the old name, so test installs keep their data. Decide on the ID
   before the first release: it can't change later without losing players' data.
-- Achievements work offline: 32 for Ocarina of Time (USA 1.0, 1.1, 1.2), 41 for Majora's Mask (USA), 27 for Diddy Kong Racing (all 5 versions), 34 for Bomberman 64 (USA), 43 for Super Smash Bros. (USA), 58 for Banjo-Kazooie (USA 1.0), 37 for Glover (USA) and 28 for Beetle Adventure Racing! (USA), a list in the game menu and pause
+- Achievements work offline: 32 for Ocarina of Time (USA 1.0, 1.1, 1.2), 41 for Majora's Mask (USA), 27 for Diddy Kong Racing (all 5 versions), 34 for Bomberman 64 (USA), 43 for Super Smash Bros. (USA), 58 for Banjo-Kazooie (USA 1.0), 37 for Glover (USA), 28 for Beetle Adventure Racing! (USA) and 32 for Magical Tetris Challenge (USA), a list in the game menu and pause
   menu, pop-ups, and a count on every game in the library. Icons are made on the device from the player's own game. See [docs/achievements.md](docs/achievements.md).
 - The Profile tab in the menu opens a small profile; "View full profile" opens the rest (package `player`). It is only on
   this device: name, round picture (GIFs move), 5 chosen achievements, last 5 games, full history, and a milestone badge
@@ -29,6 +29,9 @@ fork of M64Plus FZ. Work goes straight to `main`. The [README](README.md) says w
   a whole world with every Garib, the last boss, a bonus level and a placed crystal. The ball, potion, score, lives and time rules only ran on made-up data.
   Beetle Adventure Racing!'s icons and memory layout were checked in the real game: a race win with all 100 points, a record, a Continue and the end of
   the Novice circuit, first and second. A script moved the car and filled in some crates and points. The other tracks and circuits only ran on made-up data.
+  Magical Tetris Challenge's icons and memory layout were checked in the real game: Mickey's whole story, Donald's on Expert, an Updown win, a lost
+  battle, 4 lines at once, an all clear, lines and points in Endless Tetris and a win in Endless Magical Tetris. A script filled the boards. 5 lines at
+  once, sent-back attacks, two players, a Continue, Minnie's and Goofy's stories and the higher totals only ran on made-up data.
   In an Android emulator,
   the core's test ROM ran with test achievements, upright, sideways and turned in between. The GitHub build has never run.
 

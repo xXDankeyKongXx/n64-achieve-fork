@@ -23,6 +23,7 @@ interface GameArt {
             case "banjo-kazooie": return new BanjoKazooieRom(rom, filesAt);
             case "glover": return new GloverRom(rom, filesAt);
             case "beetle": return new BeetleRom(rom, filesAt);
+            case "magicalTetris": return new MagicalTetrisRom(rom, filesAt);
             default: throw new IllegalArgumentException(reader);
         }
     }
