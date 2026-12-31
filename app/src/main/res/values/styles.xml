@@ -53,6 +53,11 @@
         <item name="android:textAppearance">?android:attr/textAppearanceMedium</item>
     </style>
 
+    <!-- Messages in dialogs. AppCompat's own style ignores the theme's font. -->
+    <style name="TextAppearance.AppCompat.Subhead" parent="Base.TextAppearance.AppCompat.Subhead">
+        <item name="android:fontFamily">@font/chakra_petch</item>
+    </style>
+
     <!-- Dark (default) Theme Styles -->
     <style name="MupenTheme_Dark.NoActionBar" parent="Theme.AppCompat.NoActionBar">
         <item name="android:fontFamily">@font/chakra_petch</item>

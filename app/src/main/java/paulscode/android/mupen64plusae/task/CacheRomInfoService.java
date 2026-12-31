@@ -82,6 +82,7 @@ import paulscode.android.mupen64plusae.persistent.AppData;
 import paulscode.android.mupen64plusae.persistent.ConfigFile;
 import paulscode.android.mupen64plusae.util.CountryCode;
 import paulscode.android.mupen64plusae.util.FileUtil;
+import paulscode.android.mupen64plusae.util.PatchedRoms;
 import paulscode.android.mupen64plusae.util.RomDatabase;
 import paulscode.android.mupen64plusae.util.RomDatabase.RomDetail;
 import paulscode.android.mupen64plusae.util.RomHeader;
@@ -190,7 +191,7 @@ public class CacheRomInfoService extends Service
             
             final ConfigFile config = new ConfigFile( mConfigPath );
             if (mClearGallery)
-                config.clear();
+                clearLibrary(config);
 
             // Don't do this if we are trying to just quickly search a single file
             if (!mSearchSingleFile)
@@ -704,6 +705,14 @@ public class CacheRomInfoService extends Service
         return found;
     }
 
+    /** Empties the library, apart from romhacks made in the app, as a scan can't find those */
+    private void clearLibrary(ConfigFile config)
+    {
+        for (String key : new ArrayList<>(config.keySet())) {
+            if (PatchedRoms.file(this, config.get(key, "romPathUri")) == null) config.remove(key);
+        }
+    }
+
     /**
      * Cleanup any missing files from the config file
      * @param theConfigFile Config file to clean up
@@ -742,7 +751,10 @@ public class CacheRomInfoService extends Service
 
                 //Remove the entry since it doesn't exist
                 boolean removeEntry;
-                if (!allFiles.isEmpty()) {
+                File patched = PatchedRoms.file(this, foundRomPath);
+                if (patched != null) {
+                    removeEntry = !patched.exists();
+                } else if (!allFiles.isEmpty()) {
                     removeEntry = !allFiles.contains(uri);
                 } else {
                     DocumentFile romFile = FileUtil.getDocumentFileSingle(getApplicationContext(), uri);
@@ -799,6 +811,8 @@ public class CacheRomInfoService extends Service
             updateDialog();
 
             for (String key : keys) {
+                // Romhacks use the original game's box art
+                if (PatchedRoms.file(this, theConfigFile.get(key, "romPathUri")) != null) continue;
                 String artPath = theConfigFile.get(key, "artPath");
                 String romGoodName = theConfigFile.get(key, "goodName");
                 String crc = theConfigFile.get(key, "crc");

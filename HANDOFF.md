@@ -66,6 +66,15 @@ Names and box art:
   `displayName` changes: saves are kept under `goodName`.
 - "Change cover art" in a game's settings uses the same pictures.
 
+Romhacks:
+
+- "Patch ROM (BPS)" in a game's side menu. `util/BpsPatch` applies the patch and `util/PatchedRoms` saves the new
+  ROM in `files/patched`, as the app may only read the games folder. A scan can't find it there, so
+  `CacheRomInfoService` keeps those games when it clears the library. Removing one deletes its file.
+- The emulator guesses how an unknown game saves, so `PatchedRoms.prepare` adds the original game's save type to
+  `mupen64plus.ini` before it starts.
+- Achievements are found by the exact ROM, so romhacks have none.
+
 Folders:
 
 - `util/GameFolders` holds the rules and saves `files/folders/folders.json`. `LibraryDrag` does the

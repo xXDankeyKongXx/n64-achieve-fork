@@ -24,7 +24,9 @@ import androidx.annotation.VisibleForTesting;
 import java.io.IOException;
 import paulscode.android.mupen64plusae.achievement.AchievementsDialog;
 import paulscode.android.mupen64plusae.util.GameLooks;
+import paulscode.android.mupen64plusae.util.PatchedRoms;
 import paulscode.android.mupen64plusae.util.Pictures;
+import paulscode.android.mupen64plusae.util.RomDatabase;
 import android.widget.FrameLayout;
 import android.widget.EditText;
 import android.text.InputFilter;
@@ -40,6 +42,7 @@ import android.app.Activity;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.content.pm.ActivityInfo;
 import android.content.res.Configuration;
 import android.content.res.Resources;
 import android.graphics.Bitmap;
@@ -121,6 +124,7 @@ public class GalleryActivity extends AppCompatActivity implements GameSidebarAct
     private static final String STATE_FOLDER = "STATE_FOLDER";
     private static final String STATE_SIDEBAR = "STATE_SIDEBAR";
     private static final String STATE_BOX_ART_FOR = "STATE_BOX_ART_FOR";
+    private static final String STATE_PATCH_FOR = "STATE_PATCH_FOR";
     private static final String STATE_FILE_TO_DELETE = "STATE_FILE_TO_DELETE";
     private static final String STATE_CACHE_ROM_INFO_FRAGMENT = "STATE_CACHE_ROM_INFO_FRAGMENT";
     private static final String STATE_GALLERY_REFRESH_NEEDED = "STATE_GALLERY_REFRESH_NEEDED";
@@ -199,6 +203,12 @@ public class GalleryActivity extends AppCompatActivity implements GameSidebarAct
     private String mBoxArtFor;
     private final ActivityResultLauncher<String> mBoxArtPicker =
             registerForActivityResult( new ActivityResultContracts.GetContent(), this::setBoxArt );
+
+    /** MD5 of the game that a patch is being chosen for */
+    private String mPatchFor;
+    private AlertDialog mPatching;
+    private final ActivityResultLauncher<String> mPatchPicker =
+            registerForActivityResult( new ActivityResultContracts.GetContent(), this::patchGame );
 
     ActivityResultLauncher<Intent> mLaunchGame = registerForActivityResult(
             new ActivityResultContracts.StartActivityForResult(),
@@ -393,6 +403,7 @@ public class GalleryActivity extends AppCompatActivity implements GameSidebarAct
 
             mOpenFolder = savedInstanceState.getString( STATE_FOLDER );
             mBoxArtFor = savedInstanceState.getString( STATE_BOX_ART_FOR );
+            mPatchFor = savedInstanceState.getString( STATE_PATCH_FOR );
             mPathToDelete = savedInstanceState.getString( STATE_FILE_TO_DELETE );
             mRefreshNeeded = savedInstanceState.getBoolean(STATE_GALLERY_REFRESH_NEEDED);
             mGameStartedExternally = savedInstanceState.getBoolean(STATE_GAME_STARTED_EXTERNALLY);
@@ -721,6 +732,7 @@ public class GalleryActivity extends AppCompatActivity implements GameSidebarAct
             savedInstanceState.putString( STATE_SIDEBAR, mSelectedItem.md5 );
         savedInstanceState.putString(STATE_FOLDER, mOpenFolder);
         savedInstanceState.putString(STATE_BOX_ART_FOR, mBoxArtFor);
+        savedInstanceState.putString(STATE_PATCH_FOR, mPatchFor);
         savedInstanceState.putBoolean(STATE_GALLERY_REFRESH_NEEDED, mRefreshNeeded);
         savedInstanceState.putBoolean(STATE_GAME_STARTED_EXTERNALLY, mGameStartedExternally);
         savedInstanceState.putString(STATE_FILE_TO_DELETE, mPathToDelete);
@@ -1066,7 +1078,8 @@ public class GalleryActivity extends AppCompatActivity implements GameSidebarAct
                     item.md5, item.crc, item.headerName, item.goodName, item.displayName, item.countryCode.getValue());
         } else if (menuItem.getItemId() == R.id.menuItem_remove) {
             final CharSequence title = getText( R.string.confirm_title );
-            final CharSequence message = getText( R.string.confirmRemoveFromLibrary_message );
+            final CharSequence message = getText( PatchedRoms.file( this, item.romUri ) != null
+                    ? R.string.patch_removeMessage : R.string.confirmRemoveFromLibrary_message );
 
             final ConfirmationDialog confirmationDialog =
                     ConfirmationDialog.newInstance(REMOVE_FROM_LIBRARY_DIALOG_ID, title.toString(), message.toString());
@@ -1081,6 +1094,8 @@ public class GalleryActivity extends AppCompatActivity implements GameSidebarAct
             AchievementsDialog.show(this, item.md5, item.romUri, item.zipUri);
         } else if (menuItem.getItemId() == R.id.menuItem_boxArt) {
             changeBoxArt(item);
+        } else if (menuItem.getItemId() == R.id.menuItem_patch) {
+            choosePatch(item);
         } else if (menuItem.getItemId() == R.id.menuItem_moveToFolder) {
             chooseFolder(item);
         }
@@ -1095,8 +1110,9 @@ public class GalleryActivity extends AppCompatActivity implements GameSidebarAct
         {
             if(id == REMOVE_FROM_LIBRARY_DIALOG_ID && mSelectedItem != null)
             {
+                final File patched = PatchedRoms.file( this, mConfig.get( mSelectedItem.md5, "romPathUri" ) );
                 mConfig.remove(mSelectedItem.md5);
-                mConfig.save();
+                if (mConfig.save() && patched != null) patched.delete();
                 mDrawerLayout.closeDrawer( GravityCompat.START, false );
                 refreshGridAsync();
             }
@@ -1287,6 +1303,71 @@ public class GalleryActivity extends AppCompatActivity implements GameSidebarAct
                 runOnUiThread( () -> Toast.makeText( this, R.string.folder_pictureFailed, Toast.LENGTH_LONG ).show() );
             }
         }, "BoxArt" ).start();
+    }
+
+    private void choosePatch( GalleryItem item )
+    {
+        new AlertDialog.Builder( this )
+                .setTitle( R.string.patch_title )
+                .setMessage( getString( R.string.patch_message, item.toString() ) )
+                .setNegativeButton( android.R.string.cancel, null )
+                .setPositiveButton( R.string.patch_choose, (dialog, which) -> {
+                    mPatchFor = item.md5;
+                    try {
+                        mPatchPicker.launch( "*/*" );
+                    } catch (android.content.ActivityNotFoundException e) {
+                        Toast.makeText( this, R.string.patch_notRead, Toast.LENGTH_LONG ).show();
+                    }
+                } )
+                .show();
+    }
+
+    @VisibleForTesting
+    void patchGame( Uri patch )
+    {
+        final String md5 = mPatchFor;
+        final String romUri = md5 == null ? null : mConfig.get( md5, "romPathUri" );
+        if (patch == null || romUri == null || mPatching != null) return;
+        final String zipUri = mConfig.get( md5, "zipPathUri" );
+        final String libraryPath = mGlobalPrefs.romInfoCacheCfg;
+
+        // The new game must reach this screen's list, so don't let turning the phone replace the screen
+        setRequestedOrientation( ActivityInfo.SCREEN_ORIENTATION_LOCKED );
+        mPatching = new AlertDialog.Builder( this ).setMessage( R.string.patch_working ).setCancelable( false ).show();
+        new Thread( () -> {
+            String added = null;
+            int problem = 0;
+            try {
+                final RomDatabase database = RomDatabase.getInstance();
+                if (!database.hasDatabaseFile()) database.setDatabaseFile( mAppData.mupen64plus_ini );
+                added = PatchedRoms.create( getApplicationContext(), libraryPath, database, md5, romUri, zipUri, patch );
+            } catch (PatchedRoms.FailedException e) {
+                problem = e.message;
+            } catch (RuntimeException | OutOfMemoryError e) {
+                Log.e( "GalleryActivity", "Not patched", e );
+                problem = R.string.patch_notSaved;
+            }
+            final String name = added;
+            final int message = problem;
+            runOnUiThread( () -> patchFinished( name, message ) );
+        }, "Patch" ).start();
+    }
+
+    private void patchFinished( String name, int problem )
+    {
+        if (isDestroyed()) return;
+        mPatching.dismiss();
+        mPatching = null;
+        setRequestedOrientation( ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED );
+        if (name != null) {
+            mDrawerLayout.closeDrawer( GravityCompat.START, false );
+            reloadCacheAndRefreshGrid();
+        }
+        new AlertDialog.Builder( this )
+                .setTitle( name != null ? R.string.patch_done : R.string.patch_failed )
+                .setMessage( name != null ? getString( R.string.patch_added, name ) : getString( problem ) )
+                .setPositiveButton( android.R.string.ok, null )
+                .show();
     }
 
     /** Shows a new name or picture, in the library and the open side menu */

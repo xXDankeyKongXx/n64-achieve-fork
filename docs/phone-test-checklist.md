@@ -103,6 +103,9 @@ Set Display > Screen orientation to Auto, then copy a touchscreen profile and se
 - [ ] Change box art: choose a photo and it shows in the library. Change box art
       again offers the original.
 - [ ] Refresh the game list: the new name and picture stay.
+- [ ] Patch ROM (BPS): choose a romhack's .bps file. It appears as its own game, starts, and keeps its saves.
+- [ ] A patch for another game says so, and nothing is added.
+- [ ] Refresh the game list, also with the library cleared: the romhack stays. Remove deletes only the romhack.
 
 ## Folders
 - [ ] Make a folder, give it a picture, and drag a game onto it.

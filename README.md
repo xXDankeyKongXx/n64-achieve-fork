@@ -11,6 +11,7 @@ What it adds to M64Plus FZ:
 - A profile with your picture, points, badges, favorite achievements and last games. It stays on your device for now.
 - Folders for your games. Hold a game to drag it into order or onto a folder.
 - Tap a game to rename it or give it your own box art.
+- Patch a game with a romhack's BPS file. The romhack becomes its own game in the library.
 - Separate on-screen button layouts and controller mappings for portrait and landscape.
 - A new look, and updates from inside the app.
 

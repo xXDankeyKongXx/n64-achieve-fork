@@ -73,6 +73,7 @@ import paulscode.android.mupen64plusae.persistent.GlobalPrefs;
 import paulscode.android.mupen64plusae.util.CountryCode;
 import paulscode.android.mupen64plusae.util.FileUtil;
 import paulscode.android.mupen64plusae.util.PixelBuffer;
+import paulscode.android.mupen64plusae.util.PatchedRoms;
 import paulscode.android.mupen64plusae.util.RomHeader;
 
 @SuppressWarnings({"unused", "RedundantSuppression"})
@@ -642,6 +643,7 @@ public class CoreService extends Service implements CoreInterface.OnFpsChangedLi
             boolean romOpened = false;
             boolean pluginsAttached = false;
 
+            PatchedRoms.prepare(getApplicationContext(), mGlobalPrefs.romInfoCacheCfg, mAppData.mupen64plus_ini, mRomMd5, mRomPath);
             try {
                 loadingSuccess = mCoreInterface.coreStartup(mGamePrefs.getCoreUserConfigDir(), null, mGlobalPrefs.coreUserDataDir,
                         mGlobalPrefs.coreUserCacheDir) == 0;

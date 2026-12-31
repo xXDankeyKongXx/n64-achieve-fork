@@ -225,7 +225,7 @@ public class RomDatabase
         public final String artName;
         public final String artUrl;
         public final String wikiUrl;
-        final String saveType;
+        public final String saveType;
         public final int status;
         public final int players;
         public final boolean rumble;
