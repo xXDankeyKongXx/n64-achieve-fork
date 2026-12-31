@@ -10,7 +10,7 @@
   },
   "reader": "superMario64",
   "art": {
-    "proud": {"model": "17002DD4", "files": {"4": "114750", "17": "1279B0"}, "pose": 39, "time": 30},
+    "proud": {"model": "17002DD4", "files": {"4": "114750", "17": "1279B0"}, "pose": 205, "time": 62, "show": {"802774F4": 2}, "turn": 0, "tilt": 5},
     "leap": {"model": "17002DD4", "files": {"4": "114750", "17": "1279B0"}, "pose": 77, "time": 4},
     "fly": {"model": "17002DD4", "files": {"4": "114750", "17": "1279B0"}, "pose": 42, "time": 0, "wings": true},
     "shot": {"model": "17002DD4", "files": {"4": "114750", "17": "1279B0"}, "pose": 91, "time": 0, "turn": 60},
@@ -139,6 +139,6 @@
     {"id": "nap", "title": "Forty Winks", "text": "Leave Mario alone until he falls asleep.", "points": 5, "rule": "{play}_0xX{mario+C}=201327107", "icon": {"back": ["#8A86C9", "#22205A"], "picture": "sky_night", "layers": [["nap", 4, 5, 56, 56]]}},
     {"id": "hat", "title": "Hold On to Your Hat", "text": "Lose Mario's cap and get it back.", "points": 10, "rule": "{play}_0x {level+2}>=4_0x {file+2}=d0x {file+2}_I:0x {file+2}*112_d0xL{saves+A}!=0_I:0x {file+2}*112_0xL{saves+A}=0", "icon": {"back": ["#FF9A8A", "#A3242B"], "picture": "sky_snow", "layers": [["capless", -5, 8, 56, 56], ["cap", 30, -3, 34, 34]]}},
     {"id": "roof", "title": "Old Friend on the Roof", "text": "Meet Yoshi on top of the castle.", "points": 10, "rule": "{play}_0x {level+2}=16_fF{mario+40}>f3000.0_0xH{mario+AE}=100_d0xH{mario+AE}<100", "icon": {"back": ["#B4F08A", "#2E8B3A"], "picture": "sky_high", "layers": [["yoshi", 1, 2, 60, 60]]}},
-    {"id": "all-achievements", "title": "Star of the Show", "text": "Unlock every other achievement in Super Mario 64.", "points": 100, "rule": "all", "icon": {"back": ["#FFE27A", "#C4761C"], "picture": "sky_high", "layers": [["proud", 5, 6, 54, 54]], "frame": {"picture": "shine", "repeat": 16, "edges": "#FFF3A8", "layers": [["star", -3, -3, 22, 22], ["star", 45, -3, 22, 22], ["star", -3, 45, 22, 22], ["star", 45, 45, 22, 22]]}}}
+    {"id": "all-achievements", "title": "Star of the Show", "text": "Unlock every other achievement in Super Mario 64.", "points": 100, "rule": "all", "icon": {"back": ["#FFE27A", "#C4761C"], "picture": "sky_high", "layers": [["proud", 4, 11, 56, 56]], "frame": {"picture": "shine", "repeat": 16, "edges": "#FFF3A8", "layers": [["star", -3, -3, 22, 22], ["star", 45, -3, 22, 22], ["star", -3, 45, 22, 22], ["star", 45, 45, 22, 22]]}}}
   ]
 }
