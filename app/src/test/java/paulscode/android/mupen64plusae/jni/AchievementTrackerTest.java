@@ -1,6 +1,7 @@
 package paulscode.android.mupen64plusae.jni;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 
@@ -96,6 +97,18 @@ public class AchievementTrackerTest {
         remove("all-achievements");
         start(OCARINA, false, false);
         assertEquals("Achievement unlocked!: Hero of Time · 100 points", messages.get(1));
+    }
+
+    @Test
+    public void enoughPointsGiveABadge() {
+        String racing = "4F0E07F0EEAC7E5D7CE3A75461888D03";
+        start(racing, false, false);
+        for (int id = 1; id <= 26; id++) unlocked.invoke(id);
+        start(OCARINA, false, false);
+        for (int id = 1; id <= 31 && !messages.toString().contains("badge"); id++) unlocked.invoke(id);
+        assertEquals("New badge!: Dusk · 1,000 points", messages.get(messages.size() - 1));
+        unlocked.invoke(31);
+        assertFalse(messages.get(messages.size() - 1).contains("badge")); // Only once
     }
 
     private void remove(String id) {

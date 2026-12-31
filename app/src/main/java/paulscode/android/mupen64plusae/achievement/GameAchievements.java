@@ -15,12 +15,14 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.TreeMap;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -110,6 +112,14 @@ public final class GameAchievements {
         if (md5 == null) return null;
         if (sGames == null) sGames = readAll(context.getAssets()); // The library asks for every game it shows
         return sGames.get(md5.toUpperCase(Locale.ROOT));
+    }
+
+    /** @return Every game that has achievements, once each */
+    public static synchronized Collection<GameAchievements> all(Context context) {
+        find(context, "");
+        Map<String, GameAchievements> games = new TreeMap<>();
+        for (GameAchievements each : sGames.values()) games.put(each.id, each); // Versions share their achievements
+        return games.values();
     }
 
     private static Map<String, GameAchievements> readAll(AssetManager assets) {

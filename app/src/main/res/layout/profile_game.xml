@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingHorizontal="2dp">
+
+    <ImageView
+        android:id="@+id/profileGameArt"
+        android:layout_width="66dp"
+        android:layout_height="46dp"
+        android:importantForAccessibility="no"
+        android:scaleType="centerCrop" />
+
+    <TextView
+        android:id="@+id/profileGameName"
+        android:layout_width="66dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:ellipsize="end"
+        android:maxLines="2"
+        android:textColor="@color/app_pink"
+        android:textSize="12sp" />
+
+    <TextView
+        android:id="@+id/profileGameCount"
+        android:layout_width="66dp"
+        android:layout_height="wrap_content"
+        android:textColor="@color/app_cyan"
+        android:textSize="12sp" />
+</LinearLayout>

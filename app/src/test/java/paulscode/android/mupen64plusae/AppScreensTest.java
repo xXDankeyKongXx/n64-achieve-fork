@@ -105,7 +105,7 @@ public class AppScreensTest {
         TestLibrary.settle();
         Screenshots.save(library, "side-menu");
         MenuListView menu = library.findViewById(R.id.drawerNavigation);
-        assertEquals(R.id.menuItem_refreshRoms, menu.getMenu().getItem(0).getItemId());
+        assertEquals(R.id.menuItem_refreshRoms, menu.getMenu().getItem(1).getItemId());
     }
 
     @Test

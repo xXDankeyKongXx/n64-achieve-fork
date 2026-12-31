@@ -190,6 +190,10 @@ public class MenuListView extends ExpandableListView
             
             MenuItem item = getChild( groupPosition, childPosition );
 
+            // Some items show something of their own
+            if( item != null && item.getActionView() != null )
+                return item.getActionView();
+
             if( item != null && inflater != null)
             {
                 view = mMenuViews.get(item.getItemId());

@@ -3,6 +3,7 @@
 
     <style name="appTheme" parent="@android:style/Theme.Holo">
         <item name="preferenceTheme">@style/PreferenceThemeOverlay</item>
+        <item name="android:fontFamily">@font/chakra_petch</item>
         <item name="android:windowTranslucentStatus">true</item>
         <item name="android:windowTranslucentNavigation">true</item>
     </style>
@@ -11,12 +12,14 @@
         <item name="android:windowBackground">@android:color/black</item>
         <item name="android:colorBackground">@android:color/black</item>
         <item name="preferenceTheme">@style/PreferenceThemeOverlay</item>
+        <item name="android:fontFamily">@font/chakra_petch</item>
         <item name="android:navigationBarColor">@color/mupen_black</item>
     </style>
 
     <style name="Theme.AppCompat.Black.OverlayActionBar">
         <item name="windowActionBarOverlay">true</item>
         <item name="preferenceTheme">@style/PreferenceThemeOverlay</item>
+        <item name="android:fontFamily">@font/chakra_petch</item>
         <item name="android:navigationBarColor">@color/mupen_black</item>
     </style>
 
@@ -52,7 +55,7 @@
 
     <!-- Dark (default) Theme Styles -->
     <style name="MupenTheme_Dark.NoActionBar" parent="Theme.AppCompat.NoActionBar">
-        <item name="android:fontFamily">@string/default_font</item>
+        <item name="android:fontFamily">@font/chakra_petch</item>
         <item name="android:navigationBarColor">@color/app_background</item>
         <item name="android:textSize">17sp</item>
         <item name="android:statusBarColor">@color/app_card</item>
@@ -67,7 +70,7 @@
     </style>
 
     <style name="MupenTheme_Dark" parent="Theme.AppCompat">
-        <item name="android:fontFamily">@string/default_font</item>
+        <item name="android:fontFamily">@font/chakra_petch</item>
         <item name="android:navigationBarColor">@color/app_background</item>
         <item name="android:textSize">17sp</item>
         <item name="android:statusBarColor">@color/app_card</item>

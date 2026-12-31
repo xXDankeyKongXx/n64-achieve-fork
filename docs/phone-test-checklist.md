@@ -52,6 +52,13 @@ Set Display > Screen orientation to Auto, then copy a touchscreen profile and se
 - [ ] The grid rolls towards you and the stars drift. Scrolling through the games stays smooth.
 - [ ] Settings > Library > Moving background turns the movement off, and so does Android's "Remove animations".
 
+## Profile
+- [ ] Menu > Profile opens a small profile under the tab; tapping it opens the full one.
+- [ ] Choose a picture, then a GIF. Both are round, and the GIF moves.
+- [ ] Change the name and the showcase. They stay after closing the app.
+- [ ] A game you just played is first under Last played.
+- [ ] Passing 1,000 points shows "New badge!" in the game.
+
 ## Tapping a game
 - [ ] Rename: the new name shows in the library, and your saves still load.
 - [ ] Rename > "Original name" brings the old name back.

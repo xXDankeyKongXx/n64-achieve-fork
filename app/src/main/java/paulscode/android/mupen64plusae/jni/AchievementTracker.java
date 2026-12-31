@@ -9,6 +9,7 @@ import androidx.annotation.Nullable;
 import paulscode.android.mupen64plusae.R;
 import paulscode.android.mupen64plusae.achievement.AchievementIcons;
 import paulscode.android.mupen64plusae.achievement.GameAchievements;
+import paulscode.android.mupen64plusae.achievement.Milestone;
 import paulscode.android.mupen64plusae.achievement.UnlockStore;
 
 /** Watches for achievements while a game runs, and saves the ones the player gets */
@@ -67,9 +68,16 @@ final class AchievementTracker {
 
     private void onUnlocked(int id) {
         GameAchievements.Achievement achievement = mGame.achievements.get(id - 1);
+        Milestone before = Milestone.reached(mStore.points(mContext));
         mStore.unlock(mGame, achievement, System.currentTimeMillis());
         announce(achievement);
         unlockTheOneForAll();
+        Milestone now = Milestone.reached(mStore.points(mContext));
+        if (now != null && now != before) {
+            mListener.onAchievementMessage(mContext.getString(R.string.milestone_reached),
+                    mContext.getString(R.string.achievements_unlockedText, mContext.getString(now.title), now.points),
+                    now.draw(192));
+        }
     }
 
     /** Once unlocked it stays, even if achievements are added to the game later */

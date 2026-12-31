@@ -8,6 +8,7 @@ Games with achievements: The Legend of Zelda: Ocarina of Time and Diddy Kong Rac
 What it adds to M64Plus FZ:
 
 - Achievements. [How they work](docs/achievements.md).
+- A profile with your picture, points, badges, favorite achievements and last games. It stays on your device for now.
 - Folders for your games. Hold a game to drag it into order or onto a folder.
 - Tap a game to rename it or give it your own box art.
 - Separate on-screen button layouts and controller mappings for portrait and landscape.

@@ -37,6 +37,15 @@ public final class UnlockStore {
         return true;
     }
 
+    /** @return The points of everything unlocked, in all games */
+    public int points(Context context) {
+        int points = 0;
+        for (GameAchievements game : GameAchievements.all(context)) {
+            for (GameAchievements.Achievement each : game.achievements) if (isUnlocked(game, each)) points += each.points;
+        }
+        return points;
+    }
+
     public int count(GameAchievements game) {
         int count = 0;
         for (GameAchievements.Achievement each : game.achievements) if (isUnlocked(game, each)) count++;

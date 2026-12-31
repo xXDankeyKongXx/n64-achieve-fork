@@ -17,7 +17,7 @@ import paulscode.android.mupen64plusae.persistent.AppData;
 import paulscode.android.mupen64plusae.persistent.ConfigFile;
 
 /** A library of made-up games, for tests that open screens */
-final class TestLibrary {
+public final class TestLibrary {
     static final String[] GAMES = {"Cosmic Courier", "Frog Kart Derby", "Mystic Lagoon", "Pixel Rally",
             "Robo Garden", "Turbo Penguin"};
 
@@ -27,7 +27,7 @@ final class TestLibrary {
         return "0000000000000000000000000000000" + game;
     }
 
-    static void create(Context context) throws Exception {
+    public static void create(Context context) throws Exception {
         // The app asks the graphics chip for this, and there isn't one here
         ReflectionHelpers.setStaticField(AppData.class, "openGlVersion", "3.2");
         ReflectionHelpers.setStaticField(AppData.class, "openGlRenderer", "Test");

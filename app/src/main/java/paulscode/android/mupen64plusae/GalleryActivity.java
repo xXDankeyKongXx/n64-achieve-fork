@@ -100,6 +100,9 @@ import paulscode.android.mupen64plusae.jni.CoreService;
 import paulscode.android.mupen64plusae.persistent.AppData;
 import paulscode.android.mupen64plusae.persistent.ConfigFile;
 import paulscode.android.mupen64plusae.persistent.GlobalPrefs;
+import paulscode.android.mupen64plusae.player.PlayerProfile;
+import paulscode.android.mupen64plusae.player.ProfileActivity;
+import paulscode.android.mupen64plusae.player.ProfileViews;
 import paulscode.android.mupen64plusae.task.ExtractAssetsOrCleanupTask;
 import paulscode.android.mupen64plusae.task.GalleryRefreshTask;
 import paulscode.android.mupen64plusae.task.GalleryRefreshTask.GalleryRefreshFinishedListener;
@@ -143,6 +146,7 @@ public class GalleryActivity extends AppCompatActivity implements GameSidebarAct
 
     // Widgets
     private RecyclerView mGridView;
+    private View mProfileCard;
     private DrawerLayout mDrawerLayout = null;
     private ActionBarDrawerToggle mDrawerToggle;
     private GameSidebar mDrawerList;
@@ -535,6 +539,10 @@ public class GalleryActivity extends AppCompatActivity implements GameSidebarAct
         // Select the Library section
         mDrawerList.getMenu().getItem( 0 ).setChecked( true );
 
+        // The player's profile opens under its menu item
+        mProfileCard = getLayoutInflater().inflate( R.layout.profile_card, mDrawerList, false );
+        mDrawerList.getMenu().findItem( R.id.menuItem_profileCard ).setActionView( mProfileCard );
+
         // Handle menu item selections
         mDrawerList.setOnClickListener(GalleryActivity.this::onOptionsItemSelected);
 
@@ -689,6 +697,8 @@ public class GalleryActivity extends AppCompatActivity implements GameSidebarAct
             mGameSidebar.setVisibility( View.GONE );
             mDrawerList.setVisibility( View.VISIBLE );
         }
+
+        updateProfileCard();
 
         // This is called here rather than onCreate otherwise onQueryTextChange is called on creation
         createSearchMenu();
@@ -859,7 +869,10 @@ public class GalleryActivity extends AppCompatActivity implements GameSidebarAct
     @Override
     public boolean onOptionsItemSelected( MenuItem item )
     {
-        if (item.getItemId() == R.id.menuItem_refreshRoms) {
+        if (item.getItemId() == R.id.menuItem_profileCard) {
+            startActivity( new Intent( this, ProfileActivity.class ) );
+            return true;
+        } else if (item.getItemId() == R.id.menuItem_refreshRoms) {
             Intent intent = new Intent(this, ScanRomsActivity.class);
             mLaunchScanRoms.launch(intent);
             return true;
@@ -1357,6 +1370,15 @@ public class GalleryActivity extends AppCompatActivity implements GameSidebarAct
                     mFolders.arrange( md5s, folder.id ).size(), false, mGlobalPrefs.coverArtScale ) );
         }
         return result;
+    }
+
+    private void updateProfileCard()
+    {
+        final PlayerProfile profile = new PlayerProfile( this, mGlobalPrefs );
+        ProfileViews.fill( mProfileCard, profile );
+        profile.prepareIcons( mGlobalPrefs, () -> {
+            if (!isDestroyed()) ProfileViews.fill( mProfileCard, profile );
+        } );
     }
 
     private void updateBackground()

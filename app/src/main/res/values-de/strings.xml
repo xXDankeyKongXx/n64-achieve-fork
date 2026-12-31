@@ -61,7 +61,7 @@
    <string name="menuItem_settings">Einstellungen</string>
    <string name="menuItem_globalSettings">Allgemeine Einstellungen</string>
    <string name="menuItem_sensorConfiguration">Sensorkonfiguration</string>
-   <string name="menuItem_profiles">Profile</string>
+   <string name="menuItem_profiles">Voreinstellungen</string>
    <string name="menuItem_help">Hilfe</string>
    <string name="menuItem_faq">FAQ</string>
    <string name="menuItem_helpForum">Hilfeforum</string>

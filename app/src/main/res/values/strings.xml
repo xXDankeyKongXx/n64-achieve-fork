@@ -78,7 +78,7 @@
     <string name="menuItem_globalSettings">Global settings</string>
     <string name="menuItem_sensorConfiguration">Sensor configuration</string>
     <string name="menuItem_buttonsConfiguration">Buttons configuration</string>
-    <string name="menuItem_profiles">Profiles</string>
+    <string name="menuItem_profiles">Presets</string>
     <string name="menuItem_emulationProfiles">Emulation</string>
     <string name="menuItem_touchscreenProfiles">Touchscreen</string>
     <string name="menuItem_controllerProfiles">Controller</string>
@@ -1062,14 +1062,41 @@
 
 
     <!-- Achievements -->
+    <string name="profile_title">Profile</string>
+    <string name="profile_defaultName">Player 1</string>
+    <string name="profile_name">Your name</string>
+    <string name="profile_picture">Your picture. Tap to change it.</string>
+    <string name="profile_pictureChoose">Choose a picture or GIF</string>
+    <string name="profile_open">View full profile</string>
+    <string name="profile_showcase">Showcase</string>
+    <string name="profile_change">Change</string>
+    <string name="profile_chooseUpTo">Choose up to %1$d</string>
+    <string name="profile_badges">Badges</string>
+    <string name="profile_lastPlayed">Last played</string>
+    <string name="profile_history">Full history</string>
+    <string name="profile_points">points</string>
+    <string name="profile_unlocked">achievements</string>
+    <string name="profile_mastered">mastered</string>
+    <string name="profile_noUnlocks">Achievements you earn will show here.</string>
+    <string name="profile_noGames">Games you play will show here.</string>
+    <string name="milestone_none">No badge yet</string>
+    <string name="milestone_next">%1$,d points to %2$s</string>
+    <string name="milestone_last">You have the highest badge!</string>
+    <string name="milestone_reached">New badge!</string>
+    <string name="milestone_dusk">Dusk</string>
+    <string name="milestone_neon">Neon</string>
+    <string name="milestone_midnight">Midnight</string>
+    <string name="milestone_chrome">Chrome</string>
+    <string name="milestone_prism">Prism</string>
+    <string name="milestone_afterscore">Afterscore</string>
     <string name="achievements_title">Achievements</string>
     <string name="achievements_none">There are no achievements for this game yet.</string>
     <string name="achievements_count">%1$d of %2$d unlocked · %3$d points</string>
     <string name="achievements_tile" translatable="false">%1$d/%2$d</string>
-    <string name="achievements_points">%1$d points</string>
+    <string name="achievements_points">%1$,d points</string>
     <string name="achievements_unlockedOn">%1$s · unlocked %2$s</string>
     <string name="achievements_unlocked">Achievement unlocked!</string>
-    <string name="achievements_unlockedText">%1$s · %2$d points</string>
+    <string name="achievements_unlockedText">%1$s · %2$,d points</string>
     <string name="achievements_progress">%1$d of %2$d unlocked</string>
     <string name="achievements_offCheats">Off while cheats are on</string>
     <string name="achievements_offNetplay">Off during netplay</string>
