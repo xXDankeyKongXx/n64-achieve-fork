@@ -51,15 +51,15 @@ public class AchievementTrackerTest {
     @Test
     public void unlocksAreSavedAndNotWatchedAgain() {
         assertNotNull(start(OCARINA, false, false));
-        assertEquals(21, watched.size());
+        assertEquals(31, watched.size());
         unlocked.invoke(1);
-        assertEquals(Arrays.asList("Achievements: 0 of 21 unlocked",
+        assertEquals(Arrays.asList("Achievements: 0 of 31 unlocked",
                 "Achievement unlocked!: Boy With a Blade · 5 points"), messages);
 
         assertNotNull(start(OCARINA.toLowerCase(), false, false));
-        assertEquals(20, watched.size());
+        assertEquals(30, watched.size());
         assertEquals(Integer.valueOf(2), watched.get(0));
-        assertEquals("Achievements: 1 of 21 unlocked", messages.get(0));
+        assertEquals("Achievements: 1 of 31 unlocked", messages.get(0));
     }
 
     @Test

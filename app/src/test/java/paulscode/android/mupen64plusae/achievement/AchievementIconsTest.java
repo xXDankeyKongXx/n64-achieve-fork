@@ -205,7 +205,7 @@ public class AchievementIconsTest {
         assertNull(AchievementIcons.load(context, game, game.achievements.get(0)));
         prepare(game, rom, null);
 
-        Bitmap sheet = Bitmap.createBitmap(7 * 200, 3 * 200, Bitmap.Config.ARGB_8888);
+        Bitmap sheet = Bitmap.createBitmap(7 * 200, (game.achievements.size() + 6) / 7 * 200, Bitmap.Config.ARGB_8888);
         Canvas canvas = new Canvas(sheet);
         canvas.drawColor(0xFF1A1033);
         for (int i = 0; i < game.achievements.size(); i++) {
@@ -244,7 +244,7 @@ public class AchievementIconsTest {
             out.write(rom(game));
         }
         prepare(game, "game.z64", save("game.zip", zip.toByteArray()));
-        assertNotNull(AchievementIcons.load(context, game, game.achievements.get(20)));
+        assertNotNull(AchievementIcons.load(context, game, game.achievements.get(30)));
     }
 
     @Test

@@ -32,7 +32,7 @@ Set Display > Screen orientation to Auto, then copy a touchscreen profile and se
 - [ ] Hold a controller button, turn the phone, let go: it doesn't stay down.
 
 ## Achievements (Ocarina of Time, USA 1.0, 1.1 or 1.2)
-- [ ] Starting the game shows "Achievements: 0 of 21 unlocked".
+- [ ] Starting the game shows "Achievements: 0 of 31 unlocked".
 - [ ] New file: getting the Kokiri Sword shows a pop-up. The list in the pause menu shows it as unlocked.
 - [ ] Pop-ups show both upright and sideways, and after turning the phone during a game.
 - [ ] Exit and start again: it is still unlocked, and doesn't pop up twice.

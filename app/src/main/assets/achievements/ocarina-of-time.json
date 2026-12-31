@@ -60,7 +60,17 @@
     "digit-0": {"file": 940, "at": "3040", "format": "i8", "width": 8, "height": 16},
     "digit-1": {"file": 940, "at": "30C0", "format": "i8", "width": 8, "height": 16},
     "digit-2": {"file": 940, "at": "3140", "format": "i8", "width": 8, "height": 16},
-    "digit-5": {"file": 940, "at": "32C0", "format": "i8", "width": 8, "height": 16}
+    "digit-5": {"file": 940, "at": "32C0", "format": "i8", "width": 8, "height": 16},
+    "fire-arrow": {"file": 8, "at": "4000", "format": "rgba32", "width": 32, "height": 32},
+    "ice-arrow": {"file": 8, "at": "C000", "format": "rgba32", "width": 32, "height": 32},
+    "light-arrow": {"file": 8, "at": "12000", "format": "rgba32", "width": 32, "height": 32},
+    "bottle": {"file": 8, "at": "14000", "format": "rgba32", "width": 32, "height": 32},
+    "hylian-shield": {"file": 8, "at": "3F000", "format": "rgba32", "width": 32, "height": 32},
+    "goron-tunic": {"file": 8, "at": "42000", "format": "rgba32", "width": 32, "height": 32},
+    "zora-tunic": {"file": 8, "at": "43000", "format": "rgba32", "width": 32, "height": 32},
+    "hover-boots": {"file": 8, "at": "46000", "format": "rgba32", "width": 32, "height": 32},
+    "sun": {"file": 773, "at": "1420", "format": "rgba16", "width": 32, "height": 32},
+    "life": {"file": 940, "at": "400", "format": "ia8", "width": 16, "height": 16}
   },
   "achievements": [
     {
@@ -73,6 +83,32 @@
         "back": ["#2E9E5B", "#0E3B2E"],
         "layers": [
           ["kokiri-sword", 7, 7, 50, 50]
+        ]
+      }
+    },
+    {
+      "id": "deku-shield",
+      "title": "Handle With Care",
+      "text": "Get the Deku Shield.",
+      "points": 5,
+      "rule": "{playing}_d0xQ{save+9E}=0_0xQ{save+9E}=1",
+      "icon": {
+        "back": ["#A8763E", "#3E2A1A"],
+        "layers": [
+          ["deku-shield", 7, 7, 50, 50]
+        ]
+      }
+    },
+    {
+      "id": "hylian-shield",
+      "title": "Standard Issue",
+      "text": "Get the Hylian Shield.",
+      "points": 5,
+      "rule": "{playing}_d0xR{save+9E}=0_0xR{save+9E}=1",
+      "icon": {
+        "back": ["#4A6FD0", "#1A1F55"],
+        "layers": [
+          ["hylian-shield", 7, 7, 50, 50]
         ]
       }
     },
@@ -231,6 +267,22 @@
       }
     },
     {
+      "id": "three-hearts",
+      "title": "Three Is Plenty",
+      "text": "Defeat Ganon and reach the ending with only 3 full hearts. Up to 3 Pieces of Heart are fine.",
+      "points": 100,
+      "rule": "0xX{save+1354}<3_d0xX{save+135C}=0_0xX{save+135C}=3_0x {save+2C}=48",
+      "icon": {
+        "back": ["#FF5A5A", "#3B0F3F"],
+        "layers": [
+          ["master-sword", 10, 1, 44, 44],
+          ["life", 4, 42, 18, 18, "#FF4632"],
+          ["life", 23, 42, 18, 18, "#FF4632"],
+          ["life", 42, 42, 18, 18, "#FF4632"]
+        ]
+      }
+    },
+    {
       "id": "eponas-song",
       "title": "Horse Whisperer",
       "text": "Learn Epona's Song.",
@@ -241,6 +293,20 @@
         "layers": [
           ["carrot", 5, 18, 38, 38],
           ["note", 35, 8, 22, 33]
+        ]
+      }
+    },
+    {
+      "id": "suns-song",
+      "title": "Rise and Shine",
+      "text": "Learn the Sun's Song.",
+      "points": 5,
+      "rule": "{playing}_d0xT{save+A5}=0_0xT{save+A5}=1",
+      "icon": {
+        "back": ["#FFB347", "#8C3A5A"],
+        "layers": [
+          ["sun", 6, 20, 36, 36],
+          ["note", 38, 5, 22, 33, "#FFF064"]
         ]
       }
     },
@@ -333,6 +399,89 @@
         "back": ["#FF71CE", "#5A1F6E"],
         "layers": [
           ["mirror-shield", 7, 7, 50, 50]
+        ]
+      }
+    },
+    {
+      "id": "goron-tunic",
+      "title": "Dressed for the Heat",
+      "text": "Get the Goron Tunic.",
+      "points": 10,
+      "rule": "{playing}_d0xN{save+9F}=0_0xN{save+9F}=1",
+      "icon": {
+        "back": ["#E0562B", "#4D0F1E"],
+        "layers": [
+          ["goron-tunic", 7, 7, 50, 50]
+        ]
+      }
+    },
+    {
+      "id": "zora-tunic",
+      "title": "Breathing Room",
+      "text": "Get the Zora Tunic.",
+      "points": 10,
+      "rule": "{playing}_d0xO{save+9F}=0_0xO{save+9F}=1",
+      "icon": {
+        "back": ["#2E7FE0", "#0F1F5C"],
+        "layers": [
+          ["zora-tunic", 7, 7, 50, 50]
+        ]
+      }
+    },
+    {
+      "id": "iron-boots",
+      "title": "That Sinking Feeling",
+      "text": "Get the Iron Boots.",
+      "points": 10,
+      "rule": "{playing}_d0xR{save+9F}=0_0xR{save+9F}=1",
+      "icon": {
+        "back": ["#5F8FA8", "#1C2A4A"],
+        "layers": [
+          ["iron-boots", 7, 7, 50, 50]
+        ]
+      }
+    },
+    {
+      "id": "hover-boots",
+      "title": "Walking on Air",
+      "text": "Get the Hover Boots.",
+      "points": 10,
+      "rule": "{playing}_d0xS{save+9F}=0_0xS{save+9F}=1",
+      "icon": {
+        "back": ["#E8C86A", "#5A3F6E"],
+        "layers": [
+          ["hover-boots", 7, 7, 50, 50]
+        ]
+      }
+    },
+    {
+      "id": "all-arrows",
+      "title": "Elemental Archer",
+      "text": "Get the Fire, Ice and Light Arrows.",
+      "points": 25,
+      "rule": "{playing}_0xH{save+7B}=4_0xH{save+7D}=12_0xH{save+87}=18_O:d0xH{save+7B}!=4_O:d0xH{save+7D}!=12_d0xH{save+87}!=18",
+      "icon": {
+        "back": ["#8A5BD1", "#22124A"],
+        "layers": [
+          ["fire-arrow", 2, 3, 34, 34],
+          ["ice-arrow", 28, 3, 34, 34],
+          ["light-arrow", 15, 27, 34, 34]
+        ]
+      }
+    },
+    {
+      "id": "all-bottles",
+      "title": "Bottle Collector",
+      "text": "Get all 4 bottles. Ruto's Letter only counts once it's delivered.",
+      "points": 25,
+      "rule": "{playing}_0xH{save+85}!=255_0xH{save+85}!=27_0xH{save+84}!=255_0xH{save+84}!=27_0xH{save+8B}!=255_0xH{save+8B}!=27_0xH{save+8A}!=255_0xH{save+8A}!=27_O:d0xH{save+85}=255_O:d0xH{save+85}=27_O:d0xH{save+84}=255_O:d0xH{save+84}=27_O:d0xH{save+8B}=255_O:d0xH{save+8B}=27_O:d0xH{save+8A}=255_d0xH{save+8A}=27",
+      "icon": {
+        "back": ["#5FC9B8", "#1A3A5C"],
+        "layers": [
+          ["bottle", 3, 3, 29, 29],
+          ["bottle", 32, 3, 29, 29],
+          ["bottle", 3, 32, 29, 29],
+          ["bottle", 32, 32, 29, 29]
         ]
       }
     },

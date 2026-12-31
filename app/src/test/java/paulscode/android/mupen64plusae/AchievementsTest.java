@@ -78,9 +78,9 @@ public class AchievementsTest {
         AlertDialog dialog = AchievementsDialog.show(screen, OCARINA[0], null, null); // Versions share unlocks
         TestLibrary.settle();
         Screenshots.save(dialog.getWindow(), "achievements");
-        assertEquals(21, dialog.getListView().getCount());
+        assertEquals(31, dialog.getListView().getCount());
         assertEquals("Boy With a Blade", ((GameAchievements.Achievement) dialog.getListView().getItemAtPosition(0)).title);
-        assertEquals("eponas-song", ((GameAchievements.Achievement) dialog.getListView().getItemAtPosition(12)).id);
+        assertEquals("eponas-song", ((GameAchievements.Achievement) dialog.getListView().getItemAtPosition(15)).id);
     }
 
     @Test
@@ -104,13 +104,13 @@ public class AchievementsTest {
         TestLibrary.settle();
         Screenshots.save(library, "library-achievements");
         RecyclerView grid = library.findViewById(R.id.gridview);
-        assertEquals("2/21", count(grid, 1)); // Played last, so it comes first
+        assertEquals("2/31", count(grid, 1)); // Played last, so it comes first
         assertEquals("0/0", count(grid, 2));
 
         store.unlock(game, game.achievements.get(2), 1);
         library.refreshGrid();
         TestLibrary.settle();
-        assertEquals("3/21", count(grid, 1));
+        assertEquals("3/31", count(grid, 1));
     }
 
     private static String count(RecyclerView grid, int position) {

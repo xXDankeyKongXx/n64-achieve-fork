@@ -9,7 +9,7 @@ fork of M64Plus FZ. Work goes straight to `main`. The [README](README.md) says w
 - The owner named this app **Mupen64 Afterscore Edition**. Afterscore is the achievement service. The app ID (`org.n64achieve.fork`), save folder
   (`N64AchieveFork`) and repository keep the old name, so test installs keep their data. Decide on the ID
   before the first release: it can't change later without losing players' data.
-- Achievements work offline: 21 for Ocarina of Time (USA 1.0, 1.1, 1.2), a list in the game menu and pause
+- Achievements work offline: 31 for Ocarina of Time (USA 1.0, 1.1, 1.2), a list in the game menu and pause
   menu, pop-ups, and a count on every game in the library. Icons are made on the device from the player's own game; only tested with a made-up ROM
   so far. See [docs/achievements.md](docs/achievements.md).
 - The owner plays on a phone, and Ocarina of Time's first achievement was detected there. In an Android emulator,
