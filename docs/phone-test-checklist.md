@@ -75,6 +75,11 @@ Set Display > Screen orientation to Auto, then copy a touchscreen profile and se
 - [ ] Reaching the end of the first stage shows Firm Handshake at once.
 - [ ] The demos, the menu, loading a save and going back to the castle unlock nothing.
 
+## Achievements (Beetle Adventure Racing!, USA)
+- [ ] The list shows 28 achievements with the game's art, and Bug Collector has a blue and orange frame.
+- [ ] Smashing the first point crate of a championship shows Handle With Crash at once. In a single race it shows none.
+- [ ] Winning a race shows a pop-up at the finish line. Running out of time, the demos and the menus show none.
+
 ## Library background
 - [ ] The grid rolls towards you and the stars drift. Scrolling through the games stays smooth.
 - [ ] Settings > Library > Moving background turns the movement off, and so does Android's "Remove animations".

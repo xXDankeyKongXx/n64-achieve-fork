@@ -54,6 +54,9 @@ describes, with the places of their sprites. The end pictures are two files, the
 [decompilation](https://github.com/0perand9/glover-decomp) knows many names. `time` is a moment in all of a model's animations in a row. Look at
 the hand's poses before using one: some look rude when still.
 
+`BeetleRom` reads the numbered pictures (`UVBT`), textures (`UVTX`) and models (`UVMD`) of Beetle Adventure Racing!. Cars have no colour of their
+own, so they need `paint`; `light` brightens models that are dark in the game.
+
 To see the icons, put your own games in a folder and run `TEST_ROMS=<folder> ./gradlew :app:testDebugUnitTest
 --tests '*RealRomsTest*'`. They are saved in `app/build/real-icons`; don't commit them.
 
@@ -118,6 +121,16 @@ Glover's comes from its [decompilation](https://github.com/0perand9/glover-decom
 - `stats` are 32-bit numbers: score, Garibs, lives, hearts, the level's time and then timers of potions. Falling costs a life and no hearts.
 - `cheats` has bit 0 set on Easy by itself, as it shows where Garibs are. Any other cheat turns the achievements off.
 - `times` start with the developers' best times, which `all-times` compares with.
+
+Beetle Adventure Racing!'s was found by comparing memory, with names from its [decompilation](https://github.com/bryankruman/BeetleDecomp):
+
+- `game`+A4 is what's running (5 race, 6 battle, 7 the winner's stage, 14 menus), +44 the track (5 Coventry, 6 Wicked Woods, 7 Mayhem, 8 Sunset,
+  9 Inferno, 10 Metro, 11 Stunt O'Rama), +24 people, +28 other cars (1 is a Duel) and +180 the circuit, or the difficulty of a single race.
+- `race`+164 is the mode (1 single, 2 championship), +186 becomes 1 when a race is really finished and not when time runs out, +F0 has everyone's
+  times with the player's first, +15C the bonus points and +154 the Continues.
+- The winner's stage only follows a circuit for whoever is first overall. Second place goes back to the menu.
+- `save` has 5 names and best times for each track (Coventry and Mayhem first; the order of the others isn't known), then what's open.
+- `player` points to code that moves for each track, which has where the car is at +6B58.
 
 How it runs: `jni/AchievementTracker` starts with a game, `ae-bridge/src/achievements.cpp` checks the rules for
 each picture shown, and `achievement/UnlockStore` saves unlocks on the device. Achievements are off with cheats or

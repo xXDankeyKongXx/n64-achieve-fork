@@ -22,6 +22,7 @@ interface GameArt {
             case "super-smash-bros": return new SmashBrosRom(rom, filesAt);
             case "banjo-kazooie": return new BanjoKazooieRom(rom, filesAt);
             case "glover": return new GloverRom(rom, filesAt);
+            case "beetle": return new BeetleRom(rom, filesAt);
             default: throw new IllegalArgumentException(reader);
         }
     }
