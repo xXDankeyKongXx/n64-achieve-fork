@@ -9,7 +9,7 @@ fork of M64Plus FZ. Work goes straight to `main`. The [README](README.md) says w
 - The owner named this app **Mupen64 Afterscore Edition**. Afterscore is the achievement service. The app ID (`org.n64achieve.fork`), save folder
   (`N64AchieveFork`) and repository keep the old name, so test installs keep their data. Decide on the ID
   before the first release: it can't change later without losing players' data.
-- Achievements work offline: 32 for Ocarina of Time (USA 1.0, 1.1, 1.2), 41 for Majora's Mask (USA) and 27 for Diddy Kong Racing (all 5 versions), a list in the game menu and pause
+- Achievements work offline: 32 for Ocarina of Time (USA 1.0, 1.1, 1.2), 41 for Majora's Mask (USA), 27 for Diddy Kong Racing (all 5 versions) and 34 for Bomberman 64 (USA), a list in the game menu and pause
   menu, pop-ups, and a count on every game in the library. Icons are made on the device from the player's own game. See [docs/achievements.md](docs/achievements.md).
 - The Profile tab in the menu opens a small profile; "View full profile" opens the rest (package `player`). It is only on
   this device: name, round picture (GIFs move), 5 chosen achievements, last 5 games, full history, and a milestone badge
@@ -19,7 +19,9 @@ fork of M64Plus FZ. Work goes straight to `main`. The [README](README.md) says w
   Diddy Kong Racing's icons and addresses were checked with the real USA 1.0 game on a computer; no achievement
   has been earned in it yet. Majora's Mask's icons and 31 of its
   rules were checked with the real game on a computer (a filled save file, compared with the game's pause menu). Not checked
-  there: the great spin, ranch, frogs, full notebook, first return, Goht unhurt and the three Majora ones. In an Android emulator,
+  there: the great spin, ranch, frogs, full notebook, first return, Goht unhurt and the three Majora ones. Bomberman 64's icons, memory
+  layout, a real boss win and a real final-stage win (Draco's fight set to count as Sirius's) were checked the same way; nobody has played it through.
+  In an Android emulator,
   the core's test ROM ran with test achievements, upright, sideways and turned in between. The GitHub build has never run.
 
 ## Next
@@ -28,8 +30,6 @@ The owner's plan, in this order:
 
 1. More N64 games' achievements. Smash Racers, the owner's Diddy Kong Racing mod (private repository
    `dkr-smash-racers`), would need its own set, and a new version entry for every build.
-   Bomberman 64 is next: its decompilation has almost no names and GameShark lists disagree, so its addresses and art have to
-   be found with the owner's own copy of the game.
 2. Online accounts, so unlocks are saved to a profile. Then a Friends tab that opens Add Friend (search by name), Online,
    Offline and Blocked, with messages between players; a Leaderboards tab for all players; privacy (public, friends or
    private); GIPHY and checks on uploaded pictures. The owner writes the achievements; the

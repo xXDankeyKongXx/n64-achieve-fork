@@ -18,6 +18,7 @@ interface GameArt {
         switch (reader) {
             case "zelda": return new ZeldaRom(rom, filesAt);
             case "diddy-kong-racing": return new DiddyKongRacingRom(rom, filesAt);
+            case "bomberman-64": return new Bomberman64Rom(rom, filesAt);
             default: throw new IllegalArgumentException(reader);
         }
     }

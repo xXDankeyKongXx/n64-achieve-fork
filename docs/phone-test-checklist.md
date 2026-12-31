@@ -53,6 +53,12 @@ Set Display > Screen orientation to Auto, then copy a touchscreen profile and se
 - [ ] Winning a trophy race shows a pop-up for gold only.
 - [ ] Opening a file that is already further on, and Tracks mode, unlock nothing by themselves.
 
+## Achievements (Bomberman 64, USA)
+- [ ] The list shows 34 achievements with the game's art, and The Bomberman has a frame of Gold Cards with four crystals.
+- [ ] Clearing Stage 1 shows a pop-up on the results screen, and so do the first Gold Card and target time.
+- [ ] Leaving a stage early after picking up a card shows none.
+- [ ] Opening a file that is already further on, and Battle mode, unlock nothing by themselves.
+
 ## Library background
 - [ ] The grid rolls towards you and the stars drift. Scrolling through the games stays smooth.
 - [ ] Settings > Library > Moving background turns the movement off, and so does Android's "Remove animations".

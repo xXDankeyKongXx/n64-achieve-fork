@@ -41,6 +41,9 @@ If that fails, trophies show instead.
 [decompilation](https://github.com/DavidSM64/Diddy-Kong-Racing)'s `tools/dkr_assets_tool_extract.json`, so all
 versions share the same art.
 
+`Bomberman64Rom` reads pictures by the number of their file in the list at 0x300000 of the ROM, and their part of that file. Portraits
+and items are cut out of the pictures with the game's messages.
+
 To see the icons, put your own games in a folder and run `TEST_ROMS=<folder> ./gradlew :app:testDebugUnitTest
 --tests '*RealRomsTest*'`. They are saved in `app/build/real-icons`; don't commit them.
 
@@ -60,6 +63,18 @@ masks. `majora` is going straight from Majora's room to Termina Field, which onl
 Diddy Kong Racing's comes from its decompilation too (`include/structs.h`, `Settings`; addresses in `ver/symbols`).
 The game gives trophies in a menu, so those rules use `{ranking}`. Its own "free balloon" cheat code counts towards
 the 47 balloons.
+
+Bomberman 64's was found by running the USA version and reading its code, as its decompilation has almost no names yet:
+
+- The save data starts with 44 bits for the Custom parts (11 for each of head, body, arms and legs, the first unused), then 120 for
+  the Gold Cards, 5 for each stage. The fifth is for the target time. Bits are counted from the lowest.
+- `save+24` is 1 in Hard mode. From `save+6C` on there are 24 best times, which are 0 until a stage is cleared.
+- `game+4` is the scene (from 40 on it is a stage), `game+40` has bit 3 set while a won stage is being saved, `game+54` has
+  the lives and `game+78` the seconds played.
+- Leaving a stage early takes back what was found there, so those rules use `{won}`. They also need to have seen fewer
+  before since a file was opened (`{opening}`), so a finished file unlocks nothing.
+- The game's own rewards: a set of Custom parts for all 120 cards, one for beating Sirius within 3 hours of play, and a gold one for all
+  120 cards within 3 hours in Hard mode. The last has no achievement.
 
 How it runs: `jni/AchievementTracker` starts with a game, `ae-bridge/src/achievements.cpp` checks the rules for
 each picture shown, and `achievement/UnlockStore` saves unlocks on the device. Achievements are off with cheats or

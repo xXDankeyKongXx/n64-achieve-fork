@@ -21,7 +21,7 @@ for number,v in enumerate(g['versions']):
             if a['rule']=='all': continue # the app works this one out
             rule=a['rule']
             for name,part in g['shared'].items(): rule=rule.replace('{'+name+'}',part)
-            print(a['id']+'\t'+re.sub(r'\{(\w+)(?:\+(\w+))?\}',lambda m:'%06x'%(int(v[m[1]],16)+int(m[2] or '0',16)),rule),file=out)
+            print(a['id']+'\t'+re.sub(r'\{(\w+)(?:\+([0-9A-F]+))?\}',lambda m:'%06x'%(int(v[m[1]],16)+int(m[2] or '0',16)),rule),file=out)
 P
     for rules in "$OUT"/rules*; do echo "$name: $("$OUT/test" < "$rules")"; done
     rm "$OUT"/rules*
