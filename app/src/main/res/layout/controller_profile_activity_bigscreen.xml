@@ -20,8 +20,8 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="?attr/colorPrimary"
-        app:tabIndicatorColor="@color/app_gold"
-        app:tabSelectedTextColor="@color/app_gold"
+        app:tabIndicatorColor="@color/app_pink"
+        app:tabSelectedTextColor="@color/app_pink"
         app:tabTextColor="@color/gray1" />
 
     <TextView

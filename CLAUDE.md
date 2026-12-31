@@ -4,5 +4,5 @@
   `./gradlew :app:testDebugUnitTest`; `AppScreensTest` and the other screen tests open the real screens
   and save pictures to `app/build/screenshots`. Add a test for any new screen. The emulator engine
   can't run there, so gameplay and the pause menu need a phone.
-- Use the `app_*` colours in `values/colors.xml`.
+- The look is vaporwave: use the `app_*` colours in `values/colors.xml` (pink titles, cyan details, purple cards).
 - The owner is building their own achievement system. Don't bring RetroAchievements back.

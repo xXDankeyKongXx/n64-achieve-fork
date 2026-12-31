@@ -297,7 +297,7 @@ public class GalleryItem
                         view.setClickable( item.folderId != null );
                         view.setLongClickable( false );
                         view.setBackground( null );
-                        tv1.setTextColor( activity.getColor( R.color.app_blue ) );
+                        tv1.setTextColor( activity.getColor( R.color.app_cyan ) );
                         linearLayout.setPadding( 0, 0, 0, 0 );
                         tv1.setPadding( 25, 10, 0, 0 );
                         tv1.setTextSize( TypedValue.COMPLEX_UNIT_DIP, 14.5f );
@@ -309,7 +309,7 @@ public class GalleryItem
                         view.setClickable( true );
                         view.setLongClickable( true );
                         view.setBackgroundResource( R.drawable.bg_card );
-                        tv1.setTextColor( activity.getColor( R.color.app_gold ) );
+                        tv1.setTextColor( activity.getColor( R.color.app_pink ) );
                         linearLayout.setPadding( activity.galleryHalfSpacing,
                                 activity.galleryHalfSpacing, activity.galleryHalfSpacing,
                                 activity.galleryHalfSpacing );
@@ -328,7 +328,7 @@ public class GalleryItem
                             countView.setVisibility( View.VISIBLE );
                         }
 
-                        artView.setImageResource( item.folderId != null ? R.drawable.ic_folder_gold
+                        artView.setImageResource( item.folderId != null ? R.drawable.ic_folder_pink
                                 : R.drawable.default_coverart );
                         artView.setScaleType( item.folderId != null ? ImageView.ScaleType.FIT_CENTER
                                 : ImageView.ScaleType.FIT_XY );

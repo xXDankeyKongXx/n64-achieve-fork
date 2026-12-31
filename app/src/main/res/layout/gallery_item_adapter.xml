@@ -31,7 +31,7 @@
             android:ellipsize="end"
             android:text="@string/galleryItemAdapter_dummyText"
             android:textAppearance="?android:attr/textAppearanceSmall"
-            android:textColor="@color/app_gold" />
+            android:textColor="@color/app_pink" />
 
         <TextView
             android:id="@+id/itemCount"
@@ -39,7 +39,7 @@
             android:layout_height="wrap_content"
             android:maxLines="1"
             android:textAppearance="?android:attr/textAppearanceSmall"
-            android:textColor="@color/app_blue"
+            android:textColor="@color/app_cyan"
             android:visibility="gone" />
     </LinearLayout>
 </LinearLayout>

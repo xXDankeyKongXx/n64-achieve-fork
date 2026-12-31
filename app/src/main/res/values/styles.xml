@@ -56,11 +56,12 @@
         <item name="android:navigationBarColor">@color/app_background</item>
         <item name="android:textSize">17sp</item>
         <item name="android:statusBarColor">@color/app_card</item>
-        <item name="android:windowBackground">@color/app_background</item>
+        <item name="android:windowBackground">@drawable/bg_screen</item>
         <item name="colorBackgroundFloating">@color/app_card</item>
         <item name="colorPrimary">@color/app_card</item>
         <item name="colorPrimaryDark">@color/app_card</item>
-        <item name="colorAccent">@color/app_blue</item>
+        <item name="colorAccent">@color/app_cyan</item>
+        <item name="colorButtonNormal">@color/app_field</item>
         <item name="android:textColorPrimary">@color/app_title</item>
         <item name="android:textColorSecondary">@color/app_detail</item>
     </style>
@@ -70,11 +71,12 @@
         <item name="android:navigationBarColor">@color/app_background</item>
         <item name="android:textSize">17sp</item>
         <item name="android:statusBarColor">@color/app_card</item>
-        <item name="android:windowBackground">@color/app_background</item>
+        <item name="android:windowBackground">@drawable/bg_screen</item>
         <item name="colorBackgroundFloating">@color/app_card</item>
         <item name="colorPrimary">@color/app_card</item>
         <item name="colorPrimaryDark">@color/app_card</item>
-        <item name="colorAccent">@color/app_blue</item>
+        <item name="colorAccent">@color/app_cyan</item>
+        <item name="colorButtonNormal">@color/app_field</item>
         <item name="android:textColorPrimary">@color/app_title</item>
         <item name="android:textColorSecondary">@color/app_detail</item>
     </style>

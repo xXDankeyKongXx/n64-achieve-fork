@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- A dusk sky, glowing at the bottom -->
+    <gradient
+        android:startColor="@color/app_background"
+        android:centerColor="@color/app_background"
+        android:endColor="@color/app_glow"
+        android:type="linear"
+        android:angle="270"/>
+
+</shape>

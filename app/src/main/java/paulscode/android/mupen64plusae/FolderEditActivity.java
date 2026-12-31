@@ -118,7 +118,7 @@ public class FolderEditActivity extends AppCompatActivity {
         Bitmap bitmap = name == null ? null
                 : BitmapFactory.decodeFile(new File(GameFolders.pictures(getFilesDir()), name).getPath());
         if (bitmap != null) view.setImageBitmap(bitmap);
-        else view.setImageResource(R.drawable.ic_folder_gold);
+        else view.setImageResource(R.drawable.ic_folder_pink);
         findViewById(R.id.folderRemovePicture).setVisibility(name == null ? View.GONE : View.VISIBLE);
     }
 

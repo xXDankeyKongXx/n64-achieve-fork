@@ -11,25 +11,26 @@
     <color name="blue2">#262F7D</color>
     <color name="gray1">#E5E5E5</color>
     <color name="gray2">#9C9897</color>
-    <color name="gray3">#747273</color>
-    <color name="gray4">#424042</color>
-    <color name="holo_blue1">#33B5E5</color>
-    <color name="holo_blue2">#0099CC</color>
-    <color name="holo_purple1">#AA66CC</color>
-    <color name="holo_purple2">#9933CC</color>
+    <color name="gray3">#8F7FB8</color>
+    <color name="gray4">#4A3778</color>
+    <color name="holo_blue1">#4DDCFF</color>
+    <color name="holo_blue2">#0AA5D6</color>
+    <color name="holo_purple1">#FF71CE</color>
+    <color name="holo_purple2">#C93C9C</color>
 
-    <!-- The colours of the app -->
-    <color name="app_background">#222222</color>
-    <color name="app_card">#161616</color>
-    <color name="app_field">#2A2A2A</color>
-    <color name="app_gold">#CC9900</color>
-    <color name="app_blue">#2C97FA</color>
+    <!-- The vaporwave colours of the app -->
+    <color name="app_background">#1A0F33</color>
+    <color name="app_card">#291850</color>
+    <color name="app_field">#3B2570</color>
+    <color name="app_glow">#5A1F6E</color>
+    <color name="app_pink">#FF71CE</color>
+    <color name="app_cyan">#4DDCFF</color>
 
-    <color name="mupen_black">#D8252525</color>
+    <color name="mupen_black">#D81A0F33</color>
     <color name="mupen_white">#EFEFEF</color>
     <color name="mupen_black_wAlpha">#00ffffff</color>
-    <color name="mupen_primary">@color/app_blue</color>
-    <color name="mupen_highlight">#22808080</color>
+    <color name="mupen_primary">@color/app_cyan</color>
+    <color name="mupen_highlight">#33B967FF</color>
 
 
 

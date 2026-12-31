@@ -1,6 +1,7 @@
 package paulscode.android.mupen64plusae;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
 
 import android.app.Activity;
@@ -20,6 +21,8 @@ import org.robolectric.RobolectricTestRunner;
 import org.robolectric.Shadows;
 import org.robolectric.annotation.Config;
 import org.robolectric.annotation.GraphicsMode;
+
+import paulscode.android.mupen64plusae.persistent.DataPrefsActivity;
 
 /** Opens the main screens with made-up games and saves screenshots */
 @RunWith(RobolectricTestRunner.class)
@@ -64,5 +67,13 @@ public class AppScreensTest {
         Screenshots.save(library, "side-menu");
         MenuListView menu = library.findViewById(R.id.drawerNavigation);
         assertEquals(R.id.menuItem_refreshRoms, menu.getMenu().getItem(0).getItemId());
+    }
+
+    @Test
+    public void settingsOpen() throws Exception {
+        Activity settings = Robolectric.buildActivity(DataPrefsActivity.class).setup().get();
+        TestLibrary.settle();
+        Screenshots.save(settings, "settings");
+        assertFalse(settings.isFinishing());
     }
 }

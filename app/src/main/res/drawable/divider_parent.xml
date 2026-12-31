@@ -8,7 +8,7 @@
         android:shape="line" >
         <stroke
             android:width="0dp"
-            android:color="#FF404040" />
+            android:color="@color/app_field" />
 
         <size android:height="3dp" />
 

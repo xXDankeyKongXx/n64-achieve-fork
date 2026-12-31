@@ -517,7 +517,7 @@ public class GalleryActivity extends AppCompatActivity implements GameSidebarAct
         mDrawerList.setMenuResource( R.menu.gallery_drawer );
 
         // Set up the header image in the navigation drawer
-        mDrawerList.setImage(R.drawable.ouya_icon);
+        mDrawerList.setImage(R.drawable.default_coverart);
         mDrawerList.hideTitle();
 
         //Remove touch screen profile configuration if in TV mode

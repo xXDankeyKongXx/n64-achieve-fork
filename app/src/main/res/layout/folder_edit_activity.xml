@@ -3,7 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/app_background"
+    android:background="@drawable/bg_screen"
     android:fillViewport="true"
     android:fitsSystemWindows="true">
 
@@ -19,7 +19,7 @@
             android:layout_height="wrap_content"
             android:accessibilityHeading="true"
             android:text="@string/folder_new"
-            android:textColor="@color/app_blue"
+            android:textColor="@color/app_cyan"
             android:textSize="22sp"
             android:textStyle="bold"
             tools:targetApi="28" />
@@ -35,7 +35,7 @@
             android:foreground="?attr/selectableItemBackground"
             android:padding="8dp"
             android:scaleType="fitCenter"
-            android:src="@drawable/ic_folder_gold" />
+            android:src="@drawable/ic_folder_pink" />
 
         <LinearLayout
             android:layout_width="wrap_content"

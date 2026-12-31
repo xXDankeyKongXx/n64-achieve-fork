@@ -41,7 +41,7 @@
             android:paddingBottom="154dip"
             android:paddingLeft="10dp"
             android:paddingRight="10dp"
-            android:background="@color/app_background"
+            android:background="@drawable/bg_screen"
             />
 
         <ImageView
@@ -138,6 +138,8 @@
             android:nextFocusLeft="@id/gridview"
             app:elevation="5dp"
             android:elevation="5dp"
+            app:backgroundTint="@color/app_pink"
+            app:tint="@null"
             app:srcCompat="@drawable/ic_fab_refresh_roms"
             android:onClick="onFabRefreshRomsClick"
             android:contentDescription="@string/menuItem_refreshRoms" />
