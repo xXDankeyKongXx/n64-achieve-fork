@@ -69,8 +69,16 @@
         android:summary="@string/selectedValue"
         android:title="@string/displayScaling_title" />
 
+    <androidx.preference.CheckBoxPreference
+        android:defaultValue="true"
+        android:disableDependentsState="true"
+        android:key="displayOrientationAsk"
+        android:summary="@string/orientation_askSummary"
+        android:title="@string/orientation_askTitle" />
+
     <paulscode.android.mupen64plusae.preference.CompatListPreference
         android:defaultValue="@string/displayOrientation_default"
+        android:dependency="displayOrientationAsk"
         android:entries="@array/displayOrientation_entries"
         android:entryValues="@array/displayOrientation_values"
         android:key="displayOrientation"

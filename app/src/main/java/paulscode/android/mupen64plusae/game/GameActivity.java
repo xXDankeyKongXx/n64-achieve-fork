@@ -81,6 +81,7 @@ import paulscode.android.mupen64plusae.input.provider.AxisProvider;
 import paulscode.android.mupen64plusae.input.provider.KeyProvider;
 import paulscode.android.mupen64plusae.input.provider.KeyProvider.ImeFormula;
 import paulscode.android.mupen64plusae.jni.CoreFragment;
+import paulscode.android.mupen64plusae.jni.CoreService;
 import paulscode.android.mupen64plusae.achievement.AchievementPopup;
 import paulscode.android.mupen64plusae.achievement.AchievementsDialog;
 import paulscode.android.mupen64plusae.jni.CoreFragment.CoreEventListener;
@@ -331,6 +332,9 @@ public class GameActivity extends AppCompatActivity implements PromptConfirmList
         {
             this.setVolumeControlStream(AudioManager.STREAM_MUSIC);
         }
+
+        // Coming back to a running game from its notification opens a new screen
+        if (savedInstanceState == null && CoreService.isServiceRunning()) setGameOrientation();
 
         mGamePrefs = new GamePrefs( this, mRomMd5, mRomCrc, mRomHeaderName, mRomGoodName,
             CountryCode.getCountryCode(mRomCountryCode).toString(), mAppData, mGlobalPrefs );
@@ -1064,7 +1068,11 @@ public class GameActivity extends AppCompatActivity implements PromptConfirmList
     @Override
     public void onGameStarted()
     {
-        // Set the screen orientation
+        setGameOrientation();
+    }
+
+    private void setGameOrientation()
+    {
         if (mGlobalPrefs.displayOrientation != -1) {
             setRequestedOrientation( mGlobalPrefs.displayOrientation );
         }

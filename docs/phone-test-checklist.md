@@ -19,7 +19,11 @@ These need a real phone and your own N64 games.
 - [ ] The pause menu over a game still looks right.
 
 ## Portrait and landscape buttons
-Set Display > Screen orientation to Auto, then copy a touchscreen profile and select the copy.
+- [ ] Start, Resume and a home screen shortcut each ask for landscape or portrait. The game opens that way and
+      stays that way when you turn the phone, also after leaving the app and coming back.
+- [ ] Cancel, or Back, stays in the library.
+
+For the rest, turn off Display > Ask before each game and set Screen orientation to Auto. Then copy a touchscreen profile and select the copy.
 - [ ] Open the copy, hold the phone upright and move a button. Turn the phone:
       the landscape layout hasn't changed.
 - [ ] Tapping an empty spot offers "Edit landscape layout" or "Edit portrait

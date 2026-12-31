@@ -207,6 +207,7 @@ public class GalleryActivity extends AppCompatActivity implements GameSidebarAct
     /** MD5 of the game that a patch is being chosen for */
     private String mPatchFor;
     private AlertDialog mPatching;
+    private AlertDialog mOrientationDialog;
     private final ActivityResultLauncher<String> mPatchPicker =
             registerForActivityResult( new ActivityResultContracts.GetContent(), this::patchGame );
 
@@ -869,8 +870,8 @@ public class GalleryActivity extends AppCompatActivity implements GameSidebarAct
                     foundItem.md5, foundItem.crc,
                     foundItem.headerName, foundItem.countryCode.getValue(), foundItem.artPath,
                     foundItem.goodName, foundItem.displayName, true,
-                    false, false);
-            finishAffinity();
+                    false, false, this::finishAffinity);
+            mLaunchGameAfterScan = "";
         } else if (scanOnFailure){
             // We want to launch the game after scan completes
             mLaunchGameAfterScan = givenRomPath;
@@ -1610,6 +1611,15 @@ public class GalleryActivity extends AppCompatActivity implements GameSidebarAct
             String romHeaderName, byte romCountryCode, String romArtPath, String romGoodName, String romDisplayName,
             boolean isRestarting, boolean isNetplayEnabled, boolean isNetplayServer)
     {
+        launchGameActivity( romPath, zipPath, romMd5, romCrc, romHeaderName, romCountryCode, romArtPath, romGoodName,
+                romDisplayName, isRestarting, isNetplayEnabled, isNetplayServer, () -> {} );
+    }
+
+    /** @param afterLaunch Runs once the game's screen has been started */
+    private void launchGameActivity( String romPath, String zipPath, String romMd5, String romCrc,
+            String romHeaderName, byte romCountryCode, String romArtPath, String romGoodName, String romDisplayName,
+            boolean isRestarting, boolean isNetplayEnabled, boolean isNetplayServer, Runnable afterLaunch)
+    {
         Log.i( "GalleryActivity", "launchGameActivity" );
 
         // Make sure that the storage is accessible
@@ -1624,6 +1634,55 @@ public class GalleryActivity extends AppCompatActivity implements GameSidebarAct
             return;
         }
 
+        chooseOrientation( () -> {
+            openGame( romPath, zipPath, romMd5, romCrc, romHeaderName, romCountryCode, romArtPath, romGoodName,
+                    romDisplayName, isRestarting, isNetplayEnabled, isNetplayServer );
+            afterLaunch.run();
+        } );
+    }
+
+    /** Asks whether to play sideways or upright, then continues. The game stays that way. */
+    private void chooseOrientation( Runnable play )
+    {
+        final GlobalPrefs prefs = new GlobalPrefs( this, mAppData );
+        if (!prefs.askOrientation) {
+            play.run();
+            return;
+        }
+        if (mOrientationDialog != null) return;
+
+        // Players may turn the phone before answering, which would close the question
+        setRequestedOrientation( ActivityInfo.SCREEN_ORIENTATION_LOCKED );
+        final View choices = getLayoutInflater().inflate( R.layout.orientation_dialog, null );
+        mOrientationDialog = new AlertDialog.Builder( this )
+                .setTitle( R.string.orientation_ask )
+                .setView( choices )
+                .setNegativeButton( android.R.string.cancel, (dialog, which) -> dialog.cancel() )
+                .setOnCancelListener( dialog -> mGameStartedExternally = false )
+                .setOnDismissListener( dialog -> {
+                    mOrientationDialog = null;
+                    setRequestedOrientation( ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED );
+                } )
+                .create();
+        final View.OnClickListener choose = view -> {
+            final AlertDialog dialog = mOrientationDialog;
+            if (dialog == null) return; // Tapped twice
+            mOrientationDialog = null;
+            // Sideways works with either edge up
+            prefs.putChosenOrientation( view.getId() == R.id.playLandscape
+                    ? ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE : ActivityInfo.SCREEN_ORIENTATION_PORTRAIT );
+            play.run();
+            dialog.dismiss();
+        };
+        choices.findViewById( R.id.playLandscape ).setOnClickListener( choose );
+        choices.findViewById( R.id.playPortrait ).setOnClickListener( choose );
+        mOrientationDialog.show();
+    }
+
+    private void openGame( String romPath, String zipPath, String romMd5, String romCrc,
+            String romHeaderName, byte romCountryCode, String romArtPath, String romGoodName, String romDisplayName,
+            boolean isRestarting, boolean isNetplayEnabled, boolean isNetplayServer)
+    {
         // Update the ConfigSection with the new value for lastPlayed
         final String lastPlayed = Integer.toString( (int) ( new Date().getTime() / 1000 ) );
 

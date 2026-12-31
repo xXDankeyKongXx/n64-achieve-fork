@@ -52,6 +52,7 @@
         android:networkSecurityConfig="@xml/network_security_config"
         android:allowBackup="false"
         android:isGame="true"
+        android:appCategory="game"
         android:hardwareAccelerated="true"
         android:largeHeap="true"
         android:exported="true"

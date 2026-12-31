@@ -59,6 +59,9 @@ Controller mappings work the same way: `ControllerProfile` keeps a `portrait-map
 `ControllerProfileActivityBase`. When the phone turns, `GameActivity.onStop` lets go of held buttons,
 as their release would be read with the other mapping.
 
+Before a game starts, `GalleryActivity.chooseOrientation` asks for landscape or portrait. `GlobalPrefs.displayOrientation`
+is then the answer. With "Ask before each game" off in the display settings, or on a television, it is the setting.
+
 Names and box art:
 
 - `util/GameLooks` saves the player's names and pictures in `files/looks`, by MD5, apart from

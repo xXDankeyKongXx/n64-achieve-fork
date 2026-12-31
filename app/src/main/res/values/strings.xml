@@ -377,6 +377,9 @@
     <string name="touchscreenStyle_entryWhite">White</string>
     <string name="touchscreenStyle_entryCustom">Custom</string>
 
+    <string name="orientation_ask">How do you want to play?</string>
+    <string name="orientation_askTitle">Ask before each game</string>
+    <string name="orientation_askSummary">Choose landscape or portrait when a game starts. It stays that way while you play. Turn this off to always use the setting below.</string>
     <string name="displayOrientation_title">Screen orientation</string>
     <string name="displayOrientation_entryLandscape">Landscape</string>
     <string name="displayOrientation_entryReverseLandscape">Reverse landscape</string>

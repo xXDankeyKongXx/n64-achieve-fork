@@ -12,6 +12,7 @@ What it adds to M64Plus FZ:
 - Folders for your games. Hold a game to drag it into order or onto a folder.
 - Tap a game to rename it or give it your own box art.
 - Patch a game with a romhack's BPS file. The romhack becomes its own game in the library.
+- Choose landscape or portrait before each game. The screen stays that way while you play.
 - Separate on-screen button layouts and controller mappings for portrait and landscape.
 - A new look, and updates from inside the app.
 

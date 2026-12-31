@@ -260,6 +260,9 @@ public class GlobalPrefs
     /** Display scaling */
     final DisplayScaling displayScaling;
 
+    /** Whether to ask how to hold the phone each time a game starts. A television can't be turned. */
+    public final boolean askOrientation;
+
     /** The screen orientation for the game activity. */
     public final int displayOrientation;
 
@@ -407,6 +410,7 @@ public class GlobalPrefs
     static final String KEY_TOUCHSCREEN_DPAD_PROFILE_DEFAULT = "touchscreenProfileDpadDefault";
     public static final String KEY_LOCALE_OVERRIDE = "localeOverride";
     public static final String KEY_TOUCHSCREEN_SKIN_CUSTOM_PATH = "touchscreenCustomSkin";
+    private static final String KEY_CHOSEN_ORIENTATION = "chosenOrientation";
     public static final String KEY_SHADER_PASS = "shaderPass";
     public static final String CONTROLLER_PROFILE1 = "controllerProfile1";
     public static final String CONTROLLER_PROFILE2 = "controllerProfile2";
@@ -560,7 +564,9 @@ public class GlobalPrefs
 
         displayScaling = DisplayScaling.getScaling(mPreferences.getString( "displayScaling", "original" ));
         isImmersiveModeEnabled = mPreferences.getBoolean( "displayImmersiveMode_v2", true );
-        displayOrientation = getSafeInt( mPreferences, "displayOrientation", 0 );
+        askOrientation = !appData.isAndroidTv && mPreferences.getBoolean( "displayOrientationAsk", true );
+        displayOrientation = askOrientation ? mPreferences.getInt( KEY_CHOSEN_ORIENTATION, 0 )
+                : getSafeInt( mPreferences, "displayOrientation", 0 );
         final int transparencyPercent = mPreferences.getInt( "displayActionBarTransparency", 80 );
         displayActionBarTransparency = ( 255 * transparencyPercent ) / 100;
 
@@ -954,6 +960,12 @@ public class GlobalPrefs
      *
      * @return The value of the selected entry, as an integer.
      */
+    /** Saves the answer for the game about to start, so that returning to it keeps the answer too */
+    public void putChosenOrientation( int orientation )
+    {
+        mPreferences.edit().putInt( KEY_CHOSEN_ORIENTATION, orientation ).apply();
+    }
+
     private static int getSafeInt( SharedPreferences preferences, String key, int defaultValue )
     {
         try
