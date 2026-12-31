@@ -13,6 +13,7 @@ import android.widget.TextView;
 
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.recyclerview.widget.RecyclerView;
 
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -32,6 +33,7 @@ import paulscode.android.mupen64plusae.achievement.AchievementPopup;
 import paulscode.android.mupen64plusae.achievement.AchievementsDialog;
 import paulscode.android.mupen64plusae.achievement.GameAchievements;
 import paulscode.android.mupen64plusae.achievement.UnlockStore;
+import paulscode.android.mupen64plusae.persistent.ConfigFile;
 
 @RunWith(RobolectricTestRunner.class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -79,6 +81,40 @@ public class AchievementsTest {
         assertEquals(21, dialog.getListView().getCount());
         assertEquals("Boy With a Blade", ((GameAchievements.Achievement) dialog.getListView().getItemAtPosition(0)).title);
         assertEquals("eponas-song", ((GameAchievements.Achievement) dialog.getListView().getItemAtPosition(12)).id);
+    }
+
+    @Test
+    public void libraryShowsHowManyAreUnlocked() throws Exception {
+        TestLibrary.create(context);
+        ConfigFile config = new ConfigFile(context.getFilesDir() + "/romInfoCache.cfg");
+        String name = "Legend of Zelda, The - Ocarina of Time (USA) (Rev 2)";
+        for (String key : new String[] {"goodName", "baseName", "headerName"}) config.put(OCARINA[2], key, name);
+        config.put(OCARINA[2], "romPathUri", "file:///games/zelda.z64");
+        config.put(OCARINA[2], "crc", "00000000 00000009");
+        config.put(OCARINA[2], "countryCode", "69");
+        config.put(OCARINA[2], "artPath", "");
+        config.put(OCARINA[2], "lastPlayed", "2000");
+        config.save();
+        GameAchievements game = GameAchievements.find(context, OCARINA[2]);
+        UnlockStore store = new UnlockStore(context);
+        store.unlock(game, game.achievements.get(0), 1);
+        store.unlock(game, game.achievements.get(1), 1);
+
+        GalleryActivity library = Robolectric.buildActivity(GalleryActivity.class).setup().get();
+        TestLibrary.settle();
+        Screenshots.save(library, "library-achievements");
+        RecyclerView grid = library.findViewById(R.id.gridview);
+        assertEquals("2/21", count(grid, 1)); // Played last, so it comes first
+        assertEquals("0/0", count(grid, 2));
+
+        store.unlock(game, game.achievements.get(2), 1);
+        library.refreshGrid();
+        TestLibrary.settle();
+        assertEquals("3/21", count(grid, 1));
+    }
+
+    private static String count(RecyclerView grid, int position) {
+        return grid.findViewHolderForAdapterPosition(position).itemView.<TextView>findViewById(R.id.itemCount).getText().toString();
     }
 
     @Test

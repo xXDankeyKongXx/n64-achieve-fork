@@ -23,8 +23,10 @@ package paulscode.android.mupen64plusae;
 import android.app.Activity;
 import android.content.Context;
 import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.Drawable;
 
 import androidx.annotation.NonNull;
+import androidx.appcompat.content.res.AppCompatResources;
 import androidx.documentfile.provider.DocumentFile;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -49,6 +51,8 @@ import java.util.List;
 import paulscode.android.mupen64plusae.task.LoadBitmapTask;
 import paulscode.android.mupen64plusae.util.CountryCode;
 import paulscode.android.mupen64plusae.util.FileUtil;
+import paulscode.android.mupen64plusae.achievement.GameAchievements;
+import paulscode.android.mupen64plusae.achievement.UnlockStore;
 
 @SuppressWarnings("WeakerAccess")
 public class GalleryItem
@@ -225,12 +229,14 @@ public class GalleryItem
         private final WeakReference<Activity> mActivity;
         private final List<GalleryItem> mObjects;
         private final LoadBitmapTask mLoadBitMapTask;
+        private final UnlockStore mUnlocks;
         
         public Adapter( Activity activity, List<GalleryItem> objects )
         {
             mActivity = new WeakReference<>(activity);
             mObjects = objects;
             mLoadBitMapTask = new LoadBitmapTask(activity);
+            mUnlocks = new UnlockStore(activity);
         }
 
         public void shutdown()
@@ -317,16 +323,14 @@ public class GalleryItem
                         tv1.setTextSize( TypedValue.COMPLEX_UNIT_DIP, 13.0f*item.scale );
                         artView.setVisibility( View.VISIBLE );
 
-                        String count = item.folderId == null ? null : activity.getResources().getQuantityString(
-                                R.plurals.folder_games, item.folderGames, item.folderGames );
                         // The text area has a fixed height, so long names must leave room for the count
-                        tv1.setMaxLines( count != null ? 2 : Integer.MAX_VALUE );
-                        if( count != null )
-                        {
-                            countView.setText( count );
-                            countView.setTextSize( TypedValue.COMPLEX_UNIT_DIP, 11.0f*item.scale );
-                            countView.setVisibility( View.VISIBLE );
-                        }
+                        tv1.setMaxLines( 2 );
+                        countView.setTextSize( TypedValue.COMPLEX_UNIT_DIP, 11.0f*item.scale );
+                        countView.setVisibility( View.VISIBLE );
+                        if( item.folderId != null )
+                            showGames( countView, item );
+                        else
+                            showAchievements( countView, item );
 
                         artView.setImageResource( item.folderId != null ? R.drawable.ic_folder_pink
                                 : R.drawable.default_coverart );
@@ -347,6 +351,32 @@ public class GalleryItem
             }
         }
         
+        private static void showGames( TextView view, GalleryItem item )
+        {
+            view.setText( view.getResources().getQuantityString( R.plurals.folder_games, item.folderGames, item.folderGames ) );
+            view.setContentDescription( null );
+            view.setCompoundDrawablesRelative( null, null, null, null );
+            view.setAlpha( 1f );
+        }
+
+        /** A trophy with "unlocked/all", which is a faint 0/0 for games that have no achievements yet */
+        private void showAchievements( TextView view, GalleryItem item )
+        {
+            GameAchievements game = GameAchievements.find( view.getContext(), item.md5 );
+            int all = game == null ? 0 : game.achievements.size();
+            int unlocked = game == null ? 0 : mUnlocks.count( game );
+            view.setText( view.getContext().getString( R.string.achievements_tile, unlocked, all ) );
+            view.setContentDescription( view.getContext().getString( R.string.achievements_title ) + ": "
+                    + view.getContext().getString( R.string.achievements_progress, unlocked, all ) );
+            Drawable trophy = AppCompatResources.getDrawable( view.getContext(), R.drawable.ic_trophy_pink );
+            int size = (int) ( view.getTextSize() * 1.3f );
+            if( trophy != null )
+                trophy.setBounds( 0, 0, size, size );
+            view.setCompoundDrawablesRelative( trophy, null, null, null );
+            view.setCompoundDrawablePadding( size / 4 );
+            view.setAlpha( all == 0 ? 0.5f : 1f );
+        }
+
         @NonNull
         public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType )
         {

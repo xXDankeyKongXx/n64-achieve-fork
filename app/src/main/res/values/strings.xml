@@ -1063,6 +1063,7 @@
     <string name="achievements_title">Achievements</string>
     <string name="achievements_none">There are no achievements for this game yet.</string>
     <string name="achievements_count">%1$d of %2$d unlocked · %3$d points</string>
+    <string name="achievements_tile" translatable="false">%1$d/%2$d</string>
     <string name="achievements_points">%1$d points</string>
     <string name="achievements_unlockedOn">%1$s · unlocked %2$s</string>
     <string name="achievements_unlocked">Achievement unlocked!</string>

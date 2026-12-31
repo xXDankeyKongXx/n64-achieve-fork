@@ -16,7 +16,10 @@ import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
+import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -45,6 +48,9 @@ public final class GameAchievements {
 
     private static final String FOLDER = "achievements";
     private static final Pattern ADDRESS = Pattern.compile("\\{(save|play)\\+([0-9A-F]+)\\}");
+
+    /** By MD5, once read */
+    private static Map<String, GameAchievements> sGames;
 
     public final String id;
     public final String title;
@@ -82,12 +88,17 @@ public final class GameAchievements {
 
     /** @return The achievements for this exact version of a game, or null if it has none */
     @Nullable
-    public static GameAchievements find(Context context, @Nullable String md5) {
+    public static synchronized GameAchievements find(Context context, @Nullable String md5) {
         if (md5 == null) return null;
+        if (sGames == null) sGames = readAll(context.getAssets()); // The library asks for every game it shows
+        return sGames.get(md5.toUpperCase(Locale.ROOT));
+    }
+
+    private static Map<String, GameAchievements> readAll(AssetManager assets) {
+        Map<String, GameAchievements> games = new HashMap<>();
         try {
-            AssetManager assets = context.getAssets();
             String[] files = assets.list(FOLDER);
-            if (files == null) return null;
+            if (files == null) return games;
             for (String file : files) {
                 JSONObject json;
                 try (InputStream in = assets.open(FOLDER + "/" + file)) {
@@ -96,12 +107,12 @@ public final class GameAchievements {
                 JSONArray versions = json.getJSONArray("versions");
                 for (int i = 0; i < versions.length(); i++) {
                     JSONObject version = versions.getJSONObject(i);
-                    if (version.getString("md5").equalsIgnoreCase(md5)) return new GameAchievements(json, version);
+                    games.put(version.getString("md5").toUpperCase(Locale.ROOT), new GameAchievements(json, version));
                 }
             }
         } catch (IOException | JSONException e) {
             Log.e("GameAchievements", "Can't read the achievements", e);
         }
-        return null;
+        return games;
     }
 }
