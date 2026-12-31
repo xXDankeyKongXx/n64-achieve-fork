@@ -73,7 +73,7 @@ Romhacks:
   `CacheRomInfoService` keeps those games when it clears the library. Removing one deletes its file.
 - The emulator guesses how an unknown game saves, so `PatchedRoms.prepare` adds the original game's save type to
   `mupen64plus.ini` before it starts.
-- Achievements are found by the exact ROM, so romhacks have none.
+- A romhack has its own MD5, so it can have its own achievements: see "Romhacks" in docs/achievements.md.
 
 Folders:
 

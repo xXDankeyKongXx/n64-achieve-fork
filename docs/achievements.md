@@ -15,6 +15,13 @@ version, so any version not listed gets no achievements.
 - Memory is stored as 32-bit words in reverse byte order. The byte at `X` in a Nintendo 64 address is at `X ^ 3`,
   a 16-bit value at `X ^ 2`; 32-bit values stay where they are.
 
+## Romhacks
+
+A patched ROM has its own MD5, so a romhack gets its own file here, like any other game. Each release of a hack has
+a different MD5 and needs its own entry in `versions`. Don't add a hack's MD5 to the original game's file: hacks
+often move the game's memory and change its goals, so rules could unlock at the wrong time. Check every address
+again with the patched ROM. The original's `reader` works only if the hack still stores its art the same way.
+
 ## Icons
 
 Every achievement has an icon made from the game's own art, and it shows what the achievement is about:
