@@ -1,0 +1,12 @@
+; DO NOT EDIT (unless you know what you are doing)
+;
+; This subdirectory is a git "subrepo", and this file is maintained by the
+; git-subrepo command. See https://github.com/git-commands/git-subrepo#readme
+;
+[subrepo]
+	remote = https://github.com/mupen64plus-ae/mupen64plus-input-raphnetraw.git
+	branch = master
+	commit = 6cac2c778ac357e14f01113590f76f7836fd8fcf
+	parent = a963bedba277d4f2fcf04b57ace20c925fd6d3f8
+	method = merge
+	cmdver = 0.4.9

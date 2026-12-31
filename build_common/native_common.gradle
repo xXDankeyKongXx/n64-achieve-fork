@@ -1,0 +1,71 @@
+apply plugin: 'com.android.library'
+apply from: '../build_common/version_common.gradle'
+
+android {
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            ndk {
+                debugSymbolLevel = 'FULL'
+            }
+        }
+        debug {
+            minifyEnabled false
+            jniDebuggable true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            ndk {
+                debugSymbolLevel = 'FULL'
+            }
+        }
+        android {
+        }
+    }
+
+    externalNativeBuild{
+        ndkBuild{
+            path "Android.mk"
+        }
+    }
+
+    defaultConfig {
+        externalNativeBuild {
+            ndkBuild {
+                arguments.add("NDK_APPLICATION_MK:=Application.mk")
+                arguments.add("-j11")
+                cppFlags "-fexceptions"
+                abiFilters "armeabi-v7a", "arm64-v8a", "x86", "x86_64"
+            }
+        }
+    }
+
+    buildFeatures {
+        prefab = true
+    }
+
+    sourceSets {
+        main {
+            manifest.srcFile 'AndroidManifest.xml'
+        }
+    }
+}
+
+dependencies {
+    implementation fileTree(dir: 'libs', include: ['*.jar'])
+}
+
+// ndk-build's prebuilt-library.mk checks at configure time (`ndk-build -n`) that
+// Prefab static archives (.a) exist on disk. Ensure :ndk-libs finishes building
+// its CMake libraries for the matching variant before any consumer runs configureNdkBuild*.
+afterEvaluate {
+    tasks.matching { it.name.startsWith('configureNdkBuild') }.configureEach { task ->
+        if (task.name.startsWith('configureNdkBuildDebug')) {
+            task.dependsOn(':ndk-libs:prefabDebugPackage')
+        } else if (task.name.startsWith('configureNdkBuildRelease')) {
+            task.dependsOn(':ndk-libs:prefabReleasePackage')
+        } else if (task.name.startsWith('configureNdkBuildAndroid')) {
+            task.dependsOn(':ndk-libs:prefabAndroidPackage')
+        }
+    }
+}
