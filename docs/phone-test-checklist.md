@@ -114,6 +114,12 @@ For the rest, turn off Display > Ask before each game and set Screen orientation
 - [ ] Tinker's Slam, at 80 tokens, shows Slam Dunk.
 - [ ] Driving the DuneDog on Clowney Island shows Dog Days. With a cheat on, nothing shows.
 
+## Achievements (Iggy's Reckin' Balls, USA)
+- [ ] The list shows 43 achievements with the game's characters, and Reckin' Royalty has a yellow frame with medals and stars.
+- [ ] Winning a race shows Reck and Roll when the gold medals are counted, and no achievement shows in the title screen's demo.
+- [ ] Taking a power-up shows Goodie Bag. Using the star shows Untouchable.
+- [ ] Winning Easy Street shows Easy Does It. With a cheat code, nothing shows.
+
 ## Library background
 - [ ] The grid rolls towards you and the stars drift. Scrolling through the games stays smooth.
 - [ ] Settings > Library > Moving background turns the movement off, and so does Android's "Remove animations".

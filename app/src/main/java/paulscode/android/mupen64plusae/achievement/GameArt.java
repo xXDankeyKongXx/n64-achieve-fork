@@ -30,6 +30,7 @@ interface GameArt {
             case "marioKart64": return new MarioKart64Rom(rom, filesAt);
             case "superMario64": return new SuperMario64Rom(rom, filesAt);
             case "rocket": return new RocketRom(rom, filesAt);
+            case "iggy": return new IggyRom(rom, filesAt);
             default: throw new IllegalArgumentException(reader);
         }
     }

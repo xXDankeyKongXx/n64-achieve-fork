@@ -84,6 +84,9 @@ fire painting are stored in the wrong order, so it's two layers. Models are squa
 `move` puts one somewhere else, such as Rocket's head, which is only held up in the game. A `picture` is a number in the game's list of 1,944.
 Grey ones, such as tokens, take a `colour`. Some pictures are photos of the developers: don't use those.
 
+`IggyRom` numbers all packed files of Iggy's Reckin' Balls in the order they're in. A `ball` is a racer's face around a ball, with a `mood`. A `texture`
+can have frames, such as a world's poster, which is three files. Some things have no name in the ROM, so look at what you get.
+
 To see the icons, put your own games in a folder and run `TEST_ROMS=<folder> ./gradlew :app:testDebugUnitTest
 --tests '*RealRomsTest*'`. They are saved in `app/build/real-icons`; don't commit them.
 
@@ -205,6 +208,15 @@ world in the same order, and +77 the moves (80 Slam, 40 Double Jump, 20 Freeze R
 `health`+4 is the longest the energy meter can be. `area` is 5 and up in the park: 5 is the middle of Whoopie World, and 44 and 45 are JojoWorld.
 Ticket K of Whoopie World is for catching Jojo. Vehicles aren't saved: an object's +10 points to what it's attached to, which has its id at +4.
 Rocket is at `player`. Every rule needs `cheats` to be 0, which has a bit for each cheat that's on.
+
+Iggy's Reckin' Balls' came from watching the running game. `mode` is 0 for a race, 1 a battle, 3 Time Trial and 4 Mix Up, and `humans` is 0 in
+the title screen's demo. `tower` is the world * 10 + the tower, 100 in training and 101 in menus. `racer` points to player 1: +4EA is the lap, +4E2
+has flags (2000 the race is over, 4000 finished, 1000 knocked out), +4E6 the racer, +CA0 the power-up (FF is none) and +D54 the balls left in a battle.
+After the finish the lap counts up with the scores, so rules about laps need those flags to be off. `gold` counts player 1's gold medals in this world.
+`save` has 16 bits for each difficulty (1 to 3): a bit for each world won with ten gold medals, at +18 how many worlds are open, and at +28 a bit for each
+world won. The trophies are at +38, with 11 worlds for each difficulty: 0 is gold and 4 is none. World 10 is Iggy's Challenge. `chars` has a bit for
+each racer: on medium and hard, ten gold medals in a world unlock a random secret one, and in Iggy's Challenge they unlock Lizzy. `records` has each
+tower's best lap. Every rule needs both parts of `cheats` to be 0: the ones the player has, and the ones that are on.
 
 How it runs: `jni/AchievementTracker` starts with a game, `ae-bridge/src/achievements.cpp` checks the rules for
 each picture shown, and `achievement/UnlockStore` saves unlocks on the device. Achievements are off with cheats or

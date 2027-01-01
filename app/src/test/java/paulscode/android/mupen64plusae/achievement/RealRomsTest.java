@@ -18,6 +18,7 @@ import org.robolectric.RuntimeEnvironment;
 import org.robolectric.Shadows;
 import org.robolectric.annotation.Config;
 import org.robolectric.annotation.GraphicsMode;
+import org.robolectric.shadows.ShadowLog;
 
 import java.io.File;
 import java.io.FileOutputStream;
@@ -37,6 +38,7 @@ public class RealRomsTest {
         Context context = RuntimeEnvironment.getApplication();
         File[] roms = new File(folder).listFiles();
         assertNotNull(folder, roms);
+        ShadowLog.stream = System.out; // Says why icons can't be made
         for (File rom : roms) {
             byte[] md5 = MessageDigest.getInstance("MD5").digest(Files.readAllBytes(rom.toPath()));
             GameAchievements game = GameAchievements.find(context, String.format("%032X", new BigInteger(1, md5)));
