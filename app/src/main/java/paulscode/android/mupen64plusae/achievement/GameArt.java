@@ -31,6 +31,7 @@ interface GameArt {
             case "superMario64": return new SuperMario64Rom(rom, filesAt);
             case "rocket": return new RocketRom(rom, filesAt);
             case "iggy": return new IggyRom(rom, filesAt);
+            case "snowboardKids": return new SnowboardKidsRom(rom, filesAt);
             default: throw new IllegalArgumentException(reader);
         }
     }

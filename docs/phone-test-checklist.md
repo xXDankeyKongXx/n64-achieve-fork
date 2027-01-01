@@ -120,6 +120,15 @@ For the rest, turn off Display > Ask before each game and set Screen orientation
 - [ ] Taking a power-up shows Goodie Bag. Using the star shows Untouchable.
 - [ ] Winning Easy Street shows Easy Does It. With a cheat code, nothing shows.
 
+## Achievements (Snowboard Kids 2, USA)
+
+- [ ] The game tile shows 0/46, and all icons have art from the game.
+- [ ] Winning on Sunny Mountain unlocks "Fresh Powder". Losing doesn't.
+- [ ] Landing a big jump in a race unlocks "Style Points". Crashing doesn't.
+- [ ] Buying a board unlocks "Board Meeting", and painting one "Wet Paint".
+- [ ] Winning a battle alone against three others unlocks "Snowball Effect".
+- [ ] Leaving the title screen alone until the game shows itself unlocks nothing.
+
 ## Library background
 - [ ] The grid rolls towards you and the stars drift. Scrolling through the games stays smooth.
 - [ ] Settings > Library > Moving background turns the movement off, and so does Android's "Remove animations".

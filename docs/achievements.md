@@ -87,6 +87,12 @@ Grey ones, such as tokens, take a `colour`. Some pictures are photos of the deve
 `IggyRom` numbers all packed files of Iggy's Reckin' Balls in the order they're in. A `ball` is a racer's face around a ball, with a `mood`. A `texture`
 can have frames, such as a world's poster, which is three files. Some things have no name in the ROM, so look at what you get.
 
+`SnowboardKidsRom` starts at the game's list of 3D models. Everything packed is pairs of bytes: a byte by itself, or a repeat of earlier ones. A
+`sheet` has pictures and `tiles` a background, both with where they start and their unpacked `size`. A `model` is a number in the list: 0 to 8 are the
+riders and 9 to 11 the bosses, with an `outfit`, and 50 to 58 the riders as they stand in the menus. With a `rider` they use the movements of a race, like
+`move` 18 for a grab, and a `board` with a `paint` goes below them or stands by itself. Where things are comes from the
+[decompilation](https://github.com/cdlewis/snowboardkids2-decomp); none of its code is used.
+
 To see the icons, put your own games in a folder and run `TEST_ROMS=<folder> ./gradlew :app:testDebugUnitTest
 --tests '*RealRomsTest*'`. They are saved in `app/build/real-icons`; don't commit them.
 
@@ -217,6 +223,14 @@ After the finish the lap counts up with the scores, so rules about laps need tho
 world won. The trophies are at +38, with 11 worlds for each difficulty: 0 is gold and 4 is none. World 10 is Iggy's Challenge. `chars` has a bit for
 each racer: on medium and hard, ten gold medals in a world unlock a random secret one, and in Iggy's Challenge they unlock Lizzy. `records` has each
 tower's best lap. Every rule needs both parts of `cheats` to be 0: the ones the player has, and the ones that are on.
+
+Snowboard Kids 2's addresses come from its decompilation and were checked in the running game. `result` is how a race ended: 2 is not yet, 3 won, 4 lost,
+5 a skill game that was won, and 7, 8 and 9 the best results of Shoot Cross, the Trick Game and Speed Cross. `session` points to what's played now: the gold
+comes first, the mode is at +4 (0 story, 1 battle, 2 the game showing itself), the course at +7, battles won at +1A and Expert mode at +24. `save` points to
+the loaded file: courses at +10 (1 is won), the 18 boards at +30 and the special ones on sale at +42. A code that unlocks everything also marks course 15 as won, which
+never happens otherwise, so the rules ask for that to be 0. `race` points to the race, which has its kind at +7A and the pointer to the riders at +10; the player is the
+first. `screen` and `shop` are what the game is doing. Gold for a trick is added when it's landed, so the rules compare how much it went up with what the trick
+was worth. In the Paint Shop a board changes one frame before it's paid. Hidden riders can only be picked for battles.
 
 How it runs: `jni/AchievementTracker` starts with a game, `ae-bridge/src/achievements.cpp` checks the rules for
 each picture shown, and `achievement/UnlockStore` saves unlocks on the device. Achievements are off with cheats or
