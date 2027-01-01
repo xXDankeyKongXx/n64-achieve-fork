@@ -80,6 +80,10 @@ for each level's group of characters, so the same number can be another characte
 Mario's 209. `show` picks a part by the address of the game's function that chooses it, such as Metal Mario or closed eyes. The halves of the
 fire painting are stored in the wrong order, so it's two layers. Models are square pictures: keep their layers square.
 
+`RocketRom` draws any object of Rocket: Robot on Wheels with all its parts, by where its record is in the ROM. `hide` leaves parts out by their id and
+`move` puts one somewhere else, such as Rocket's head, which is only held up in the game. A `picture` is a number in the game's list of 1,944.
+Grey ones, such as tokens, take a `colour`. Some pictures are photos of the developers: don't use those.
+
 To see the icons, put your own games in a folder and run `TEST_ROMS=<folder> ./gradlew :app:testDebugUnitTest
 --tests '*RealRomsTest*'`. They are saved in `app/build/real-icons`; don't commit them.
 
@@ -193,6 +197,14 @@ There are 4 files of 0x70 bytes from `saves`+70, so rules start with `I:0x {file
 cap was lost, switches and keys) and from +C a byte for each course: 7 bits for its stars, the last for the 100 coins, and one for the *previous* course's cannon.
 The game writes a star there at the moment it's taken, so most rules use `{grab}`, Mario's star dance. That also lets an older save earn them with its next star.
 Timed feats only count while Mario moves. Otherwise they'd go on while a message or the pause menu is open.
+
+Rocket: Robot on Wheels' came from watching the running game, with the file formats from its [decompilation](https://github.com/RocketRet/Rocket-Robot-On-Wheels).
+At `worlds` there are 0x10 bytes for each of Whoopie World, Clowney Island, Paint Misbehavin', Mine Blowing, Arabian Flights, Pyramid Scheme and Food Fright.
+The 16 bits at +C have tickets A to L from the lowest bit, then the last 4 of the world's 100 token bits. +70 has a byte of machine parts for each
+world in the same order, and +77 the moves (80 Slam, 40 Double Jump, 20 Freeze Ray, 10 Grapple). +AC counts all tokens and +B0 all tickets.
+`health`+4 is the longest the energy meter can be. `area` is 5 and up in the park: 5 is the middle of Whoopie World, and 44 and 45 are JojoWorld.
+Ticket K of Whoopie World is for catching Jojo. Vehicles aren't saved: an object's +10 points to what it's attached to, which has its id at +4.
+Rocket is at `player`. Every rule needs `cheats` to be 0, which has a bit for each cheat that's on.
 
 How it runs: `jni/AchievementTracker` starts with a game, `ae-bridge/src/achievements.cpp` checks the rules for
 each picture shown, and `achievement/UnlockStore` saves unlocks on the device. Achievements are off with cheats or

@@ -9,7 +9,7 @@ fork of M64Plus FZ. Work goes straight to `main`. The [README](README.md) says w
 - The owner named this app **Mupen64 Afterscore Edition**. Afterscore is the achievement service. The app ID (`org.n64achieve.fork`), save folder
   (`N64AchieveFork`) and repository keep the old name, so test installs keep their data. Decide on the ID
   before the first release: it can't change later without losing players' data.
-- Achievements work offline: 32 for Ocarina of Time (USA 1.0, 1.1, 1.2), 41 for Majora's Mask (USA), 27 for Diddy Kong Racing (all 5 versions), 34 for Bomberman 64 (USA), 43 for Super Smash Bros. (USA), 58 for Banjo-Kazooie (USA 1.0), 37 for Glover (USA), 28 for Beetle Adventure Racing! (USA), 32 for Magical Tetris Challenge (USA), 33 for The New Tetris (USA), 41 for Mario Kart 64 (USA) and 50 for Super Mario 64 (USA), a list in the game menu and pause
+- Achievements work offline: 32 for Ocarina of Time (USA 1.0, 1.1, 1.2), 41 for Majora's Mask (USA), 27 for Diddy Kong Racing (all 5 versions), 34 for Bomberman 64 (USA), 43 for Super Smash Bros. (USA), 58 for Banjo-Kazooie (USA 1.0), 37 for Glover (USA), 28 for Beetle Adventure Racing! (USA), 32 for Magical Tetris Challenge (USA), 33 for The New Tetris (USA), 41 for Mario Kart 64 (USA), 50 for Super Mario 64 (USA) and 52 for Rocket: Robot on Wheels (USA), a list in the game menu and pause
   menu, pop-ups, and a count on every game in the library. Icons are made on the device from the player's own game. See [docs/achievements.md](docs/achievements.md).
 - The Profile tab in the menu opens a small profile; "View full profile" opens the rest (package `player`). It is only on
   this device: name, round picture (GIFs move), 5 chosen achievements, last 5 games, full history, and a milestone badge
@@ -40,6 +40,9 @@ fork of M64Plus FZ. Work goes straight to `main`. The [README](README.md) says w
   with one piece of power and out of a cannon, all 120 stars, the three cap switches, 150 coins, Yoshi, Hoot, the Koopa Shell, Metal Mario
   underwater, 30 seconds of flight, falling asleep, the clock and the title screen's demos. A script put Mario in place and filled in the
   save's other stars. The Bowser fights' ends, the slide and the lost cap were set in memory.
+  Rocket: Robot on Wheels' icons and memory layout were checked in the real game: its rules ran along while a script moved Rocket to a booster pack,
+  the DuneDog, HoverSplat, FinBot and SpiderRider. Real machine parts and a ticket were picked up, and the pause menu showed which bit is which
+  ticket and move. The other tickets, Tinker's upgrades, the BeamLift, ShagFlyer, GliderBike and catching Jojo weren't played.
   The New Tetris' icons and memory layout were checked in the real game, with its rules running along: silver and gold squares, 65 and 85 lines at
   once, an empty board, the ends of Sprint and Ultra, a win over the Easy computer, the Mayan wonder, quitting and the demo. A script played, chose the
   pieces and filled in line totals and times. 4 squares, the other computers and the later wonders only ran on made-up data.

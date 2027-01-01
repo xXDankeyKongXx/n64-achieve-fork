@@ -108,6 +108,12 @@ For the rest, turn off Display > Ask before each game and set Screen orientation
 - [ ] Leaving Mario alone for about 40 seconds shows Forty Winks when he falls asleep.
 - [ ] Taking all 7 stars of a course shows its achievement.
 
+## Achievements (Rocket: Robot on Wheels, USA)
+- [ ] The list shows 52 achievements with the game's characters, and Robot of the Year has a frame of moons and tokens.
+- [ ] Taking the first ticket on the way into Whoopie World shows Admit One.
+- [ ] Tinker's Slam, at 80 tokens, shows Slam Dunk.
+- [ ] Driving the DuneDog on Clowney Island shows Dog Days. With a cheat on, nothing shows.
+
 ## Library background
 - [ ] The grid rolls towards you and the stars drift. Scrolling through the games stays smooth.
 - [ ] Settings > Library > Moving background turns the movement off, and so does Android's "Remove animations".

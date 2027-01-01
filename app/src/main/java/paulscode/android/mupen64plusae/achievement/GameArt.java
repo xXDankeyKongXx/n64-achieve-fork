@@ -29,6 +29,7 @@ interface GameArt {
             case "newTetris": return new NewTetrisRom(rom, filesAt);
             case "marioKart64": return new MarioKart64Rom(rom, filesAt);
             case "superMario64": return new SuperMario64Rom(rom, filesAt);
+            case "rocket": return new RocketRom(rom, filesAt);
             default: throw new IllegalArgumentException(reader);
         }
     }
