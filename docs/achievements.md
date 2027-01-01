@@ -90,7 +90,8 @@ can have frames, such as a world's poster, which is three files. Some things hav
 `SnowboardKidsRom` starts at the game's list of 3D models. Everything packed is pairs of bytes: a byte by itself, or a repeat of earlier ones. A
 `sheet` has pictures and `tiles` a background, both with where they start and their unpacked `size`. A `model` is a number in the list: 0 to 8 are the
 riders and 9 to 11 the bosses, with an `outfit`, and 50 to 58 the riders as they stand in the menus. With a `rider` they use the movements of a race, like
-`move` 18 for a grab, and a `board` with a `paint` goes below them or stands by itself. Where things are comes from the
+`move` 18 for a grab, and a `board` with a `paint` goes below them or stands by itself. An `item` is something
+to hold, like 18 for the brush of the Paint Shop. Where things are comes from the
 [decompilation](https://github.com/cdlewis/snowboardkids2-decomp); none of its code is used.
 
 To see the icons, put your own games in a folder and run `TEST_ROMS=<folder> ./gradlew :app:testDebugUnitTest

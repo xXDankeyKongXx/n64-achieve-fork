@@ -119,6 +119,9 @@ public class SnowboardKidsRomTest {
             commands(rom, MODELS + 0xAFFC + paint * 12, BOARD + 0x200 + paint * 0x80, BOARD + 0x280 + paint * 0x80, 0x28);
         }
         rom.putInt(MODELS + 0xB0BC, PARTS + 0x60 + IN_MEMORY);
+
+        // Item 1 is the same as model 1's first part
+        commands(rom, MODELS - 0x4CC + 24, THING, THING + 0x50, THING + 0x100, THING + 0x200, 64, PARTS + IN_MEMORY);
         return rom.array();
     }
 
@@ -181,6 +184,12 @@ public class SnowboardKidsRomTest {
     }
 
     @Test
+    public void itemsAreByThemselvesOrHeld() throws Exception {
+        assertMiddle(RED, "{item: 1}");
+        assertMiddle(RED, "{model: 0, item: 1}"); // Drawn last
+    }
+
+    @Test
     public void movementsPutOnePartOnAnother() throws Exception {
         for (int time : new int[] {0, 4}) { // The board is on the right, and on the left after half a turn
             Bitmap picture = get(rom(), "{model: 0, rider: 0, board: 0, time: " + time + "}");
@@ -195,6 +204,7 @@ public class SnowboardKidsRomTest {
         assertThrows(RuntimeException.class, () -> get(rom(), "{model: 1, hide: [0, 1]}"));
         assertThrows(RuntimeException.class, () -> get(rom(), "{model: 117}"));
         assertThrows(RuntimeException.class, () -> get(rom(), "{board: 18}"));
+        assertThrows(RuntimeException.class, () -> get(rom(), "{item: 19}"));
         assertThrows(RuntimeException.class, () -> get(rom(), "{board: 0, paint: 16}"));
         assertThrows(RuntimeException.class, () -> get(rom(), "{sheet: '10000', size: '1F8', picture: 2}"));
     }

@@ -21,6 +21,7 @@ import java.util.Map;
  * movements of the "rider" with that number, of which "move" is one, "time" frames after its start. "hide" has the numbers of the
  * parts to leave out, and "shift" has how far to the right, up and to the front to put a part.
  * "board": a snowboard, by itself or below a model's rider. The first nine have a "paint".
+ * "item": a thing to hold, by itself or in the hand of a model.
  */
 final class SnowboardKidsRom implements GameArt {
     private static final int MODEL_SIZE = 372; // Twice as big as it's drawn, which smooths the edges
@@ -28,8 +29,9 @@ final class SnowboardKidsRom implements GameArt {
     // Where the game's other lists are, after the one of its models
     private static final int RIDER_SHAPES = 0xA924, RIDER_FILES = 0xAB94, RIDER_PARTS = 0xAD14, RIDER_MOVES = 0xAD74;
     private static final int BOARD_SHAPES = 0xAE94, BOARD_FILES = 0xAF24, BOARD_PAINTS = 0xAFFC, BOARD_PARTS = 0xB0BC;
+    private static final int ITEMS = -0x4CC, ITEM = 24, ITEM_COUNT = 19; // And this one is before it
     private static final int MODELS = 117, MODEL = 0x4C, BOARDS = 18, PAINTED_BOARDS = 9, PAINTS = 16, PART = 16, CORNER = 16;
-    private static final int BOARD_BONE = 16, NO_PARENT = 0xFF;
+    private static final int BOARD_BONE = 16, ITEM_BONE = 17, NO_PARENT = 0xFF;
     private static final float SMALLER = 16; // The movements' places are this many times as far as the corners'
 
     private static final class Corner {
@@ -94,7 +96,7 @@ final class SnowboardKidsRom implements GameArt {
 
     @Override
     public Bitmap get(JSONObject place) throws JSONException {
-        if (place.has("model") || place.has("board")) return model(place);
+        if (place.has("model") || place.has("board") || place.has("item")) return model(place);
         boolean sheet = place.has("sheet");
         ByteBuffer file = unpack(Integer.parseInt(place.getString(sheet ? "sheet" : "tiles"), 16), Integer.parseInt(place.getString("size"), 16));
         Bitmap result = sheet ? picture(file, place.optInt("picture")) : tiles(file);
@@ -174,8 +176,8 @@ final class SnowboardKidsRom implements GameArt {
 
     private Bitmap model(JSONObject place) throws JSONException {
         List<Triangle> triangles = new ArrayList<>();
-        int number = place.optInt("model", -1), rider = place.optInt("rider", -1), board = place.optInt("board", -1);
-        if (number >= MODELS || board >= BOARDS) throw new IllegalArgumentException("No model " + number + " or board " + board);
+        int number = place.optInt("model", -1), rider = place.optInt("rider", -1), board = place.optInt("board", -1), item = place.optInt("item", -1);
+        if (number >= MODELS || board >= BOARDS || item >= ITEM_COUNT) throw new IllegalArgumentException("No " + place);
         int about = mModels + number * MODEL;
         ByteBuffer moves = rider >= 0 ? packed(mModels + RIDER_MOVES + rider * 12)
                 : number >= 0 && mRom.getInt(about + 0x24) != 0 ? packed(about + 0x24) : null;
@@ -210,6 +212,11 @@ final class SnowboardKidsRom implements GameArt {
             if (paint < 0 || paint >= PAINTS) throw new IllegalArgumentException("No paint " + paint);
             if (board < PAINTED_BOARDS) files[3] = packed(mModels + BOARD_PAINTS + paint * 12);
             addPart(triangles, files, follow(mModels + BOARD_PARTS + board * 4), bones.containsKey(BOARD_BONE) ? bones.get(BOARD_BONE) : new Bone());
+        }
+        if (item >= 0) {
+            int thing = mModels + ITEMS + item * ITEM;
+            ByteBuffer[] files = {null, plain(thing), packed(thing + 8), null};
+            addPart(triangles, files, follow(thing + 20), bones.containsKey(ITEM_BONE) ? bones.get(ITEM_BONE) : new Bone());
         }
         if (triangles.isEmpty()) throw new IllegalArgumentException("Empty model");
         return draw(triangles, Math.toRadians(place.optDouble("turn", 0)), Math.toRadians(place.optDouble("tilt", 0)));
