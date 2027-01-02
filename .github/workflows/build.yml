@@ -68,7 +68,7 @@ jobs:
     - name: Verify signing key
       env:
         # Public fingerprint of the key that every release must use, or updates won't install
-        EXPECTED: 2db87bb433fc50b2b7b43cc2ed0244c418bec529df3e28ce1fb0f6cbaeac89ac
+        EXPECTED: c4a622a091a88afc21bc00b30ac04897773d2cb94b4b1f987114ebf54b829cec
       run: |
         APKSIGNER="$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -n 1)"
         "$APKSIGNER" verify --print-certs app/build/outputs/apk/release/Mupen64PlusAE-release.apk | tee certs.txt

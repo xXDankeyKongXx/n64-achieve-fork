@@ -9,11 +9,11 @@ It is a fork of N64 Achieve, which is a fork of M64Plus FZ. Work goes straight t
 
 ## Settle these first
 
-1. **The signing key has no backup.** Android only installs an update signed with the same key. The owner's test builds are signed with a key made
-   on December 30, 2026 in a temporary cloud computer (SHA-256 starts `c4a622a0`). If it's lost, the next build can't update their app, and
-   uninstalling it deletes their achievements. The owner needs to save a copy somewhere private. Never commit it or send it through this repository.
-2. **The GitHub build expects another key.** `.github/workflows/build.yml` checks for one starting `2db87bb4`, and the secret `DEBUG_KEYSTORE`
-   isn't known to be set. Choose one key, then make the secret and the workflow's `EXPECTED` match it.
+1. **The signing key.** Android only installs an update signed with the same key. Every test build, and the GitHub build, must use the one whose
+   SHA-256 starts `c4a622a0`. The owner has saved it; ask them for it if you need to build updates for their app. It goes in
+   `~/.android/debug.keystore` (back up any file already there). Never commit it or post it: its password is Android's standard one and doesn't protect it.
+2. **The GitHub build needs that key.** The owner adds it as the repository secret `DEBUG_KEYSTORE`, as base64 text. The build stops if the
+   secret is missing or is another key. It has never run, so try it before the first release.
 3. **The app ID.** Test builds are `org.n64achieve.fork.debug`; a release is `org.n64achieve.fork`. They are separate apps, so a release won't update the
    owner's test app or carry its achievements over. Decide on the final ID, and how testers move, before the first release. It can't change later.
 
@@ -56,7 +56,7 @@ Not done:
 ## Good first jobs
 
 1. Play on a phone with the [phone checklist](docs/phone-test-checklist.md). This is the biggest gap.
-2. Settle the signing key and app ID with the owner.
+2. Settle the app ID with the owner, and try the GitHub build once the secret is set.
 3. Add the next game.
 
 ## Next
