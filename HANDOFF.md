@@ -34,9 +34,10 @@ It is a fork of N64 Achieve, which is a fork of M64Plus FZ. Work goes straight t
 | The New Tetris | USA | 33 | 975 |
 | Rocket: Robot on Wheels | USA | 52 | 740 |
 | Snowboard Kids 2 | USA | 46 | 815 |
+| Tonic Trouble | USA 1.1 | 42 | 705 |
 | Super Mario 64 | USA | 50 | 715 |
 | Super Smash Bros. | USA | 43 | 830 |
-| **Total** | 15 games | **597** | **12,245** |
+| **Total** | 16 games | **639** | **12,950** |
 
 Every achievement has an icon made on the device from the player's own game, and each game has a specially framed one for getting all the others.
 

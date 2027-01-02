@@ -32,6 +32,7 @@ interface GameArt {
             case "rocket": return new RocketRom(rom, filesAt);
             case "iggy": return new IggyRom(rom, filesAt);
             case "snowboardKids": return new SnowboardKidsRom(rom, filesAt);
+            case "tonicTrouble": return new TonicTroubleRom(rom, filesAt);
             default: throw new IllegalArgumentException(reader);
         }
     }

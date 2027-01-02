@@ -129,6 +129,15 @@ For the rest, turn off Display > Ask before each game and set Screen orientation
 - [ ] Winning a battle alone against three others unlocks "Snowball Effect".
 - [ ] Leaving the title screen alone until the game shows itself unlocks nothing.
 
+## Achievements (Tonic Trouble, USA 1.1)
+
+- [ ] The game tile shows 0/42, and all icons have art from the game.
+- [ ] Reaching the bottom of the Ski Slope unlocks "Wipeout Champion" when the South Plain starts.
+- [ ] The first antidote unlocks "Take with Food". Loading a game with many antidotes unlocks none of the ones for finding them.
+- [ ] Beating Mr. Robosuitcase unlocks "Case Closed".
+- [ ] Winning the last battle unlocks "Tonic Settled" when the ending starts. This one was never seen in the real game.
+- [ ] Leaving the title screen alone until the game shows itself unlocks nothing.
+
 ## Library background
 - [ ] The grid rolls towards you and the stars drift. Scrolling through the games stays smooth.
 - [ ] Settings > Library > Moving background turns the movement off, and so does Android's "Remove animations".

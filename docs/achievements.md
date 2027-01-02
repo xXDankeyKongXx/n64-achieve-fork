@@ -94,6 +94,12 @@ riders and 9 to 11 the bosses, with an `outfit`, and 50 to 58 the riders as they
 to hold, like 18 for the brush of the Paint Shop. Where things are comes from the
 [decompilation](https://github.com/cdlewis/snowboardkids2-decomp); none of its code is used.
 
+`TonicTroubleRom` starts at the list of places of the game's pictures, which are packed (`Yay0`) or not. The game puts its 3D models together while it
+runs, so they aren't in the ROM as one thing: each of a model's `parts` has the places of its corners and triangles in the ROM, what covers it, how it's
+turned and where it goes. Those were found in the memory of the running game next to each character, by looking for the same bytes in the ROM. In the game's numbers a
+texture with 16 colours has its own number in the list, one with 256 comes 698 later and one in full colour 6D5 later (hexadecimal). A `picture` with a `mask` is
+a drawing, like the antidotes.
+
 To see the icons, put your own games in a folder and run `TEST_ROMS=<folder> ./gradlew :app:testDebugUnitTest
 --tests '*RealRomsTest*'`. They are saved in `app/build/real-icons`; don't commit them.
 
@@ -232,6 +238,14 @@ the loaded file: courses at +10 (1 is won), the 18 boards at +30 and the special
 never happens otherwise, so the rules ask for that to be 0. `race` points to the race, which has its kind at +7A and the pointer to the riders at +10; the player is the
 first. `screen` and `shop` are what the game is doing. Gold for a trick is added when it's landed, so the rules compare how much it went up with what the trick
 was worth. In the Paint Shop a board changes one frame before it's paid. Hidden riders can only be picked for battles.
+
+Tonic Trouble's addresses were found by watching the running game. `save` has 16-bit counts: dominoes at +2, propellers +4, stones +6, piggy banks +8,
+feathers +A, springs +C, then antidotes and thermometers of each of the nine levels from +E, and the castle's thermometers at +34. `pak` points to it. Loading a file changes them
+all at once, so the rules ask for the count just before too; a record on the Ski Slope or in the Canyon gives five antidotes at once. `level` is the level's name
+as text and changes when the game starts to leave, and `section` is FFFF while it loads. `mode` is 9 while playing, goes from 5 to 9 after loading a level, and from 7 to 9
+after losing a life. `demo` is 1 while the game shows itself, when it does pick things up. `boss` is how many hits Mr. Robosuitcase has left, with the most after it, and
+`ed` leads to Ed's health. A code for all items and one that goes to the last battle exist, so parts must go from five to six, and the last battle needs the 160 antidotes the
+Magic Mushroom asks for.
 
 How it runs: `jni/AchievementTracker` starts with a game, `ae-bridge/src/achievements.cpp` checks the rules for
 each picture shown, and `achievement/UnlockStore` saves unlocks on the device. Achievements are off with cheats or

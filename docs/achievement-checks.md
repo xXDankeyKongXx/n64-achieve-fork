@@ -93,6 +93,15 @@ games and the demo were tried, but no race was played from start to finish by ha
 Linda's Castle, Crazy Jungle, Starlight Highway, the Haunted House, winning with all six kids, a battle as Mr. Penguin, and
 owning or unlocking all the boards only ran on made-up data.
 
+## Tonic Trouble
+
+Tonic Trouble's icons and memory layout were checked in the real game, with its rules running along: the end of the Ski Slope with a new record,
+getting to the South Plain with and without losing a life, Super Ed beating Mr. Robosuitcase with and without being hurt before, an antidote and a castle
+thermometer being picked up, arriving in every world, and the demos. A script moved Ed, went to levels directly and filled in counts, and
+put the suitcase back to one hit left when Super Ed's time ran out. Nobody played the whole game.
+Only on made-up data: all six of each part, the big totals, all of a level and ten lives. The last battle wasn't won: the script went from it to the ending itself,
+so whether the game does the same is likely but not certain.
+
 ## The New Tetris
 
 The New Tetris' icons and memory layout were checked in the real game, with its rules running along: silver and gold
