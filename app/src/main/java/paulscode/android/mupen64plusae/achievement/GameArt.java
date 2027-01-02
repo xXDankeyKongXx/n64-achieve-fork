@@ -33,6 +33,7 @@ interface GameArt {
             case "iggy": return new IggyRom(rom, filesAt);
             case "snowboardKids": return new SnowboardKidsRom(rom, filesAt);
             case "tonicTrouble": return new TonicTroubleRom(rom, filesAt);
+            case "chameleonTwist": return new ChameleonTwistRom(rom, filesAt);
             default: throw new IllegalArgumentException(reader);
         }
     }

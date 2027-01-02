@@ -1,7 +1,7 @@
 # Mupen64 Afterscore Edition
 
 An N64 emulator for Android with its own achievements. In development.
-Games with achievements: The Legend of Zelda: Ocarina of Time, The Legend of Zelda: Majora's Mask (USA), Diddy Kong Racing, Bomberman 64 (USA), Super Smash Bros. (USA), Banjo-Kazooie (USA 1.0), Glover (USA), Beetle Adventure Racing! (USA), Magical Tetris Challenge (USA), The New Tetris (USA), Mario Kart 64 (USA), Super Mario 64 (USA), Rocket: Robot on Wheels (USA), Iggy's Reckin' Balls (USA), Snowboard Kids 2 (USA) and Tonic Trouble (USA 1.1).
+Games with achievements: The Legend of Zelda: Ocarina of Time, The Legend of Zelda: Majora's Mask (USA), Diddy Kong Racing, Bomberman 64 (USA), Super Smash Bros. (USA), Banjo-Kazooie (USA 1.0), Glover (USA), Beetle Adventure Racing! (USA), Magical Tetris Challenge (USA), The New Tetris (USA), Mario Kart 64 (USA), Super Mario 64 (USA), Rocket: Robot on Wheels (USA), Iggy's Reckin' Balls (USA), Snowboard Kids 2 (USA), Tonic Trouble (USA 1.1) and Chameleon Twist (USA 1.1).
 
 - New here? Start with [HANDOFF.md](HANDOFF.md): current state, next steps and how to work on it.
 

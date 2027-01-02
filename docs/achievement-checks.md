@@ -102,6 +102,16 @@ put the suitcase back to one hit left when Super Ed's time ran out. Nobody playe
 Only on made-up data: all six of each part, the big totals, all of a level and ten lives. The last battle wasn't won: the script went from it to the ending itself,
 so whether the game does the same is likely but not certain.
 
+## Chameleon Twist
+
+Chameleon Twist's icons and memory layout were checked in the real game, with its rules running along: clearing Ant Land, Bomb Land, Kids Land and Ghost Castle from
+their start through the door of their boss, with and without all crowns, hurt and unhurt, as Davy, Jack and Linda, and with one red ball left; all six bosses of the Boss
+Battle in one go; opening the Boss Battle and the 100 crowns; a yellow heart; the treasure room; the billiard table; and a mouthful of 19 ants. A script moved the
+chameleon, the ants and the billiard balls, filled in crowns and health, and told the game that a boss was beaten with the number it uses for that itself.
+No boss was really beaten, so that this number comes after a real fight is likely but not certain. Nobody played the whole game.
+Only on made-up data: clearing Jungle Land and Desert Castle, Fred, game overs and loaded saves. Nobody tried how hard the time limits are, or ten things in
+the mouth without a script's help.
+
 ## The New Tetris
 
 The New Tetris' icons and memory layout were checked in the real game, with its rules running along: silver and gold

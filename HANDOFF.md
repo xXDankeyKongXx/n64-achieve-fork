@@ -24,6 +24,7 @@ It is a fork of N64 Achieve, which is a fork of M64Plus FZ. Work goes straight t
 | Banjo-Kazooie | USA 1.0 | 58 | 1,260 |
 | Beetle Adventure Racing! | USA | 28 | 720 |
 | Bomberman 64 | USA | 34 | 835 |
+| Chameleon Twist | USA 1.1 | 39 | 585 |
 | Diddy Kong Racing | USA 1.0, USA 1.1, Europe 1.0, Europe 1.1, Japan | 27 | 615 |
 | Glover | USA | 37 | 900 |
 | Iggy's Reckin' Balls | USA | 43 | 760 |
@@ -37,7 +38,7 @@ It is a fork of N64 Achieve, which is a fork of M64Plus FZ. Work goes straight t
 | Tonic Trouble | USA 1.1 | 42 | 705 |
 | Super Mario 64 | USA | 50 | 715 |
 | Super Smash Bros. | USA | 43 | 830 |
-| **Total** | 16 games | **639** | **12,950** |
+| **Total** | 17 games | **678** | **13,535** |
 
 Every achievement has an icon made on the device from the player's own game, and each game has a specially framed one for getting all the others.
 

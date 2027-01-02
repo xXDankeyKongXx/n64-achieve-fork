@@ -100,6 +100,12 @@ turned and where it goes. Those were found in the memory of the running game nex
 texture with 16 colours has its own number in the list, one with 256 comes 698 later and one in full colour 6D5 later (hexadecimal). A `picture` with a `mask` is
 a drawing, like the antidotes.
 
+`ChameleonTwistRom` starts at the game's list of files. Addresses in the game start with the number of a file (8 is Davy, 9 Jack and so on, 1 has the
+chameleons' movements), and file 3 is another one for each land, so `land` says where that starts. A model is a list with one part after another, and a
+movement has a ready matrix for each part at each moment, so a `pose` and a `time` are enough to put a model together. Right before a movement are the numbers
+of its moments and parts. The game puts other pictures in the place of the chameleons' eyes, which `swap` does too: 119 and 114 are Davy's open eyes, and the
+next four of each are closed, sad, happy and hurt ones. A `sprite` is a drawn picture from the game's list of 230, with all its frames in one sheet.
+
 To see the icons, put your own games in a folder and run `TEST_ROMS=<folder> ./gradlew :app:testDebugUnitTest
 --tests '*RealRomsTest*'`. They are saved in `app/build/real-icons`; don't commit them.
 
@@ -246,6 +252,13 @@ as text and changes when the game starts to leave, and `section` is FFFF while i
 after losing a life. `demo` is 1 while the game shows itself, when it does pick things up. `boss` is how many hits Mr. Robosuitcase has left, with the most after it, and
 `ed` leads to Ed's health. A code for all items and one that goes to the last battle exist, so parts must go from five to six, and the last battle needs the 160 antidotes the
 Magic Mushroom asks for.
+
+Chameleon Twist's addresses were found by watching the running game, with the names from the public decompilation of the Japanese version. `mode` is 0 while playing,
+1 on the map, 3 while loading a save, 9 after a game over, 11 on the screen after a boss is beaten and 13 before a land. `stage` is 0 to 5 in the lands,
+9 to 14 with their bosses and 15 in the Boss Battle, and `zone` is the room: 0 with a boss at the end of a land, 1 with one in the Boss Battle. `flow` is 1
+while the player can move and 3 once a boss is beaten. `crowns` are the ones found in this visit, `mouth` is how many things are in the mouth, `who` is
+the chameleon, and `time` counts 30 a second without pauses. A save only keeps it in seconds, so the rules for a time need the land's start and end with a load.
+`save` has a bit for each land cleared with 20 crowns at +28 and the most crowns of each land from +2A.
 
 How it runs: `jni/AchievementTracker` starts with a game, `ae-bridge/src/achievements.cpp` checks the rules for
 each picture shown, and `achievement/UnlockStore` saves unlocks on the device. Achievements are off with cheats or

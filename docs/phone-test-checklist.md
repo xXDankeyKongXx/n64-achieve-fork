@@ -138,6 +138,14 @@ For the rest, turn off Display > Ask before each game and set Screen orientation
 - [ ] Winning the last battle unlocks "Tonic Settled" when the ending starts. This one was never seen in the real game.
 - [ ] Leaving the title screen alone until the game shows itself unlocks nothing.
 
+## Achievements (Chameleon Twist, USA 1.1)
+
+- [ ] The game tile shows 0/39, and all icons have art from the game.
+- [ ] Beating Lizard Kong unlocks "Law of the Jungle" when the screen with the time appears. Without being hit by it, "Gorilla Warfare" comes too.
+- [ ] Five ants in the mouth at once unlock "Mouthful".
+- [ ] Loading a game with many crowns unlocks nothing.
+- [ ] Is 6 minutes for Jungle Land, 8 for Kids Land and 10 for Ghost Castle too hard or too easy?
+
 ## Library background
 - [ ] The grid rolls towards you and the stars drift. Scrolling through the games stays smooth.
 - [ ] Settings > Library > Moving background turns the movement off, and so does Android's "Remove animations".
