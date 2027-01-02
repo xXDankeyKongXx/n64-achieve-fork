@@ -1,72 +1,90 @@
 # Handoff
 
-Mupen64 Afterscore Edition: an Android N64 emulator with its own achievements, forked from N64 Achieve, which is itself a
-fork of M64Plus FZ. Work goes straight to `main`. The [README](README.md) says what the app does.
-[CLAUDE.md](CLAUDE.md) has the owner's rules.
+Mupen64 Afterscore Edition is an Android N64 emulator with its own achievements. It is the first app of **Afterscore**, a free
+achievement service the owner is building: original achievements, games recognised by their ROM, and later accounts, friends and other consoles.
+It is a fork of N64 Achieve, which is a fork of M64Plus FZ. Work goes straight to `main`.
 
-## State
+**Read in this order:** this page, then [CLAUDE.md](CLAUDE.md) (the owner's rules; they apply to people too), then
+[docs/achievements.md](docs/achievements.md) (how achievements and icons work).
 
-- The owner named this app **Mupen64 Afterscore Edition**. Afterscore is the achievement service. The app ID (`org.n64achieve.fork`), save folder
-  (`N64AchieveFork`) and repository keep the old name, so test installs keep their data. Decide on the ID
-  before the first release: it can't change later without losing players' data.
-- Achievements work offline: 32 for Ocarina of Time (USA 1.0, 1.1, 1.2), 41 for Majora's Mask (USA), 27 for Diddy Kong Racing (all 5 versions), 34 for Bomberman 64 (USA), 43 for Super Smash Bros. (USA), 58 for Banjo-Kazooie (USA 1.0), 37 for Glover (USA), 28 for Beetle Adventure Racing! (USA), 32 for Magical Tetris Challenge (USA), 33 for The New Tetris (USA), 41 for Mario Kart 64 (USA), 50 for Super Mario 64 (USA), 52 for Rocket: Robot on Wheels (USA), 43 for Iggy's Reckin' Balls (USA) and 46 for Snowboard Kids 2 (USA), a list in the game menu and pause
-  menu, pop-ups, and a count on every game in the library. Icons are made on the device from the player's own game. See [docs/achievements.md](docs/achievements.md).
-- The Profile tab in the menu opens a small profile; "View full profile" opens the rest (package `player`). It is only on
-  this device: name, round picture (GIFs move), 5 chosen achievements, last 5 games, full history, and a milestone badge
-  (`achievement/Milestone`: 1,000 to 50,000 points). `profile/ProfileActivity` is something else: emulator presets.
-- The whole app uses the Chakra Petch font (`res/font`), set in the themes.
-- The owner plays on a phone. Ocarina of Time's first achievement was detected there and its icons work.
-  Diddy Kong Racing's icons and addresses were checked with the real USA 1.0 game on a computer; no achievement
-  has been earned in it yet. Majora's Mask's icons and 31 of its
-  rules were checked with the real game on a computer (a filled save file, compared with the game's pause menu). Not checked
-  there: the great spin, ranch, frogs, full notebook, first return, Goht unhurt and the three Majora ones. Bomberman 64's icons, memory
-  layout, a real boss win and a real final-stage win (Draco's fight set to count as Sirius's) were checked the same way; nobody has played it through.
-  Super Smash Bros.' icons and memory layout were checked the same way too, with real wins (enemies were moved off the stage or weakened first)
-  for the first fight, Master Hand, Captain Falcon's challenge, Break the Targets and a VS battle. The other rules only ran on made-up data.
-  Banjo-Kazooie's icons, memory layout, saving and loading, losing a life and entering the final battle were checked in the real game, with its
-  progress filled in rather than played. Furnace Fun, the picture puzzles and beating Gruntilda only ran on made-up data.
-  Glover's icons and memory layout were checked in the real game too. Leaving levels through their exits was real, but started from outside:
-  a whole world with every Garib, the last boss, a bonus level and a placed crystal. The ball, potion, score, lives and time rules only ran on made-up data.
-  Beetle Adventure Racing!'s icons and memory layout were checked in the real game: a race win with all 100 points, a record, a Continue and the end of
-  the Novice circuit, first and second. A script moved the car and filled in some crates and points. The other tracks and circuits only ran on made-up data.
-  Magical Tetris Challenge's icons and memory layout were checked in the real game: Mickey's whole story, Donald's on Expert, an Updown win, a lost
-  battle, 4 lines at once, an all clear, lines and points in Endless Tetris and a win in Endless Magical Tetris. A script filled the boards. 5 lines at
-  once, sent-back attacks, two players, a Continue, Minnie's and Goofy's stories and the higher totals only ran on made-up data.
-  Mario Kart 64's icons and memory layout were checked in the real game, with its rules running along: a whole cup won with 36 points, the
-  gold trophies of a class, a home win, a real rocket start, mini-turbos, coming back from 8th, the thunderbolt, the star, the ice, the castle,
-  Time Trials before and after the ghost, and the title screen's races. A script drove and held the rivals back, and some moments were set in memory.
-  Down to the Wire, Empty-Handed, 150cc and Extra trophies, and the other courses' ghosts were only checked with made-up memory.
-  Super Mario 64's icons and memory layout were checked in the real game, with its rules running along: stars taken with and without being hurt,
-  with one piece of power and out of a cannon, all 120 stars, the three cap switches, 150 coins, Yoshi, Hoot, the Koopa Shell, Metal Mario
-  underwater, 30 seconds of flight, falling asleep, the clock and the title screen's demos. A script put Mario in place and filled in the
-  save's other stars. The Bowser fights' ends, the slide and the lost cap were set in memory.
-  Rocket: Robot on Wheels' icons and memory layout were checked in the real game: its rules ran along while a script moved Rocket to a booster pack,
-  the DuneDog, HoverSplat, FinBot and SpiderRider. Real machine parts and a ticket were picked up, and the pause menu showed which bit is which
-  ticket and move. The other tickets, Tinker's upgrades, the BeamLift, ShagFlyer, GliderBike and catching Jojo weren't played.
-  Iggy's Reckin' Balls' icons and memory layout were checked in the real game: its rules ran along while a script moved racers to the finish, and
-  the race wins, power-ups, a battle, Time Trial, Mix Up, Easy Street with ten gold medals and the Challenge with Lizzy unlocked. Every world was
-  seen to save its win. No race was driven from start to finish by hand, and all ten worlds weren't won in a row.
-  Snowboard Kids 2's icons and memory layout were checked in the real game: its rules ran along while a script put the player on the finish line, landed
-  jumps, bought a board, had one painted and won battles. The courses, bosses, skill games and the demo were tried, but no race was played from start to finish by hand.
-  The New Tetris' icons and memory layout were checked in the real game, with its rules running along: silver and gold squares, 65 and 85 lines at
-  once, an empty board, the ends of Sprint and Ultra, a win over the Easy computer, the Mayan wonder, quitting and the demo. A script played, chose the
-  pieces and filled in line totals and times. 4 squares, the other computers and the later wonders only ran on made-up data.
-  In an Android emulator,
-  the core's test ROM ran with test achievements, upright, sideways and turned in between. The GitHub build has never run.
+## Settle these first
+
+1. **The signing key has no backup.** Android only installs an update signed with the same key. The owner's test builds are signed with a key made
+   on December 30, 2026 in a temporary cloud computer (SHA-256 starts `c4a622a0`). If it's lost, the next build can't update their app, and
+   uninstalling it deletes their achievements. The owner needs to save a copy somewhere private. Never commit it or send it through this repository.
+2. **The GitHub build expects another key.** `.github/workflows/build.yml` checks for one starting `2db87bb4`, and the secret `DEBUG_KEYSTORE`
+   isn't known to be set. Choose one key, then make the secret and the workflow's `EXPECTED` match it.
+3. **The app ID.** Test builds are `org.n64achieve.fork.debug`; a release is `org.n64achieve.fork`. They are separate apps, so a release won't update the
+   owner's test app or carry its achievements over. Decide on the final ID, and how testers move, before the first release. It can't change later.
+
+## Where it stands
+
+| Game | Versions | Achievements | Points |
+|---|---|---|---|
+| Banjo-Kazooie | USA 1.0 | 58 | 1,260 |
+| Beetle Adventure Racing! | USA | 28 | 720 |
+| Bomberman 64 | USA | 34 | 835 |
+| Diddy Kong Racing | USA 1.0, USA 1.1, Europe 1.0, Europe 1.1, Japan | 27 | 615 |
+| Glover | USA | 37 | 900 |
+| Iggy's Reckin' Balls | USA | 43 | 760 |
+| The Legend of Zelda: Majora's Mask | USA | 41 | 920 |
+| The Legend of Zelda: Ocarina of Time | USA 1.0, USA 1.1, USA 1.2 | 32 | 705 |
+| Magical Tetris Challenge | USA | 32 | 745 |
+| Mario Kart 64 | USA | 41 | 710 |
+| The New Tetris | USA | 33 | 975 |
+| Rocket: Robot on Wheels | USA | 52 | 740 |
+| Snowboard Kids 2 | USA | 46 | 815 |
+| Super Mario 64 | USA | 50 | 715 |
+| Super Smash Bros. | USA | 43 | 830 |
+| **Total** | 15 games | **597** | **12,245** |
+
+Every achievement has an icon made on the device from the player's own game, and each game has a specially framed one for getting all the others.
+
+Also working:
+
+- Pop-ups, a list in the game menu and pause menu, and a count on each game in the library.
+- A profile that stays on the device: name, picture, 5 chosen achievements, recent games and a milestone badge.
+- Folders, renaming, own box art, a BPS patcher for romhacks, and separate portrait and landscape controls.
+
+Not done:
+
+- Nothing is online: no accounts, friends, messages or leaderboards.
+- Nothing has been published, and the GitHub build has never run.
+- **Little has been tested on a phone.** As far as we know, no game has been played through with its achievements. What was and wasn't
+  checked is in [docs/achievement-checks.md](docs/achievement-checks.md).
+
+## Good first jobs
+
+1. Play on a phone with the [phone checklist](docs/phone-test-checklist.md). This is the biggest gap.
+2. Settle the signing key and app ID with the owner.
+3. Add the next game.
 
 ## Next
 
 The owner's plan, in this order:
 
-1. More N64 games' achievements. Smash Racers, the owner's Diddy Kong Racing mod (private repository
-   `dkr-smash-racers`), would need its own set, and a new version entry for every build.
-2. Online accounts, so unlocks are saved to a profile. Then a Friends tab that opens Add Friend (search by name), Online,
-   Offline and Blocked, with messages between players; a Leaderboards tab for all players; privacy (public, friends or
-   private); GIPHY and checks on uploaded pictures. The owner writes the achievements; the
-   service is free. The owner chose Supabase and made a
-   project (ask them for its address); the app doesn't use it yet.
-3. Afterscore as a hub: one library for all consoles that opens a game in the right emulator app, or shows
-   where to download it.
+1. **More N64 games.** Next are Pokémon Stadium (USA; only what's possible with rental Pokémon) and Mario Tennis (USA). Neither is started: the
+   ROMs are needed first. Romhacks can have sets too; the owner hasn't chosen one. Smash Racers, the owner's Diddy Kong Racing mod,
+   would need its own set and a new version entry for every build.
+2. **Online accounts,** so unlocks are saved to a profile, including those earned offline before. Then a Friends tab that opens Add Friend (search by
+   name), Online, Offline and Blocked, with messages; a Leaderboards tab for all players; privacy (public, friends or private); GIPHY
+   and checks on uploaded pictures. The owner made a Supabase project (ask them for its address); the app doesn't use it. This is on hold until they say so.
+3. **Afterscore as a hub:** one library for all consoles that opens a game in the right emulator app, or shows where to download it.
+
+## Adding a game
+
+1. Get the owner's own ROM and its MD5. ROMs, and pictures taken from them, never go into this public repository.
+2. Write original achievements: titles, texts, goals and points. Don't look at RetroAchievements' sets. Leave out any that need a second player, as one player must be able to get them all.
+3. Find the addresses. A public decompilation is the best source; check them in the running game.
+4. Add `app/src/main/assets/achievements/<game>.json`, and a reader for its art (`achievement/<Game>Rom`, listed in `GameArt`) with a test.
+5. Add `ae-bridge/test/<game>.cpp`, which plays made-up moments: each rule must unlock when it should, and not on the title screen, in demos, after losing or with the game's cheats.
+6. Look at every icon with `RealRomsTest` (see [docs/achievements.md](docs/achievements.md)). Each needs real 3D models or drawn pictures, never a flat texture as a thing.
+7. Try the rules in the real game. The scripts used for this so far aren't in the repository.
+8. Update the README, this page, `docs/achievements.md`, `docs/achievement-checks.md` and the phone checklist.
+
+Never change an achievement's `id` after players have it, as unlocks are saved under it.
+
+An Android emulator has run the core's test ROM with test achievements, upright, sideways and turned in between.
 
 ## How the library and controls work
 
@@ -104,19 +122,30 @@ Folders:
 - Dragging a game onto the open folder's name takes it out. The game's side menu also has "Move to folder".
 - Holding a game used to start it. It still does on a television. On a phone, tap it and choose Resume.
 
+## Where the code is
+
+Under `app/src/main/java/paulscode/android/mupen64plusae`, unless it says otherwise:
+
+- `achievement`: sets, icons, each game's art reader, pop-ups, `UnlockStore` (saved unlocks) and `Milestone` (badges, 1,000 to 50,000 points).
+- `jni/AchievementTracker` and, at the top of the repository, `ae-bridge/src/achievements.cpp`: check the rules while a game runs.
+- `player`: the player's profile. `profile/ProfileActivity` is something else: emulator presets.
+- `util/AppUpdate`: updates from this repository's GitHub releases.
+- The app's look: `app_*` colours in `values/colors.xml`, and the Chakra Petch font in `res/font`.
+- The save folder is still called `N64AchieveFork`, so test installs keep their data.
+
 ## Building
 
 Use JDK 21, the Android SDK, NDK 30.0.16248370 and CMake 3.22.1. On Linux, also install `file` and `gawk`.
 
 ```
 ./gradlew :app:testDebugUnitTest     # also saves screenshots to app/build/screenshots
+sh ae-bridge/test/run.sh            # checks every game's achievement rules
 ./gradlew :app:assembleDebug -Pandroid.injected.build.abi=arm64-v8a -Pandroid.injected.testOnly=false
 ```
 
 - **Keep `testOnly=false`.** Choosing one ABI otherwise marks the app "test only", and phones refuse to install it.
-- **Signing:** Android only installs an update signed with the same key. An app you build with your
-  own key won't install over the owner's, and uninstalling theirs deletes its data. The key is a
-  GitHub secret, `DEBUG_KEYSTORE`. Never commit it.
+- **Signing:** your build is signed with your own computer's key, so it won't install over the owner's app. Don't uninstall
+  theirs to get around that: it deletes their data. See "Settle these first".
 - **Test screens:** `TestLibrary` makes a library of invented games. `ShadowCoreInterface` stands in
   for the emulator engine.
 - **HTTP 429 from Maven Central while building:** add Google's mirror,
@@ -130,7 +159,7 @@ Use JDK 21, the Android SDK, NDK 30.0.16248370 and CMake 3.22.1. On Linux, also 
 
 ## Before a release
 
-1. The owner picks the app's name and tries the app with the [phone checklist](docs/phone-test-checklist.md).
-2. The GitHub build needs the signing key as the secret `DEBUG_KEYSTORE`. This repository doesn't have it yet.
+1. Finish "Settle these first", and have the owner try the app with the [phone checklist](docs/phone-test-checklist.md).
+2. Raise `versionCode` and `versionName` in `build_common/version_common.gradle`. Every test build so far is 3.0.401.
 3. Check [the 3.0.401 notes](release-notes/3.0.401.txt), then follow
-   [Publishing](docs/superpowers/specs/2026-12-30-in-app-updates-design.md). Nothing has been published yet.
+   [Publishing](docs/superpowers/specs/2026-12-30-in-app-updates-design.md).
